@@ -1,0 +1,195 @@
+// CardDatabase.cs — the cards of one game, looked up by Card ID.
+//
+// The Game scene builds it from the card assets: CardLibrary.CreateDatabase() (the Card
+// Library asset in Assets/Cards lists the CardDefinition assets).
+// CreateDefault() is the set of cards written in code: the seven mock cards of cards.js, the
+// eleven monsters of set 1 (CARDS.md), the Field cards Ruins and Toriel's Home and the Boss Toriel. It is what the card assets were first created from
+// (UTCG > Create Missing Card Assets) and the fixed set the engine tests run on; the game
+// itself does not use it, so editing a card asset changes the game and leaves these numbers alone.
+// Unlike cards.js the cards carry no move stat: every monster moves the same way
+// (GameEngine.MoveRange).
+using System;
+using System.Collections.Generic;
+
+namespace UTCG.Core
+{
+    public sealed class CardDatabase
+    {
+        // Card IDs of the starter set. The starter decks (DeckList.CreateDefault) and the bot's
+        // card-specific moves (BotPlayer) refer to cards by these numbers: a card asset can be
+        // renamed freely, but changing its Card ID means changing the number here as well.
+        public const float AnnoyingDog = 1f;
+        public const float JustActing = 2f;
+        public const float StrangeForest = 3f;
+        public const float Blank = 4f;
+        public const float Pie = 5f;
+        public const float DogBone = 6f;
+        public const float BiggerAnnoyingDog = 7f;
+
+        // Set 1 (CARDS.md part 1): eleven monsters. Their numbers start at 101 so that the mock
+        // cards above and the cards of a later set each keep a block of their own.
+        public const float Froggit = 101f;
+        public const float Whimsun = 102f;
+        public const float Moldsmal = 103f;
+        public const float Loox = 104f;
+        public const float Vegetoid = 105f;
+        public const float Migosp = 106f;
+        public const float Napstablook = 107f;
+        public const float Moldessa = 108f;
+        public const float Parsnik = 109f;
+        public const float Migospel = 110f;
+        public const float Rock = 111f;
+
+        // The first Field card that is not a mock: the place the monsters of set 1 live in. It takes
+        // the next number of their block; it is no monster, so it is not part of Set1 below.
+        public const float Ruins = 112f;
+        // The Field card after it, with the next number.
+        public const float TorielsHome = 113f;
+        // The boss of that place.
+        public const float Toriel = 114f;
+
+        /// <summary>The Card IDs of set 1, in the order of CARDS.md.</summary>
+        public static readonly float[] Set1 = { Froggit, Whimsun, Moldsmal, Loox, Vegetoid, Migosp, Napstablook, Moldessa, Parsnik, Migospel, Rock };
+
+        private readonly Dictionary<float, CardDefinition> _cards = new Dictionary<float, CardDefinition>();
+
+        public CardDefinition this[float cardId] => Get(cardId);
+
+        public CardDefinition Get(float cardId)
+        {
+            if (!_cards.TryGetValue(cardId, out var c))
+                throw new KeyNotFoundException("ไม่พบการ์ดที่มี Card ID " + CardDefinition.FormatId(cardId) + " ใน CardDatabase");
+            return c;
+        }
+
+        public bool Contains(float cardId) => _cards.ContainsKey(cardId);
+        public bool TryGet(float cardId, out CardDefinition card) => _cards.TryGetValue(cardId, out card);
+        /// <summary>In the order the cards were added.</summary>
+        public IEnumerable<CardDefinition> All => _cards.Values;
+        public int Count => _cards.Count;
+
+        /// <summary>Two different cards with one Card ID are an error: the game could not tell them apart.</summary>
+        public void Add(CardDefinition def)
+        {
+            if (def == null) throw new ArgumentNullException(nameof(def));
+            if (_cards.TryGetValue(def.cardId, out var other) && !ReferenceEquals(other, def))
+                throw new ArgumentException("Card ID " + CardDefinition.FormatId(def.cardId) + " is used by two cards: \""
+                    + other.cardName + "\" and \"" + def.cardName + "\"");
+            _cards[def.cardId] = def;
+        }
+
+        public static CardDatabase FromDefinitions(IEnumerable<CardDefinition> defs)
+        {
+            var db = new CardDatabase();
+            foreach (var d in defs) db.Add(d);
+            return db;
+        }
+
+        // One monster of set 1. The effect text is the owner's wording (CARDS.md part 1); the
+        // quote goes into Card Description, which the card shows under its effect.
+        private static CardDefinition Monster(CardDatabase db, float id, string name, int cost, int atk, int hp, string effect, string quote,
+            CardKeyword keywords = CardKeyword.None, params CardEffect[] effects)
+        {
+            var c = CardDefinition.Create(id, CardType.Monster, name, effect);
+            c.determinationCost = cost; c.atk = atk; c.hp = hp;
+            c.cardDescription = "\"" + quote + "\"";
+            c.keywords = keywords;
+            c.effects.AddRange(effects);
+            db.Add(c);
+            return c;
+        }
+
+        /// <summary>
+        /// Set 1 (CARDS.md part 1): the numbers and effects the owner of the game decided. A card
+        /// names its keyword in the first line of its text by itself, so the effect text here
+        /// starts after it ("Famous", "Show off").
+        /// </summary>
+        private static void AddSet1(CardDatabase db)
+        {
+            Monster(db, Froggit, "Froggit", 0, 1, 1, "", "Ribbit, ribbit");
+            Monster(db, Whimsun, "Whimsun", 0, 2, 1, "เมื่อไม่มีมอนสเตอร์ตัวอื่น บนสนามเรา ATK −2", "I can't handle this...",
+                CardKeyword.None, CardEffect.AtkMod(-2, EffectCondition.NoOtherAlly));
+            Monster(db, Moldsmal, "Moldsmal", 1, 2, 1, "", "Burble burb...");
+            Monster(db, Loox, "Loox", 1, 1, 2, "เมื่อพลังชีวิตไม่เต็ม ATK +2", "Please don't pick on me.",
+                CardKeyword.None, CardEffect.AtkMod(2, EffectCondition.Damaged));
+            Monster(db, Vegetoid, "Vegetoid", 1, 1, 3, "Killed: ฟื้นฟูพลังชีวิต Soul ของศัตรู 4", "Eat Your Greens",
+                CardKeyword.None, CardEffect.OnKilled(EffectDo.HealSoul(SoulSide.Enemy, 4)));
+            Monster(db, Migosp, "Migosp", 1, 0, 2, "เมื่อมีมอนสเตอร์ตัวอื่น บนสนามเรา ATK +2", "LEGION! WE ARE LEGION",
+                CardKeyword.None, CardEffect.AtkMod(2, EffectCondition.OtherAlly));
+            Monster(db, Napstablook, "Napstablook", 3, 1, 5, "Killed: นำการ์ดใบนี้กลับเข้าเด็ค", "REALLY NOT FEELIN UP TO IT RIGHT NOW. SORRY.",
+                CardKeyword.Famous, CardEffect.OnKilled(EffectDo.ReturnToDeck()));
+            Monster(db, Moldessa, "Moldessa", 2, 2, 1, "Choose one: ATK +2 หรือ HP +2", "Shh...",
+                CardKeyword.None, CardEffect.ShowOffChooseOne(EffectDo.Buff(2, 0), EffectDo.Buff(0, 2)));
+            Monster(db, Parsnik, "Parsnik", 3, 2, 4, "Killed: ฟื้นฟูพลังชีวิต Soul ของทั้งสองฝ่าย 4", "Eat Your Green Tasty Snakes",
+                CardKeyword.None, CardEffect.OnKilled(EffectDo.HealSoul(SoulSide.Both, 4)));
+            Monster(db, Migospel, "Migospel", 3, 4, 4, "ไม่สามารถโจมตีได้ ถ้าไม่มีมอนสเตอร์ตัวอื่น บนสนามเรา", "Laughter hides the pain.",
+                CardKeyword.None, CardEffect.CannotAttack(EffectCondition.NoOtherAlly));
+            Monster(db, Rock, "Rock", 2, 0, 5, "", "WHOA there, pardner! Who said you could push me around?",
+                CardKeyword.Famous);
+        }
+
+        /// <summary>
+        /// The seven mock cards of cards.js (cost, ATK, HP and effects copied 1:1), the eleven
+        /// monsters of set 1 and the Field cards Ruins and Toriel's Home, built in memory.
+        /// </summary>
+        public static CardDatabase CreateDefault()
+        {
+            var db = new CardDatabase();
+
+            // no effect of its own: the old text only described the move stat
+            var dog = CardDefinition.Create(AnnoyingDog, CardType.Monster, "Annoying Dog", "");
+            dog.determinationCost = 1; dog.atk = 1; dog.hp = 5;
+            db.Add(dog);
+
+            var ja = CardDefinition.Create(JustActing, CardType.Action, "Just Acting",
+                "สร้างความเสียหาย 2 ให้เป้าหมายใดก็ได้ (มอนสเตอร์หรือ Soul ฝ่ายใดก็ได้)");
+            ja.determinationCost = 2; ja.effectKind = EffectKind.Damage; ja.effectAmount = 2; ja.effectTarget = EffectTarget.Any;
+            db.Add(ja);
+
+            var forest = CardDefinition.Create(StrangeForest, CardType.Field, "Strange Forest", "ความเสียหายจากทุกแหล่ง +1");
+            forest.bonusDamage = 1;
+            db.Add(forest);
+
+            var blank = CardDefinition.Create(Blank, CardType.Field, "Blank", "ไม่มีผลใด ๆ");
+            db.Add(blank);
+
+            var pie = CardDefinition.Create(Pie, CardType.Item, "Pie", "ฟื้นฟู HP ของ Soul ฝ่ายเราจนเต็ม");
+            pie.effectKind = EffectKind.HealFull; pie.effectTarget = EffectTarget.OwnSoul;
+            db.Add(pie);
+
+            var bone = CardDefinition.Create(DogBone, CardType.Item, "Dog Bone",
+                "ฟื้นฟู HP 1 ให้ยูนิตฝ่ายเรา 1 ตัว (Soul หรือมอนสเตอร์ที่บาดเจ็บ)");
+            bone.effectKind = EffectKind.Heal; bone.effectAmount = 1; bone.effectTarget = EffectTarget.Ally;
+            db.Add(bone);
+
+            var boss = CardDefinition.Create(BiggerAnnoyingDog, CardType.Boss, "Bigger Annoying Dog",
+                "เงื่อนไข: อัญเชิญ Annoying Dog ครบ 2 ตัว");
+            boss.determinationCost = 2; boss.atk = 2; boss.hp = 10;
+            boss.requirementKind = RequirementKind.SummonCount; boss.requirementCard = dog; boss.requirementCount = 2;
+            db.Add(boss);
+
+            AddSet1(db);
+
+            // the owner's wording (2026-12-20); what it does is Enter Damage
+            var ruins = CardDefinition.Create(Ruins, CardType.Field, "Ruins", "เมื่อมียูนิตลงสนาม ทำความเสียหายมัน 1 หน่วย");
+            ruins.enterDamage = 1;
+            db.Add(ruins);
+
+            // the owner's wording (2026-12-20); what it does is Turn Start Heal
+            var home = CardDefinition.Create(TorielsHome, CardType.Field, "Toriel's Home", "เมื่อเริ่มต้นเทิร์นของแต่ละฝ่าย Soul ของเจ้าของจะได้ฟื้นฟูพลังชีวิต 1 หน่วย");
+            home.turnStartHeal = 1;
+            db.Add(home);
+
+            // the owner's wording (2026-12-20), the condition first as on the mock boss, and a space
+            // before the bracket so the line breaks there and not inside a word; what it does is the
+            // requirement and an Attack All entry
+            var toriel = CardDefinition.Create(Toriel, CardType.Boss, "Toriel",
+                "เงื่อนไข: ยูนิตได้รับความเสียหายหรือฟื้นฟูครบ 5 ครั้ง\nเมื่อโจมตี จะทำโจมตียูนิตทั้งหมดบนสนาม (รวมถึงฝั่งเดียวกันด้วย) แต่จะไม่ทำความเสียหาย Soul ของทั้งสองฝ่าย");
+            toriel.determinationCost = 3; toriel.atk = 1; toriel.hp = 6;
+            toriel.requirementKind = RequirementKind.DamageOrHealCount; toriel.requirementCount = 5;
+            toriel.effects.Add(CardEffect.AttackAll());
+            db.Add(toriel);
+            return db;
+        }
+    }
+}

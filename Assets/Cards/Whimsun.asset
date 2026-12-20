@@ -1,0 +1,43 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d15ae9f724d956144ab17bfecdf51ddb, type: 3}
+  m_Name: Whimsun
+  m_EditorClassIdentifier: UTCG.Core::UTCG.Core.CardDefinition
+  cardId: 102
+  cardType: 1
+  cardName: Whimsun
+  cardDescription: '"I can''t handle this..."'
+  determinationCost: 0
+  atk: 2
+  hp: 1
+  effect: "\u0E40\u0E21\u0E37\u0E48\u0E2D\u0E44\u0E21\u0E48\u0E21\u0E35\u0E21\u0E2D\u0E19\u0E2A\u0E40\u0E15\u0E2D\u0E23\u0E4C\u0E15\u0E31\u0E27\u0E2D\u0E37\u0E48\u0E19
+    \u0E1A\u0E19\u0E2A\u0E19\u0E32\u0E21\u0E40\u0E23\u0E32 ATK \u22122"
+  art: {fileID: -2063601608273859571, guid: 5d9c9a29a3e85d748a3926b62ea8866c, type: 3}
+  artAnimation: {fileID: 11400000, guid: 826740e41dbac5148a93a6d380dc075f, type: 2}
+  bgSound: {fileID: 0}
+  tribe: 0
+  keywords: 0
+  trapCondition: 0
+  autoTarget: 0
+  effectKind: 0
+  effectAmount: 0
+  effectTarget: 0
+  bonusDamage: 0
+  requirementKind: 0
+  requirementCard: {fileID: 0}
+  requirementCount: 0
+  effects:
+  - kind: 0
+    when: 1
+    amount: -2
+    chooseOne: 0
+    does: []

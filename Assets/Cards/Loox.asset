@@ -1,0 +1,43 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d15ae9f724d956144ab17bfecdf51ddb, type: 3}
+  m_Name: Loox
+  m_EditorClassIdentifier: UTCG.Core::UTCG.Core.CardDefinition
+  cardId: 104
+  cardType: 1
+  cardName: Loox
+  cardDescription: '"Please don''t pick on me."'
+  determinationCost: 1
+  atk: 1
+  hp: 2
+  effect: "\u0E40\u0E21\u0E37\u0E48\u0E2D\u0E1E\u0E25\u0E31\u0E07\u0E0A\u0E35\u0E27\u0E34\u0E15\u0E44\u0E21\u0E48\u0E40\u0E15\u0E47\u0E21
+    ATK +2"
+  art: {fileID: 2811110859497576818, guid: 9a28897203daf3b438795295c1bd97ee, type: 3}
+  artAnimation: {fileID: 11400000, guid: 6e57328a5a30b17429df2d6e815fe161, type: 2}
+  bgSound: {fileID: 0}
+  tribe: 0
+  keywords: 0
+  trapCondition: 0
+  autoTarget: 0
+  effectKind: 0
+  effectAmount: 0
+  effectTarget: 0
+  bonusDamage: 0
+  requirementKind: 0
+  requirementCard: {fileID: 0}
+  requirementCount: 0
+  effects:
+  - kind: 0
+    when: 3
+    amount: 2
+    chooseOne: 0
+    does: []

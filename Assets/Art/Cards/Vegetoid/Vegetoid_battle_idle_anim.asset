@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 00ceeac9aa08687448d0db5784ab73cf, type: 3}
+  m_Name: Vegetoid_battle_idle_anim
+  m_EditorClassIdentifier: UTCG.Core::UTCG.Core.FrameAnimation
+  frames:
+  - sprite: {fileID: 2350176750807418366, guid: 88e843f2b517bcc42b4cfde72793e3c0, type: 3}
+    seconds: 0.21
+  - sprite: {fileID: -1832386890406332331, guid: 88e843f2b517bcc42b4cfde72793e3c0, type: 3}
+    seconds: 0.33
+  - sprite: {fileID: -2763644162899490266, guid: 88e843f2b517bcc42b4cfde72793e3c0, type: 3}
+    seconds: 0.33
+  - sprite: {fileID: 4449994216175453889, guid: 88e843f2b517bcc42b4cfde72793e3c0, type: 3}
+    seconds: 0.3
+  - sprite: {fileID: 7652548809705086532, guid: 88e843f2b517bcc42b4cfde72793e3c0, type: 3}
+    seconds: 0.06
+  loop: 1

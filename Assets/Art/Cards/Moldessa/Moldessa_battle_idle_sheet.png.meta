@@ -1,0 +1,7500 @@
+fileFormatVersion: 2
+guid: 749b1d13f5f8d7a48828a466a5ea452c
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1952
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 46bbc110111061640800000000000000
+      internalID: 5050225204687321956
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_1
+      rect:
+        serializedVersion: 2
+        x: 114
+        y: 1952
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c28ff9097d953f1b0800000000000000
+      internalID: -5624052727276373972
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_2
+      rect:
+        serializedVersion: 2
+        x: 228
+        y: 1952
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e7cb20b3e918817b0800000000000000
+      internalID: -5253306448732832642
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_3
+      rect:
+        serializedVersion: 2
+        x: 342
+        y: 1952
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3fd91d3d114eccb10800000000000000
+      internalID: 2003226699492335091
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_4
+      rect:
+        serializedVersion: 2
+        x: 456
+        y: 1952
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cb0b3f351f068b590800000000000000
+      internalID: -7658264576731664196
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_5
+      rect:
+        serializedVersion: 2
+        x: 570
+        y: 1952
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bf9f0ea62bab78640800000000000000
+      internalID: 5082235979970968059
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_6
+      rect:
+        serializedVersion: 2
+        x: 684
+        y: 1952
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d66a79e69fa49ce90800000000000000
+      internalID: -7004985310235351443
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_7
+      rect:
+        serializedVersion: 2
+        x: 798
+        y: 1952
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ae64b19c8ec4346c0800000000000000
+      internalID: -4160397068070074646
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_8
+      rect:
+        serializedVersion: 2
+        x: 912
+        y: 1952
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ce20326ca6c5e7220800000000000000
+      internalID: 2485525658015564524
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_9
+      rect:
+        serializedVersion: 2
+        x: 1026
+        y: 1952
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d754a7588cfabb250800000000000000
+      internalID: 5961551807522686333
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_10
+      rect:
+        serializedVersion: 2
+        x: 1140
+        y: 1952
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bc9a57fb8cbd37f80800000000000000
+      internalID: -8109896848712029749
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_11
+      rect:
+        serializedVersion: 2
+        x: 1254
+        y: 1952
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7636dab3abb09cc20800000000000000
+      internalID: 3227123502480712551
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_12
+      rect:
+        serializedVersion: 2
+        x: 1368
+        y: 1952
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0511230aaaee9b100800000000000000
+      internalID: 124392881328886096
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_13
+      rect:
+        serializedVersion: 2
+        x: 1482
+        y: 1952
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6b17b22492dcaf270800000000000000
+      internalID: 8285160041588945334
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_14
+      rect:
+        serializedVersion: 2
+        x: 1596
+        y: 1952
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 66be7d93d7b456560800000000000000
+      internalID: 7306328971691944806
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_15
+      rect:
+        serializedVersion: 2
+        x: 1710
+        y: 1952
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 008dc56a71c463dd0800000000000000
+      internalID: -2506732478126041088
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_16
+      rect:
+        serializedVersion: 2
+        x: 1824
+        y: 1952
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5a4387631d3422380800000000000000
+      internalID: -8997554539691756379
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_17
+      rect:
+        serializedVersion: 2
+        x: 1938
+        y: 1952
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 805495abcac8b3830800000000000000
+      internalID: 4051986963238569224
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_18
+      rect:
+        serializedVersion: 2
+        x: 2052
+        y: 1952
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 10250d6cd9fa4f2a0800000000000000
+      internalID: -6704540853067558399
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_19
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1830
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: deb015d80a4f5bcc0800000000000000
+      internalID: -3695778948784780307
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_20
+      rect:
+        serializedVersion: 2
+        x: 114
+        y: 1830
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 303623c397256d940800000000000000
+      internalID: 5320530690439275267
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_21
+      rect:
+        serializedVersion: 2
+        x: 228
+        y: 1830
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dc53fb34dd9cada20800000000000000
+      internalID: 3088002446677456333
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_22
+      rect:
+        serializedVersion: 2
+        x: 342
+        y: 1830
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2de1307a78a7cc760800000000000000
+      internalID: 7479487804196724434
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_23
+      rect:
+        serializedVersion: 2
+        x: 456
+        y: 1830
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9d1cb0fb12b956c00800000000000000
+      internalID: 893290670344356313
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_24
+      rect:
+        serializedVersion: 2
+        x: 570
+        y: 1830
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 53e11a92184e2be20800000000000000
+      internalID: 3365003114999520821
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_25
+      rect:
+        serializedVersion: 2
+        x: 684
+        y: 1830
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5892d6bfd1d453450800000000000000
+      internalID: 6067840864119236997
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_26
+      rect:
+        serializedVersion: 2
+        x: 798
+        y: 1830
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ddedb780c645fced0800000000000000
+      internalID: -2391600054134907171
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_27
+      rect:
+        serializedVersion: 2
+        x: 912
+        y: 1830
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 492ca42f38ba646f0800000000000000
+      internalID: -700684108815482220
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_28
+      rect:
+        serializedVersion: 2
+        x: 1026
+        y: 1830
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 03a107bfcddae22f0800000000000000
+      internalID: -995667302979462608
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_29
+      rect:
+        serializedVersion: 2
+        x: 1140
+        y: 1830
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 05b12843e52a64340800000000000000
+      internalID: 4847740574402485072
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_30
+      rect:
+        serializedVersion: 2
+        x: 1254
+        y: 1830
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 182cc20a240d39510800000000000000
+      internalID: 1554815280946659969
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_31
+      rect:
+        serializedVersion: 2
+        x: 1368
+        y: 1830
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 35e59d9aa95e798c0800000000000000
+      internalID: -3992470092203336109
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_32
+      rect:
+        serializedVersion: 2
+        x: 1482
+        y: 1830
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 85cd2c703b982b8c0800000000000000
+      internalID: -3984971318247105448
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_33
+      rect:
+        serializedVersion: 2
+        x: 1596
+        y: 1830
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 989c67262acb6f220800000000000000
+      internalID: 2519408447183047049
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_34
+      rect:
+        serializedVersion: 2
+        x: 1710
+        y: 1830
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5b0d9e18e862bf360800000000000000
+      internalID: 7204394422416036021
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_35
+      rect:
+        serializedVersion: 2
+        x: 1824
+        y: 1830
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f54d66e4513df7e50800000000000000
+      internalID: 6809393250070615135
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_36
+      rect:
+        serializedVersion: 2
+        x: 1938
+        y: 1830
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dccdb9fbda8ce3a70800000000000000
+      internalID: 8808698569752829133
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_37
+      rect:
+        serializedVersion: 2
+        x: 2052
+        y: 1830
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a7c8ad77bcc89e750800000000000000
+      internalID: 6334749156390374522
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_38
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1708
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0b6468314694fd350800000000000000
+      internalID: 6043629919127619248
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_39
+      rect:
+        serializedVersion: 2
+        x: 114
+        y: 1708
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7f1aa650bf0d53510800000000000000
+      internalID: 1528357425108394487
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_40
+      rect:
+        serializedVersion: 2
+        x: 228
+        y: 1708
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 420f04050c1a18e20800000000000000
+      internalID: 3351137445092585508
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_41
+      rect:
+        serializedVersion: 2
+        x: 342
+        y: 1708
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 03475969f1ea99910800000000000000
+      internalID: 1844696973078524976
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_42
+      rect:
+        serializedVersion: 2
+        x: 456
+        y: 1708
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 849fd5d7ae870e980800000000000000
+      internalID: -8511670347209246392
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_43
+      rect:
+        serializedVersion: 2
+        x: 570
+        y: 1708
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a2a03bc76392986f0800000000000000
+      internalID: -681968554572838358
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_44
+      rect:
+        serializedVersion: 2
+        x: 684
+        y: 1708
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1767548833b682650800000000000000
+      internalID: 6208329955403986545
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_45
+      rect:
+        serializedVersion: 2
+        x: 798
+        y: 1708
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4d250122fe4994140800000000000000
+      internalID: 4704455040554783444
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_46
+      rect:
+        serializedVersion: 2
+        x: 912
+        y: 1708
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b6a3e883ef8c20f60800000000000000
+      internalID: 7999176882359515755
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_47
+      rect:
+        serializedVersion: 2
+        x: 1026
+        y: 1708
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1e6e9314fbdc16570800000000000000
+      internalID: 8458267796495263457
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_48
+      rect:
+        serializedVersion: 2
+        x: 1140
+        y: 1708
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 18968ed6e5f946710800000000000000
+      internalID: 1685647388463098241
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_49
+      rect:
+        serializedVersion: 2
+        x: 1254
+        y: 1708
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ff92f470fa06d2c40800000000000000
+      internalID: 5489149825692674559
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_50
+      rect:
+        serializedVersion: 2
+        x: 1368
+        y: 1708
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 67768c863178cfbd0800000000000000
+      internalID: -2595050767840155786
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_51
+      rect:
+        serializedVersion: 2
+        x: 1482
+        y: 1708
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2add06d0c14eee460800000000000000
+      internalID: 7273001257384598946
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_52
+      rect:
+        serializedVersion: 2
+        x: 1596
+        y: 1708
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e8eeb5c0b32cffa50800000000000000
+      internalID: 6557173141340941966
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_53
+      rect:
+        serializedVersion: 2
+        x: 1710
+        y: 1708
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aeeb1955e38b43e40800000000000000
+      internalID: 5635331611610431210
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_54
+      rect:
+        serializedVersion: 2
+        x: 1824
+        y: 1708
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 10afc67de452abbd0800000000000000
+      internalID: -2613735613183231487
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_55
+      rect:
+        serializedVersion: 2
+        x: 1938
+        y: 1708
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4b25d10eb16c85940800000000000000
+      internalID: 5285191985745711796
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_56
+      rect:
+        serializedVersion: 2
+        x: 2052
+        y: 1708
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c2cbaf821bf247f40800000000000000
+      internalID: 5725253464237980716
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_57
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1586
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c60faa5cd1f19c2c0800000000000000
+      internalID: -4410960147301863316
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_58
+      rect:
+        serializedVersion: 2
+        x: 114
+        y: 1586
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2a50b8f279ea3d8f0800000000000000
+      internalID: -516877567856540254
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_59
+      rect:
+        serializedVersion: 2
+        x: 228
+        y: 1586
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 708dde0538b530c80800000000000000
+      internalID: -8357735863912900601
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_60
+      rect:
+        serializedVersion: 2
+        x: 342
+        y: 1586
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9ba4ca0c90c433e20800000000000000
+      internalID: 3329088154327861945
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_61
+      rect:
+        serializedVersion: 2
+        x: 456
+        y: 1586
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c128660f10ad08ca0800000000000000
+      internalID: -6016569400303910372
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_62
+      rect:
+        serializedVersion: 2
+        x: 570
+        y: 1586
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 509a5100f24df2ce0800000000000000
+      internalID: -1427689258523186939
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_63
+      rect:
+        serializedVersion: 2
+        x: 684
+        y: 1586
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c4452d90991413cf0800000000000000
+      internalID: -274365976742308788
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_64
+      rect:
+        serializedVersion: 2
+        x: 798
+        y: 1586
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b68cad3dd685c6ea0800000000000000
+      internalID: -5878226184896329621
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_65
+      rect:
+        serializedVersion: 2
+        x: 912
+        y: 1586
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d015495267d55d550800000000000000
+      internalID: 6184952425281245453
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_66
+      rect:
+        serializedVersion: 2
+        x: 1026
+        y: 1586
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cb6d434e8f335e8e0800000000000000
+      internalID: -1664867343169956164
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_67
+      rect:
+        serializedVersion: 2
+        x: 1140
+        y: 1586
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bee974b63a1f90ec0800000000000000
+      internalID: -3600080742924181781
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_68
+      rect:
+        serializedVersion: 2
+        x: 1254
+        y: 1586
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 07ad9155f3ae2b670800000000000000
+      internalID: 8553156200061590128
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_69
+      rect:
+        serializedVersion: 2
+        x: 1368
+        y: 1586
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e48bef6dfa8e5b6b0800000000000000
+      internalID: -5281059146098100146
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_70
+      rect:
+        serializedVersion: 2
+        x: 1482
+        y: 1586
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 601508ecd5df12760800000000000000
+      internalID: 7431499439476330758
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_71
+      rect:
+        serializedVersion: 2
+        x: 1596
+        y: 1586
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e882bf5f99649bd30800000000000000
+      internalID: 4447663734075893902
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_72
+      rect:
+        serializedVersion: 2
+        x: 1710
+        y: 1586
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9c007176da71c3d70800000000000000
+      internalID: 9024113786869973193
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_73
+      rect:
+        serializedVersion: 2
+        x: 1824
+        y: 1586
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: beba0b54cea20db60800000000000000
+      internalID: 7768756551483960299
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_74
+      rect:
+        serializedVersion: 2
+        x: 1938
+        y: 1586
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cdadfcde968aa8800800000000000000
+      internalID: 615489472004348636
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_75
+      rect:
+        serializedVersion: 2
+        x: 2052
+        y: 1586
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cd3603b3022cd5440800000000000000
+      internalID: 4926307011100959708
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_76
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1464
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1f1515f5e17270e70800000000000000
+      internalID: 9081270185017561585
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_77
+      rect:
+        serializedVersion: 2
+        x: 114
+        y: 1464
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f967c9077d1014720800000000000000
+      internalID: 2828544065784280735
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_78
+      rect:
+        serializedVersion: 2
+        x: 228
+        y: 1464
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3699f8ad97f3eeaa0800000000000000
+      internalID: -6129892250214229661
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_79
+      rect:
+        serializedVersion: 2
+        x: 342
+        y: 1464
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 72df5340958fc9690800000000000000
+      internalID: -7593921810447074009
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_80
+      rect:
+        serializedVersion: 2
+        x: 456
+        y: 1464
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ff3f4663261327620800000000000000
+      internalID: 2770331018675418111
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_81
+      rect:
+        serializedVersion: 2
+        x: 570
+        y: 1464
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6d1d9fb3cb2786f90800000000000000
+      internalID: -6960187071315455530
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_82
+      rect:
+        serializedVersion: 2
+        x: 684
+        y: 1464
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f5e22af01157e09b0800000000000000
+      internalID: -5112019810881753505
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_83
+      rect:
+        serializedVersion: 2
+        x: 798
+        y: 1464
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 35bf4017788018820800000000000000
+      internalID: 2918623411322551123
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_84
+      rect:
+        serializedVersion: 2
+        x: 912
+        y: 1464
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7bf91ba8da6448cc0800000000000000
+      internalID: -3709762481876262985
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_85
+      rect:
+        serializedVersion: 2
+        x: 1026
+        y: 1464
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2b57c7c2da0d3fc40800000000000000
+      internalID: 5545005008417486258
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_86
+      rect:
+        serializedVersion: 2
+        x: 1140
+        y: 1464
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 79b477bc122ca2100800000000000000
+      internalID: 84092993463077783
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_87
+      rect:
+        serializedVersion: 2
+        x: 1254
+        y: 1464
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 60df4f0756b177f20800000000000000
+      internalID: 3420232564511931654
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_88
+      rect:
+        serializedVersion: 2
+        x: 1368
+        y: 1464
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a2c3729a1d62183c0800000000000000
+      internalID: -4359160282389988310
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_89
+      rect:
+        serializedVersion: 2
+        x: 1482
+        y: 1464
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 977b04dffc431b8f0800000000000000
+      internalID: -526581613513885831
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_90
+      rect:
+        serializedVersion: 2
+        x: 1596
+        y: 1464
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e061db33c32d0f7b0800000000000000
+      internalID: -5192419214350281202
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_91
+      rect:
+        serializedVersion: 2
+        x: 1710
+        y: 1464
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5a0f67a2bc295e370800000000000000
+      internalID: 8351242485316907173
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_92
+      rect:
+        serializedVersion: 2
+        x: 1824
+        y: 1464
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0cb1cb6172fc06c20800000000000000
+      internalID: 3197783502225152960
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_93
+      rect:
+        serializedVersion: 2
+        x: 1938
+        y: 1464
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1d70393a64c97d060800000000000000
+      internalID: 6978217974839838673
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_94
+      rect:
+        serializedVersion: 2
+        x: 2052
+        y: 1464
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f6f4c4b57e09f37d0800000000000000
+      internalID: -2936469108678701201
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_95
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1342
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 02d618fc1915ebd50800000000000000
+      internalID: 6754926177795796256
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_96
+      rect:
+        serializedVersion: 2
+        x: 114
+        y: 1342
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1efb0dd339290a040800000000000000
+      internalID: 4656883175796031457
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_97
+      rect:
+        serializedVersion: 2
+        x: 228
+        y: 1342
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 97f318e65ae47d5d0800000000000000
+      internalID: -3037872951207575687
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_98
+      rect:
+        serializedVersion: 2
+        x: 342
+        y: 1342
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cf24867f02152e6d0800000000000000
+      internalID: -2962716402824756484
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_99
+      rect:
+        serializedVersion: 2
+        x: 456
+        y: 1342
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5da13107aaadbf9d0800000000000000
+      internalID: -2739355522765219115
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_100
+      rect:
+        serializedVersion: 2
+        x: 570
+        y: 1342
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a45b30d09f19a1290800000000000000
+      internalID: -7918856495926364854
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_101
+      rect:
+        serializedVersion: 2
+        x: 684
+        y: 1342
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e765f8527e593ae00800000000000000
+      internalID: 1054851557734962814
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_102
+      rect:
+        serializedVersion: 2
+        x: 798
+        y: 1342
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cf49e15d6055b17c0800000000000000
+      internalID: -4099589547956988676
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_103
+      rect:
+        serializedVersion: 2
+        x: 912
+        y: 1342
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b7e774673ed055670800000000000000
+      internalID: 8526736740089036411
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_104
+      rect:
+        serializedVersion: 2
+        x: 1026
+        y: 1342
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: be820cf0b4f81e0e0800000000000000
+      internalID: -2242353586904225557
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_105
+      rect:
+        serializedVersion: 2
+        x: 1140
+        y: 1342
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0a9c3b7e9c7e66e90800000000000000
+      internalID: -7032678913730688608
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_106
+      rect:
+        serializedVersion: 2
+        x: 1254
+        y: 1342
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f2b4b491bcc922950800000000000000
+      internalID: 6422868414700407599
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_107
+      rect:
+        serializedVersion: 2
+        x: 1368
+        y: 1342
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9bc09b2c4a4409770800000000000000
+      internalID: 8615461561591991481
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_108
+      rect:
+        serializedVersion: 2
+        x: 1482
+        y: 1342
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e8f4a43997a36b9c0800000000000000
+      internalID: -3911874932488122482
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_109
+      rect:
+        serializedVersion: 2
+        x: 1596
+        y: 1342
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b8edaa08ff9d9f870800000000000000
+      internalID: 8717238245150875275
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_110
+      rect:
+        serializedVersion: 2
+        x: 1710
+        y: 1342
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 847eed4c6c6fec770800000000000000
+      internalID: 8633108869282719560
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_111
+      rect:
+        serializedVersion: 2
+        x: 1824
+        y: 1342
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 48b476b28761c4c10800000000000000
+      internalID: 2039029436672068484
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_112
+      rect:
+        serializedVersion: 2
+        x: 1938
+        y: 1342
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aab9aca4c7c887d20800000000000000
+      internalID: 3276523194370661290
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_113
+      rect:
+        serializedVersion: 2
+        x: 2052
+        y: 1342
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7b4f0cffeb117e020800000000000000
+      internalID: 2370883240866149559
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_114
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1220
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 78e9e1465153187b0800000000000000
+      internalID: -5223835726782751097
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_115
+      rect:
+        serializedVersion: 2
+        x: 114
+        y: 1220
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3c2c5a56c68f7c9c0800000000000000
+      internalID: -3906881007275097405
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_116
+      rect:
+        serializedVersion: 2
+        x: 228
+        y: 1220
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3d972aeb3e78781c0800000000000000
+      internalID: -4501479890307876397
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_117
+      rect:
+        serializedVersion: 2
+        x: 342
+        y: 1220
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 03d00e3e1c919a600800000000000000
+      internalID: 479943155834162480
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_118
+      rect:
+        serializedVersion: 2
+        x: 456
+        y: 1220
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9e4f8ccc40d8547f0800000000000000
+      internalID: -628941521193208599
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_119
+      rect:
+        serializedVersion: 2
+        x: 570
+        y: 1220
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0b418d92e6b417690800000000000000
+      internalID: -7606215359131544400
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_120
+      rect:
+        serializedVersion: 2
+        x: 684
+        y: 1220
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dc608d75438448d90800000000000000
+      internalID: -7096467723179784499
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_121
+      rect:
+        serializedVersion: 2
+        x: 798
+        y: 1220
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 32823661fa2005340800000000000000
+      internalID: 4850379749696153635
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_122
+      rect:
+        serializedVersion: 2
+        x: 912
+        y: 1220
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1f9f68ca4058e4090800000000000000
+      internalID: -8048349228943607311
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_123
+      rect:
+        serializedVersion: 2
+        x: 1026
+        y: 1220
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c45d7f679598a9460800000000000000
+      internalID: 7249257567547282764
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_124
+      rect:
+        serializedVersion: 2
+        x: 1140
+        y: 1220
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 54410788b827b6500800000000000000
+      internalID: 390531736312747077
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_125
+      rect:
+        serializedVersion: 2
+        x: 1254
+        y: 1220
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ec30a12900b19d9f0800000000000000
+      internalID: -443293399054154802
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_126
+      rect:
+        serializedVersion: 2
+        x: 1368
+        y: 1220
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dbda29be3ba898fe0800000000000000
+      internalID: -1186264521479377475
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_127
+      rect:
+        serializedVersion: 2
+        x: 1482
+        y: 1220
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8217a66e303863a10800000000000000
+      internalID: 1888841146502377768
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_128
+      rect:
+        serializedVersion: 2
+        x: 1596
+        y: 1220
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1b1990829633b5030800000000000000
+      internalID: 3484435263437509041
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_129
+      rect:
+        serializedVersion: 2
+        x: 1710
+        y: 1220
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0691a5c3f8ebb31b0800000000000000
+      internalID: -5675733382968239776
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_130
+      rect:
+        serializedVersion: 2
+        x: 1824
+        y: 1220
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9b15211e5f251ebc0800000000000000
+      internalID: -3755629398253743687
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_131
+      rect:
+        serializedVersion: 2
+        x: 1938
+        y: 1220
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9e66b8d4117312090800000000000000
+      internalID: -8061101310561523991
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_132
+      rect:
+        serializedVersion: 2
+        x: 2052
+        y: 1220
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9c30c9bdb373a61a0800000000000000
+      internalID: -6815574355844791351
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_133
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1098
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ed10f3ac5f6acc060800000000000000
+      internalID: 6975133497480380894
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_134
+      rect:
+        serializedVersion: 2
+        x: 114
+        y: 1098
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 35934f39524298350800000000000000
+      internalID: 6019382120772024659
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_135
+      rect:
+        serializedVersion: 2
+        x: 228
+        y: 1098
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c3f6b0545cd5538c0800000000000000
+      internalID: -4020203990509981892
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_136
+      rect:
+        serializedVersion: 2
+        x: 342
+        y: 1098
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b6fe042cddcc5a7c0800000000000000
+      internalID: -4060614236185759893
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_137
+      rect:
+        serializedVersion: 2
+        x: 456
+        y: 1098
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f2e751214f5585230800000000000000
+      internalID: 3627744006610714159
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_138
+      rect:
+        serializedVersion: 2
+        x: 570
+        y: 1098
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eeae9fe4b80e05ec0800000000000000
+      internalID: -3580114814829466898
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_139
+      rect:
+        serializedVersion: 2
+        x: 684
+        y: 1098
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9d453ed0f33c23e40800000000000000
+      internalID: 5634780759377269977
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_140
+      rect:
+        serializedVersion: 2
+        x: 798
+        y: 1098
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2e3411b4ca11da2b0800000000000000
+      internalID: -5571777732295965726
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_141
+      rect:
+        serializedVersion: 2
+        x: 912
+        y: 1098
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 07878553586b4a9e0800000000000000
+      internalID: -1610962083449898896
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_142
+      rect:
+        serializedVersion: 2
+        x: 1026
+        y: 1098
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3a47969b0487eabe0800000000000000
+      internalID: -1464100609464896349
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_143
+      rect:
+        serializedVersion: 2
+        x: 1140
+        y: 1098
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dffefedd46bf6b740800000000000000
+      internalID: 5167594033093013501
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_144
+      rect:
+        serializedVersion: 2
+        x: 1254
+        y: 1098
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a393359cd9c028410800000000000000
+      internalID: 1477757499558017338
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_145
+      rect:
+        serializedVersion: 2
+        x: 1368
+        y: 1098
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8d8d302c55efd4620800000000000000
+      internalID: 2760141790928689368
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_146
+      rect:
+        serializedVersion: 2
+        x: 1482
+        y: 1098
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a6c71e5dcf8afe070800000000000000
+      internalID: 8137908855555325034
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_147
+      rect:
+        serializedVersion: 2
+        x: 1596
+        y: 1098
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6b8ac95e3f61041f0800000000000000
+      internalID: -1062824275274323786
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_148
+      rect:
+        serializedVersion: 2
+        x: 1710
+        y: 1098
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2b47bb533dc4e5760800000000000000
+      internalID: 7448475303740667058
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_149
+      rect:
+        serializedVersion: 2
+        x: 1824
+        y: 1098
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c29e9434e2e8e1a50800000000000000
+      internalID: 6493784042063391020
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_150
+      rect:
+        serializedVersion: 2
+        x: 1938
+        y: 1098
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f628719709c5e6cf0800000000000000
+      internalID: -257166353136909713
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_151
+      rect:
+        serializedVersion: 2
+        x: 2052
+        y: 1098
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 07ba1687d1406fd80800000000000000
+      internalID: -8217375945470661776
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_152
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 976
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 73e7900f6345b52c0800000000000000
+      internalID: -4441864012538741193
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_153
+      rect:
+        serializedVersion: 2
+        x: 114
+        y: 976
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5e85282dda8fc44c0800000000000000
+      internalID: -4301790118600877851
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_154
+      rect:
+        serializedVersion: 2
+        x: 228
+        y: 976
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2c369670cd3a6ad30800000000000000
+      internalID: 4442418247860052930
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_155
+      rect:
+        serializedVersion: 2
+        x: 342
+        y: 976
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d1bde401cd281d600800000000000000
+      internalID: 491317716038114077
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_156
+      rect:
+        serializedVersion: 2
+        x: 456
+        y: 976
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8709c9e14c8faa950800000000000000
+      internalID: 6461250136627253368
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_157
+      rect:
+        serializedVersion: 2
+        x: 570
+        y: 976
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 48701fc0269c70890800000000000000
+      internalID: -7491798032146430076
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_158
+      rect:
+        serializedVersion: 2
+        x: 684
+        y: 976
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 39eb287bd4fac9cb0800000000000000
+      internalID: -4855813549886095725
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_159
+      rect:
+        serializedVersion: 2
+        x: 798
+        y: 976
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7570679a387f157c0800000000000000
+      internalID: -4084211242192468137
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_160
+      rect:
+        serializedVersion: 2
+        x: 912
+        y: 976
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 30c510fe043019520800000000000000
+      internalID: 2706948428449012739
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_161
+      rect:
+        serializedVersion: 2
+        x: 1026
+        y: 976
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a95f5b6978d6c8c30800000000000000
+      internalID: 4362982568131687834
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_162
+      rect:
+        serializedVersion: 2
+        x: 1140
+        y: 976
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 30a3346e46c63c5e0800000000000000
+      internalID: -1890548237949781501
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_163
+      rect:
+        serializedVersion: 2
+        x: 1254
+        y: 976
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b9b652aebd78fac30800000000000000
+      internalID: 4372863141795949467
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_164
+      rect:
+        serializedVersion: 2
+        x: 1368
+        y: 976
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eabc7c2cce5a12610800000000000000
+      internalID: 1594738179364604846
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_165
+      rect:
+        serializedVersion: 2
+        x: 1482
+        y: 976
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6d06a8ed81356f990800000000000000
+      internalID: -7352597975357824810
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_166
+      rect:
+        serializedVersion: 2
+        x: 1596
+        y: 976
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 651f7084904f8ba50800000000000000
+      internalID: 6537243179828638038
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_167
+      rect:
+        serializedVersion: 2
+        x: 1710
+        y: 976
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dde495760d3bc89a0800000000000000
+      internalID: -6229406476891762979
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_168
+      rect:
+        serializedVersion: 2
+        x: 1824
+        y: 976
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 97d6e90568484fc00800000000000000
+      internalID: 933516735185579385
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_169
+      rect:
+        serializedVersion: 2
+        x: 1938
+        y: 976
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 859846b808d071610800000000000000
+      internalID: 1591755839044356440
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_170
+      rect:
+        serializedVersion: 2
+        x: 2052
+        y: 976
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 86b0fe2f59c8968e0800000000000000
+      internalID: -1699672808701883544
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_171
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 854
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e2dbf7f2a3464c940800000000000000
+      internalID: 5315483661271809326
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_172
+      rect:
+        serializedVersion: 2
+        x: 114
+        y: 854
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d8d61890a3c830d60800000000000000
+      internalID: 7855276355959745933
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_173
+      rect:
+        serializedVersion: 2
+        x: 228
+        y: 854
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e3157bf837a7878b0800000000000000
+      internalID: -5154235136774549186
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_174
+      rect:
+        serializedVersion: 2
+        x: 342
+        y: 854
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8c285d1a926634d70800000000000000
+      internalID: 9026170407175422664
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_175
+      rect:
+        serializedVersion: 2
+        x: 456
+        y: 854
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1b29a7f4c9d300e70800000000000000
+      internalID: 9079324590336545457
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_176
+      rect:
+        serializedVersion: 2
+        x: 570
+        y: 854
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 352dd97b5def457b0800000000000000
+      internalID: -5236280272862981549
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_177
+      rect:
+        serializedVersion: 2
+        x: 684
+        y: 854
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4f5fde5b361e60a30800000000000000
+      internalID: 4181277122430367220
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_178
+      rect:
+        serializedVersion: 2
+        x: 798
+        y: 854
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ac401039f24263960800000000000000
+      internalID: 7581286809473189066
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_179
+      rect:
+        serializedVersion: 2
+        x: 912
+        y: 854
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 757bf46c20f7dd460800000000000000
+      internalID: 7268105023539623767
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_180
+      rect:
+        serializedVersion: 2
+        x: 1026
+        y: 854
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4a2faba3220fe95b0800000000000000
+      internalID: -5359582476719426908
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_181
+      rect:
+        serializedVersion: 2
+        x: 1140
+        y: 854
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2b859d4248a0bfa30800000000000000
+      internalID: 4250002236024379570
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_182
+      rect:
+        serializedVersion: 2
+        x: 1254
+        y: 854
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: edf2229dfb16f0d40800000000000000
+      internalID: 5552764342180655070
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_183
+      rect:
+        serializedVersion: 2
+        x: 1368
+        y: 854
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0773c428e83513a10800000000000000
+      internalID: 1887381590381442928
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_184
+      rect:
+        serializedVersion: 2
+        x: 1482
+        y: 854
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d6a20cf06396f0440800000000000000
+      internalID: 4904254200143161965
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_185
+      rect:
+        serializedVersion: 2
+        x: 1596
+        y: 854
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d957e7582f4868190800000000000000
+      internalID: -7960529114174163555
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_186
+      rect:
+        serializedVersion: 2
+        x: 1710
+        y: 854
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 336ad99aa7746ba50800000000000000
+      internalID: 6536490501332117043
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_187
+      rect:
+        serializedVersion: 2
+        x: 1824
+        y: 854
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 975954850973d0b60800000000000000
+      internalID: 7713882829851301241
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_188
+      rect:
+        serializedVersion: 2
+        x: 1938
+        y: 854
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e211633d66d93d990800000000000000
+      internalID: -7362367900864868050
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_189
+      rect:
+        serializedVersion: 2
+        x: 2052
+        y: 854
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2107d07f429c22220800000000000000
+      internalID: 2459749507098570770
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_190
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 732
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 070704d2f77228d70800000000000000
+      internalID: 9043834428886904944
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_191
+      rect:
+        serializedVersion: 2
+        x: 114
+        y: 732
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 792ddb9fc8e6e8130800000000000000
+      internalID: 3570913106315825815
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_192
+      rect:
+        serializedVersion: 2
+        x: 228
+        y: 732
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 909297b4eaefba1a0800000000000000
+      internalID: -6797059188041635575
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_193
+      rect:
+        serializedVersion: 2
+        x: 342
+        y: 732
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e94df5ae0f8cd3530800000000000000
+      internalID: 3836443394639385758
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_194
+      rect:
+        serializedVersion: 2
+        x: 456
+        y: 732
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1bca337d7519faba0800000000000000
+      internalID: -6075477565840839503
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_195
+      rect:
+        serializedVersion: 2
+        x: 570
+        y: 732
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ec813d49850b35240800000000000000
+      internalID: 4779357524070701262
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_196
+      rect:
+        serializedVersion: 2
+        x: 684
+        y: 732
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 836202bbe87aa69b0800000000000000
+      internalID: -5086068597694912968
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_197
+      rect:
+        serializedVersion: 2
+        x: 798
+        y: 732
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4cb1f654f75635020800000000000000
+      internalID: 2329317029580839876
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_198
+      rect:
+        serializedVersion: 2
+        x: 912
+        y: 732
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a05753bd6866bf8f0800000000000000
+      internalID: -505697803759684342
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_199
+      rect:
+        serializedVersion: 2
+        x: 1026
+        y: 732
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4ada7d1a2440b0e50800000000000000
+      internalID: 6776514748538662308
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_200
+      rect:
+        serializedVersion: 2
+        x: 1140
+        y: 732
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fded38002e580fa20800000000000000
+      internalID: 3094120149721276127
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_201
+      rect:
+        serializedVersion: 2
+        x: 1254
+        y: 732
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ac430b74ac20be470800000000000000
+      internalID: 8424830595736024266
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_202
+      rect:
+        serializedVersion: 2
+        x: 1368
+        y: 732
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 375256e59615bf7f0800000000000000
+      internalID: -577778614189873805
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_203
+      rect:
+        serializedVersion: 2
+        x: 1482
+        y: 732
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cd66c648f346a00b0800000000000000
+      internalID: -5761682549299714340
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_204
+      rect:
+        serializedVersion: 2
+        x: 1596
+        y: 732
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 719527a08c2a1f4c0800000000000000
+      internalID: -4255441192835983081
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_205
+      rect:
+        serializedVersion: 2
+        x: 1710
+        y: 732
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 16319fc7ec8d0c290800000000000000
+      internalID: -7872053767272066207
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_206
+      rect:
+        serializedVersion: 2
+        x: 1824
+        y: 732
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7ffcdec8d3e0a3110800000000000000
+      internalID: 1241320304814182391
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_207
+      rect:
+        serializedVersion: 2
+        x: 1938
+        y: 732
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1217fed7a59c2a210800000000000000
+      internalID: 1342857029406912801
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_208
+      rect:
+        serializedVersion: 2
+        x: 2052
+        y: 732
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a42be92e1ec448c00800000000000000
+      internalID: 901930358434345546
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_209
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 610
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 534ae4940dd00f2e0800000000000000
+      internalID: -2094158638493031371
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_210
+      rect:
+        serializedVersion: 2
+        x: 114
+        y: 610
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 149af6c5e1a3d36b0800000000000000
+      internalID: -5315028083153065663
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_211
+      rect:
+        serializedVersion: 2
+        x: 228
+        y: 610
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0d82cd1b989ea5280800000000000000
+      internalID: -9053667323271173936
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_212
+      rect:
+        serializedVersion: 2
+        x: 342
+        y: 610
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 04dae1caadb761d40800000000000000
+      internalID: 5554763369528864064
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_213
+      rect:
+        serializedVersion: 2
+        x: 456
+        y: 610
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3940c9afcfa6efaa0800000000000000
+      internalID: -6125340808408464237
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_214
+      rect:
+        serializedVersion: 2
+        x: 570
+        y: 610
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c9b69ab358eb87d00800000000000000
+      internalID: 970735199139228572
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_215
+      rect:
+        serializedVersion: 2
+        x: 684
+        y: 610
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1f71c3f407e234650800000000000000
+      internalID: 6215862970601969649
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_216
+      rect:
+        serializedVersion: 2
+        x: 798
+        y: 610
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d8ea5eb3049fac9a0800000000000000
+      internalID: -6211878681726046579
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_217
+      rect:
+        serializedVersion: 2
+        x: 912
+        y: 610
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5957515ec2957a830800000000000000
+      internalID: 4082329636591465877
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_218
+      rect:
+        serializedVersion: 2
+        x: 1026
+        y: 610
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7534bf6d829b96e30800000000000000
+      internalID: 4497329287962772311
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_219
+      rect:
+        serializedVersion: 2
+        x: 1140
+        y: 610
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dd23218e7274d9150800000000000000
+      internalID: 5880934925138539229
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_220
+      rect:
+        serializedVersion: 2
+        x: 1254
+        y: 610
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9347c7a4ee8da4610800000000000000
+      internalID: 1606334735074489401
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_221
+      rect:
+        serializedVersion: 2
+        x: 1368
+        y: 610
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 56a64b72a6fe8f000800000000000000
+      internalID: 70069033435949669
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_222
+      rect:
+        serializedVersion: 2
+        x: 1482
+        y: 610
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 29f967a64194a0b70800000000000000
+      internalID: 8865979168466575250
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_223
+      rect:
+        serializedVersion: 2
+        x: 1596
+        y: 610
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0077d20079e6b0b50800000000000000
+      internalID: 6560458877017356032
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_224
+      rect:
+        serializedVersion: 2
+        x: 1710
+        y: 610
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 31d6c5d1fd50ba500800000000000000
+      internalID: 408426647035604243
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_225
+      rect:
+        serializedVersion: 2
+        x: 1824
+        y: 610
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1b993b779feff7850800000000000000
+      internalID: 6377095944788482481
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_226
+      rect:
+        serializedVersion: 2
+        x: 1938
+        y: 610
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ce7873d7bdf8b82b0800000000000000
+      internalID: -5581209140334196756
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_227
+      rect:
+        serializedVersion: 2
+        x: 2052
+        y: 610
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a73fb66e2b95a6350800000000000000
+      internalID: 6010715277584233338
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_228
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 488
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e7ff89e5734fffe00800000000000000
+      internalID: 1080850954239672190
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_229
+      rect:
+        serializedVersion: 2
+        x: 114
+        y: 488
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 19445c2b2e35d1c00800000000000000
+      internalID: 872946135906731153
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_230
+      rect:
+        serializedVersion: 2
+        x: 228
+        y: 488
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d3aa16f9e7018dc20800000000000000
+      internalID: 3231350868664232509
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_231
+      rect:
+        serializedVersion: 2
+        x: 342
+        y: 488
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 39e92745161219d60800000000000000
+      internalID: 7895128323669532307
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_232
+      rect:
+        serializedVersion: 2
+        x: 456
+        y: 488
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e3de3118e1aed97a0800000000000000
+      internalID: -6368676881296528066
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_233
+      rect:
+        serializedVersion: 2
+        x: 570
+        y: 488
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 533168ff5f3c24ae0800000000000000
+      internalID: -1566474259050130635
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_234
+      rect:
+        serializedVersion: 2
+        x: 684
+        y: 488
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6e7fcdab4232c14f0800000000000000
+      internalID: -856771188446398490
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_235
+      rect:
+        serializedVersion: 2
+        x: 798
+        y: 488
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bb0b820fd8cd25b80800000000000000
+      internalID: -8407415052169596741
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_236
+      rect:
+        serializedVersion: 2
+        x: 912
+        y: 488
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ebde2816a4d152af0800000000000000
+      internalID: -421898784788517442
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_237
+      rect:
+        serializedVersion: 2
+        x: 1026
+        y: 488
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 76f8d80d5b10127b0800000000000000
+      internalID: -5250913810137641113
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_238
+      rect:
+        serializedVersion: 2
+        x: 1140
+        y: 488
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 43c4ec4ffff1339d0800000000000000
+      internalID: -2795855759482663884
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_239
+      rect:
+        serializedVersion: 2
+        x: 1254
+        y: 488
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 71533f8ac47170960800000000000000
+      internalID: 7568043316838872343
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_240
+      rect:
+        serializedVersion: 2
+        x: 1368
+        y: 488
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a0a8a7b3dc0ff37d0800000000000000
+      internalID: -2936363667765425654
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_241
+      rect:
+        serializedVersion: 2
+        x: 1482
+        y: 488
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 69b97d3fa21871a00800000000000000
+      internalID: 727191886323227542
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_242
+      rect:
+        serializedVersion: 2
+        x: 1596
+        y: 488
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f48596e9597d77660800000000000000
+      internalID: 7383607151705020495
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_243
+      rect:
+        serializedVersion: 2
+        x: 1710
+        y: 488
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1765a9a8b37d1c340800000000000000
+      internalID: 4882420121774741105
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_244
+      rect:
+        serializedVersion: 2
+        x: 1824
+        y: 488
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3b17c0f40f682b720800000000000000
+      internalID: 2860497080010174899
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_245
+      rect:
+        serializedVersion: 2
+        x: 1938
+        y: 488
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d4690530527fb42c0800000000000000
+      internalID: -4446188468756769203
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_246
+      rect:
+        serializedVersion: 2
+        x: 2052
+        y: 488
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 85f2c6e3d96382fc0800000000000000
+      internalID: -3519503059804999848
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_247
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 366
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4d62034595c0aafc0800000000000000
+      internalID: -3482957784013592876
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_248
+      rect:
+        serializedVersion: 2
+        x: 114
+        y: 366
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3272bc71515880a50800000000000000
+      internalID: 6487581588867196707
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_249
+      rect:
+        serializedVersion: 2
+        x: 228
+        y: 366
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e59d0bbb8c95b5c50800000000000000
+      internalID: 6655011593047300446
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_250
+      rect:
+        serializedVersion: 2
+        x: 342
+        y: 366
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 935a2ae19e0a33cf0800000000000000
+      internalID: -273698229237668551
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_251
+      rect:
+        serializedVersion: 2
+        x: 456
+        y: 366
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 47c1678d6f2f72e00800000000000000
+      internalID: 1020050982630202484
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_252
+      rect:
+        serializedVersion: 2
+        x: 570
+        y: 366
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ea7bb2d7593a3e3f0800000000000000
+      internalID: -872674040334272594
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_253
+      rect:
+        serializedVersion: 2
+        x: 684
+        y: 366
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6428db8a011bd0f90800000000000000
+      internalID: -6985732761873186234
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_254
+      rect:
+        serializedVersion: 2
+        x: 798
+        y: 366
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c4f9fb0ddbfef7370800000000000000
+      internalID: 8322634234934042444
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_255
+      rect:
+        serializedVersion: 2
+        x: 912
+        y: 366
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3bc2325edc3598a10800000000000000
+      internalID: 1912151660573174963
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_256
+      rect:
+        serializedVersion: 2
+        x: 1026
+        y: 366
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 136010e5ee3462850800000000000000
+      internalID: 6351839015511066161
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_257
+      rect:
+        serializedVersion: 2
+        x: 1140
+        y: 366
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bd2aaa8fd01a74280800000000000000
+      internalID: -9059095044053884197
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_258
+      rect:
+        serializedVersion: 2
+        x: 1254
+        y: 366
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8342f11dae2fd3150800000000000000
+      internalID: 5854102180996260920
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_259
+      rect:
+        serializedVersion: 2
+        x: 1368
+        y: 366
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6b02a89765edc4760800000000000000
+      internalID: 7443568747124236470
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_260
+      rect:
+        serializedVersion: 2
+        x: 1482
+        y: 366
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bb7ae6372fa2ade90800000000000000
+      internalID: -7000235449986930757
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_261
+      rect:
+        serializedVersion: 2
+        x: 1596
+        y: 366
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 170ebf46901b48d70800000000000000
+      internalID: 9044548605573849201
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_262
+      rect:
+        serializedVersion: 2
+        x: 1710
+        y: 366
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4ce4e3906a95f9aa0800000000000000
+      internalID: -6152099996310286652
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_263
+      rect:
+        serializedVersion: 2
+        x: 1824
+        y: 366
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c9967ab3b6d87ab20800000000000000
+      internalID: 3145638356443425180
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_264
+      rect:
+        serializedVersion: 2
+        x: 1938
+        y: 366
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3d5055290cf6e2040800000000000000
+      internalID: 4624756740235527635
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_265
+      rect:
+        serializedVersion: 2
+        x: 2052
+        y: 366
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 02449f4fdfda84130800000000000000
+      internalID: 3551279612429943840
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_266
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 244
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5974dcd857f1eb0e0800000000000000
+      internalID: -2252328173887993963
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_267
+      rect:
+        serializedVersion: 2
+        x: 114
+        y: 244
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ee6cf932aaaf2d0b0800000000000000
+      internalID: -5705222169275939090
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_268
+      rect:
+        serializedVersion: 2
+        x: 228
+        y: 244
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 67757e0b98b41fc00800000000000000
+      internalID: 932609652592957302
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_269
+      rect:
+        serializedVersion: 2
+        x: 342
+        y: 244
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 63043d9ce98827c40800000000000000
+      internalID: 5508615509799813174
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_270
+      rect:
+        serializedVersion: 2
+        x: 456
+        y: 244
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 23abce2e2c7b664b0800000000000000
+      internalID: -5447464651599332814
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_271
+      rect:
+        serializedVersion: 2
+        x: 570
+        y: 244
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 207c3c4de552e6480800000000000000
+      internalID: -8904138324038138110
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_272
+      rect:
+        serializedVersion: 2
+        x: 684
+        y: 244
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 46b776818b5b40370800000000000000
+      internalID: 8287949016556600164
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_273
+      rect:
+        serializedVersion: 2
+        x: 798
+        y: 244
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8e03747e3a1d875f0800000000000000
+      internalID: -758626035321851672
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_274
+      rect:
+        serializedVersion: 2
+        x: 912
+        y: 244
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 10fe823d76aae29c0800000000000000
+      internalID: -3950032460256317695
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_275
+      rect:
+        serializedVersion: 2
+        x: 1026
+        y: 244
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0de7afa6c4fd274f0800000000000000
+      internalID: -832357461804810544
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_276
+      rect:
+        serializedVersion: 2
+        x: 1140
+        y: 244
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f53bf7a2c183a9500800000000000000
+      internalID: 403696810226332511
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_277
+      rect:
+        serializedVersion: 2
+        x: 1254
+        y: 244
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f2f4b2b0c7d63bd30800000000000000
+      internalID: 4446017636675571503
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_278
+      rect:
+        serializedVersion: 2
+        x: 1368
+        y: 244
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9c3bda442985a3230800000000000000
+      internalID: 3619302635786318793
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_279
+      rect:
+        serializedVersion: 2
+        x: 1482
+        y: 244
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5e38069d5aef176a0800000000000000
+      internalID: -6453096802775170075
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_280
+      rect:
+        serializedVersion: 2
+        x: 1596
+        y: 244
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 07a88a1803737d670800000000000000
+      internalID: 8563373897941551728
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_281
+      rect:
+        serializedVersion: 2
+        x: 1710
+        y: 244
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1e9a0b6676d630400800000000000000
+      internalID: 289195091953756641
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_282
+      rect:
+        serializedVersion: 2
+        x: 1824
+        y: 244
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e61d20a515c8bd030800000000000000
+      internalID: 3520561814750548334
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_283
+      rect:
+        serializedVersion: 2
+        x: 1938
+        y: 244
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ab50797cdd60ee400800000000000000
+      internalID: 355228970214950330
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_284
+      rect:
+        serializedVersion: 2
+        x: 2052
+        y: 244
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 039efb51aadd2bba0800000000000000
+      internalID: -6074549224790300368
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_285
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 122
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ec4b135bfdc155c10800000000000000
+      internalID: 2041569753225606350
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_286
+      rect:
+        serializedVersion: 2
+        x: 114
+        y: 122
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 29b40f7526e460ee0800000000000000
+      internalID: -1295261658533311598
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_287
+      rect:
+        serializedVersion: 2
+        x: 228
+        y: 122
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 79841ceec8aaef4e0800000000000000
+      internalID: -1945930466699687785
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_288
+      rect:
+        serializedVersion: 2
+        x: 342
+        y: 122
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7b9f0dff35a6a5ca0800000000000000
+      internalID: -6027388242275272265
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_289
+      rect:
+        serializedVersion: 2
+        x: 456
+        y: 122
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5dd175794f57767d0800000000000000
+      internalID: -2925239739582308907
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_290
+      rect:
+        serializedVersion: 2
+        x: 570
+        y: 122
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9c52341ed045a14b0800000000000000
+      internalID: -5468966378897463863
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_291
+      rect:
+        serializedVersion: 2
+        x: 684
+        y: 122
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f4b55ea4fd31918d0800000000000000
+      internalID: -2875245037344171185
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_292
+      rect:
+        serializedVersion: 2
+        x: 798
+        y: 122
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 107a3b402f4110240800000000000000
+      internalID: 4756105711173478145
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_293
+      rect:
+        serializedVersion: 2
+        x: 912
+        y: 122
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 977a1d2a2863bd110800000000000000
+      internalID: 1286682053249705849
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_294
+      rect:
+        serializedVersion: 2
+        x: 1026
+        y: 122
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7adda00331fdf45e0800000000000000
+      internalID: -1923073242360521305
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_295
+      rect:
+        serializedVersion: 2
+        x: 1140
+        y: 122
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 409bff5d9a8918140800000000000000
+      internalID: 4720221739668191492
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_296
+      rect:
+        serializedVersion: 2
+        x: 1254
+        y: 122
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6919ab6eb079fe530800000000000000
+      internalID: 3886491080815448470
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_297
+      rect:
+        serializedVersion: 2
+        x: 1368
+        y: 122
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: da198b07af04b2640800000000000000
+      internalID: 5056206451030659501
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_298
+      rect:
+        serializedVersion: 2
+        x: 1482
+        y: 122
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 48ec362d92f842950800000000000000
+      internalID: 6423416378323357316
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_299
+      rect:
+        serializedVersion: 2
+        x: 1596
+        y: 122
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d1f51564652f53220800000000000000
+      internalID: 2465142823416061725
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_300
+      rect:
+        serializedVersion: 2
+        x: 1710
+        y: 122
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2b57b3828cc1569d0800000000000000
+      internalID: -2781785548837390926
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_301
+      rect:
+        serializedVersion: 2
+        x: 1824
+        y: 122
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4cbbe365808975170800000000000000
+      internalID: 8167163610833796036
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_302
+      rect:
+        serializedVersion: 2
+        x: 1938
+        y: 122
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3c430effc146cb2c0800000000000000
+      internalID: -4414543459015183165
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_303
+      rect:
+        serializedVersion: 2
+        x: 2052
+        y: 122
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 86e0432ac29fbdc30800000000000000
+      internalID: 4385372632270507624
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_304
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: df9662af6250f0a40800000000000000
+      internalID: 5336489748421044733
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_305
+      rect:
+        serializedVersion: 2
+        x: 114
+        y: 0
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e5a4110ca34d0c040800000000000000
+      internalID: 4665962562751384158
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_306
+      rect:
+        serializedVersion: 2
+        x: 228
+        y: 0
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d695d34dd54c13150800000000000000
+      internalID: 5850673298202777965
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_307
+      rect:
+        serializedVersion: 2
+        x: 342
+        y: 0
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 657b7ddc9143fe4c0800000000000000
+      internalID: -4256125837409536170
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_308
+      rect:
+        serializedVersion: 2
+        x: 456
+        y: 0
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 63f006bc1095903f0800000000000000
+      internalID: -934117583460757706
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_309
+      rect:
+        serializedVersion: 2
+        x: 570
+        y: 0
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 404299238d4010950800000000000000
+      internalID: 6413412670960641028
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_310
+      rect:
+        serializedVersion: 2
+        x: 684
+        y: 0
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 70a260bb7062056e0800000000000000
+      internalID: -1850937632204903929
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_311
+      rect:
+        serializedVersion: 2
+        x: 798
+        y: 0
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9b8c69f0fb8907bd0800000000000000
+      internalID: -2634437835644024647
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_312
+      rect:
+        serializedVersion: 2
+        x: 912
+        y: 0
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 36cb0f5fad667b0b0800000000000000
+      internalID: -5712984511681086365
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_313
+      rect:
+        serializedVersion: 2
+        x: 1026
+        y: 0
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4f32410f7f716e7d0800000000000000
+      internalID: -2889595757259381772
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_314
+      rect:
+        serializedVersion: 2
+        x: 1140
+        y: 0
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 80f457a4a1deaa6c0800000000000000
+      internalID: -4131229010984874232
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_315
+      rect:
+        serializedVersion: 2
+        x: 1254
+        y: 0
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a4e5e39a99dd94840800000000000000
+      internalID: 5208938096069860938
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_316
+      rect:
+        serializedVersion: 2
+        x: 1368
+        y: 0
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: de7db483ad32fa100800000000000000
+      internalID: 121355135116629997
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_317
+      rect:
+        serializedVersion: 2
+        x: 1482
+        y: 0
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b8f3076ee70bf1110800000000000000
+      internalID: 1233898882001289099
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_318
+      rect:
+        serializedVersion: 2
+        x: 1596
+        y: 0
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 88a2296400530e6a0800000000000000
+      internalID: -6422074793330070904
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_319
+      rect:
+        serializedVersion: 2
+        x: 1710
+        y: 0
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d59b15e4f65c9f930800000000000000
+      internalID: 4177587211208866141
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moldessa_battle_idle_320
+      rect:
+        serializedVersion: 2
+        x: 1824
+        y: 0
+        width: 112
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: df263a9cfd5ae1310800000000000000
+      internalID: 1377720916601168637
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Moldessa_battle_idle_0: 5050225204687321956
+      Moldessa_battle_idle_1: -5624052727276373972
+      Moldessa_battle_idle_10: -8109896848712029749
+      Moldessa_battle_idle_100: -7918856495926364854
+      Moldessa_battle_idle_101: 1054851557734962814
+      Moldessa_battle_idle_102: -4099589547956988676
+      Moldessa_battle_idle_103: 8526736740089036411
+      Moldessa_battle_idle_104: -2242353586904225557
+      Moldessa_battle_idle_105: -7032678913730688608
+      Moldessa_battle_idle_106: 6422868414700407599
+      Moldessa_battle_idle_107: 8615461561591991481
+      Moldessa_battle_idle_108: -3911874932488122482
+      Moldessa_battle_idle_109: 8717238245150875275
+      Moldessa_battle_idle_11: 3227123502480712551
+      Moldessa_battle_idle_110: 8633108869282719560
+      Moldessa_battle_idle_111: 2039029436672068484
+      Moldessa_battle_idle_112: 3276523194370661290
+      Moldessa_battle_idle_113: 2370883240866149559
+      Moldessa_battle_idle_114: -5223835726782751097
+      Moldessa_battle_idle_115: -3906881007275097405
+      Moldessa_battle_idle_116: -4501479890307876397
+      Moldessa_battle_idle_117: 479943155834162480
+      Moldessa_battle_idle_118: -628941521193208599
+      Moldessa_battle_idle_119: -7606215359131544400
+      Moldessa_battle_idle_12: 124392881328886096
+      Moldessa_battle_idle_120: -7096467723179784499
+      Moldessa_battle_idle_121: 4850379749696153635
+      Moldessa_battle_idle_122: -8048349228943607311
+      Moldessa_battle_idle_123: 7249257567547282764
+      Moldessa_battle_idle_124: 390531736312747077
+      Moldessa_battle_idle_125: -443293399054154802
+      Moldessa_battle_idle_126: -1186264521479377475
+      Moldessa_battle_idle_127: 1888841146502377768
+      Moldessa_battle_idle_128: 3484435263437509041
+      Moldessa_battle_idle_129: -5675733382968239776
+      Moldessa_battle_idle_13: 8285160041588945334
+      Moldessa_battle_idle_130: -3755629398253743687
+      Moldessa_battle_idle_131: -8061101310561523991
+      Moldessa_battle_idle_132: -6815574355844791351
+      Moldessa_battle_idle_133: 6975133497480380894
+      Moldessa_battle_idle_134: 6019382120772024659
+      Moldessa_battle_idle_135: -4020203990509981892
+      Moldessa_battle_idle_136: -4060614236185759893
+      Moldessa_battle_idle_137: 3627744006610714159
+      Moldessa_battle_idle_138: -3580114814829466898
+      Moldessa_battle_idle_139: 5634780759377269977
+      Moldessa_battle_idle_14: 7306328971691944806
+      Moldessa_battle_idle_140: -5571777732295965726
+      Moldessa_battle_idle_141: -1610962083449898896
+      Moldessa_battle_idle_142: -1464100609464896349
+      Moldessa_battle_idle_143: 5167594033093013501
+      Moldessa_battle_idle_144: 1477757499558017338
+      Moldessa_battle_idle_145: 2760141790928689368
+      Moldessa_battle_idle_146: 8137908855555325034
+      Moldessa_battle_idle_147: -1062824275274323786
+      Moldessa_battle_idle_148: 7448475303740667058
+      Moldessa_battle_idle_149: 6493784042063391020
+      Moldessa_battle_idle_15: -2506732478126041088
+      Moldessa_battle_idle_150: -257166353136909713
+      Moldessa_battle_idle_151: -8217375945470661776
+      Moldessa_battle_idle_152: -4441864012538741193
+      Moldessa_battle_idle_153: -4301790118600877851
+      Moldessa_battle_idle_154: 4442418247860052930
+      Moldessa_battle_idle_155: 491317716038114077
+      Moldessa_battle_idle_156: 6461250136627253368
+      Moldessa_battle_idle_157: -7491798032146430076
+      Moldessa_battle_idle_158: -4855813549886095725
+      Moldessa_battle_idle_159: -4084211242192468137
+      Moldessa_battle_idle_16: -8997554539691756379
+      Moldessa_battle_idle_160: 2706948428449012739
+      Moldessa_battle_idle_161: 4362982568131687834
+      Moldessa_battle_idle_162: -1890548237949781501
+      Moldessa_battle_idle_163: 4372863141795949467
+      Moldessa_battle_idle_164: 1594738179364604846
+      Moldessa_battle_idle_165: -7352597975357824810
+      Moldessa_battle_idle_166: 6537243179828638038
+      Moldessa_battle_idle_167: -6229406476891762979
+      Moldessa_battle_idle_168: 933516735185579385
+      Moldessa_battle_idle_169: 1591755839044356440
+      Moldessa_battle_idle_17: 4051986963238569224
+      Moldessa_battle_idle_170: -1699672808701883544
+      Moldessa_battle_idle_171: 5315483661271809326
+      Moldessa_battle_idle_172: 7855276355959745933
+      Moldessa_battle_idle_173: -5154235136774549186
+      Moldessa_battle_idle_174: 9026170407175422664
+      Moldessa_battle_idle_175: 9079324590336545457
+      Moldessa_battle_idle_176: -5236280272862981549
+      Moldessa_battle_idle_177: 4181277122430367220
+      Moldessa_battle_idle_178: 7581286809473189066
+      Moldessa_battle_idle_179: 7268105023539623767
+      Moldessa_battle_idle_18: -6704540853067558399
+      Moldessa_battle_idle_180: -5359582476719426908
+      Moldessa_battle_idle_181: 4250002236024379570
+      Moldessa_battle_idle_182: 5552764342180655070
+      Moldessa_battle_idle_183: 1887381590381442928
+      Moldessa_battle_idle_184: 4904254200143161965
+      Moldessa_battle_idle_185: -7960529114174163555
+      Moldessa_battle_idle_186: 6536490501332117043
+      Moldessa_battle_idle_187: 7713882829851301241
+      Moldessa_battle_idle_188: -7362367900864868050
+      Moldessa_battle_idle_189: 2459749507098570770
+      Moldessa_battle_idle_19: -3695778948784780307
+      Moldessa_battle_idle_190: 9043834428886904944
+      Moldessa_battle_idle_191: 3570913106315825815
+      Moldessa_battle_idle_192: -6797059188041635575
+      Moldessa_battle_idle_193: 3836443394639385758
+      Moldessa_battle_idle_194: -6075477565840839503
+      Moldessa_battle_idle_195: 4779357524070701262
+      Moldessa_battle_idle_196: -5086068597694912968
+      Moldessa_battle_idle_197: 2329317029580839876
+      Moldessa_battle_idle_198: -505697803759684342
+      Moldessa_battle_idle_199: 6776514748538662308
+      Moldessa_battle_idle_2: -5253306448732832642
+      Moldessa_battle_idle_20: 5320530690439275267
+      Moldessa_battle_idle_200: 3094120149721276127
+      Moldessa_battle_idle_201: 8424830595736024266
+      Moldessa_battle_idle_202: -577778614189873805
+      Moldessa_battle_idle_203: -5761682549299714340
+      Moldessa_battle_idle_204: -4255441192835983081
+      Moldessa_battle_idle_205: -7872053767272066207
+      Moldessa_battle_idle_206: 1241320304814182391
+      Moldessa_battle_idle_207: 1342857029406912801
+      Moldessa_battle_idle_208: 901930358434345546
+      Moldessa_battle_idle_209: -2094158638493031371
+      Moldessa_battle_idle_21: 3088002446677456333
+      Moldessa_battle_idle_210: -5315028083153065663
+      Moldessa_battle_idle_211: -9053667323271173936
+      Moldessa_battle_idle_212: 5554763369528864064
+      Moldessa_battle_idle_213: -6125340808408464237
+      Moldessa_battle_idle_214: 970735199139228572
+      Moldessa_battle_idle_215: 6215862970601969649
+      Moldessa_battle_idle_216: -6211878681726046579
+      Moldessa_battle_idle_217: 4082329636591465877
+      Moldessa_battle_idle_218: 4497329287962772311
+      Moldessa_battle_idle_219: 5880934925138539229
+      Moldessa_battle_idle_22: 7479487804196724434
+      Moldessa_battle_idle_220: 1606334735074489401
+      Moldessa_battle_idle_221: 70069033435949669
+      Moldessa_battle_idle_222: 8865979168466575250
+      Moldessa_battle_idle_223: 6560458877017356032
+      Moldessa_battle_idle_224: 408426647035604243
+      Moldessa_battle_idle_225: 6377095944788482481
+      Moldessa_battle_idle_226: -5581209140334196756
+      Moldessa_battle_idle_227: 6010715277584233338
+      Moldessa_battle_idle_228: 1080850954239672190
+      Moldessa_battle_idle_229: 872946135906731153
+      Moldessa_battle_idle_23: 893290670344356313
+      Moldessa_battle_idle_230: 3231350868664232509
+      Moldessa_battle_idle_231: 7895128323669532307
+      Moldessa_battle_idle_232: -6368676881296528066
+      Moldessa_battle_idle_233: -1566474259050130635
+      Moldessa_battle_idle_234: -856771188446398490
+      Moldessa_battle_idle_235: -8407415052169596741
+      Moldessa_battle_idle_236: -421898784788517442
+      Moldessa_battle_idle_237: -5250913810137641113
+      Moldessa_battle_idle_238: -2795855759482663884
+      Moldessa_battle_idle_239: 7568043316838872343
+      Moldessa_battle_idle_24: 3365003114999520821
+      Moldessa_battle_idle_240: -2936363667765425654
+      Moldessa_battle_idle_241: 727191886323227542
+      Moldessa_battle_idle_242: 7383607151705020495
+      Moldessa_battle_idle_243: 4882420121774741105
+      Moldessa_battle_idle_244: 2860497080010174899
+      Moldessa_battle_idle_245: -4446188468756769203
+      Moldessa_battle_idle_246: -3519503059804999848
+      Moldessa_battle_idle_247: -3482957784013592876
+      Moldessa_battle_idle_248: 6487581588867196707
+      Moldessa_battle_idle_249: 6655011593047300446
+      Moldessa_battle_idle_25: 6067840864119236997
+      Moldessa_battle_idle_250: -273698229237668551
+      Moldessa_battle_idle_251: 1020050982630202484
+      Moldessa_battle_idle_252: -872674040334272594
+      Moldessa_battle_idle_253: -6985732761873186234
+      Moldessa_battle_idle_254: 8322634234934042444
+      Moldessa_battle_idle_255: 1912151660573174963
+      Moldessa_battle_idle_256: 6351839015511066161
+      Moldessa_battle_idle_257: -9059095044053884197
+      Moldessa_battle_idle_258: 5854102180996260920
+      Moldessa_battle_idle_259: 7443568747124236470
+      Moldessa_battle_idle_26: -2391600054134907171
+      Moldessa_battle_idle_260: -7000235449986930757
+      Moldessa_battle_idle_261: 9044548605573849201
+      Moldessa_battle_idle_262: -6152099996310286652
+      Moldessa_battle_idle_263: 3145638356443425180
+      Moldessa_battle_idle_264: 4624756740235527635
+      Moldessa_battle_idle_265: 3551279612429943840
+      Moldessa_battle_idle_266: -2252328173887993963
+      Moldessa_battle_idle_267: -5705222169275939090
+      Moldessa_battle_idle_268: 932609652592957302
+      Moldessa_battle_idle_269: 5508615509799813174
+      Moldessa_battle_idle_27: -700684108815482220
+      Moldessa_battle_idle_270: -5447464651599332814
+      Moldessa_battle_idle_271: -8904138324038138110
+      Moldessa_battle_idle_272: 8287949016556600164
+      Moldessa_battle_idle_273: -758626035321851672
+      Moldessa_battle_idle_274: -3950032460256317695
+      Moldessa_battle_idle_275: -832357461804810544
+      Moldessa_battle_idle_276: 403696810226332511
+      Moldessa_battle_idle_277: 4446017636675571503
+      Moldessa_battle_idle_278: 3619302635786318793
+      Moldessa_battle_idle_279: -6453096802775170075
+      Moldessa_battle_idle_28: -995667302979462608
+      Moldessa_battle_idle_280: 8563373897941551728
+      Moldessa_battle_idle_281: 289195091953756641
+      Moldessa_battle_idle_282: 3520561814750548334
+      Moldessa_battle_idle_283: 355228970214950330
+      Moldessa_battle_idle_284: -6074549224790300368
+      Moldessa_battle_idle_285: 2041569753225606350
+      Moldessa_battle_idle_286: -1295261658533311598
+      Moldessa_battle_idle_287: -1945930466699687785
+      Moldessa_battle_idle_288: -6027388242275272265
+      Moldessa_battle_idle_289: -2925239739582308907
+      Moldessa_battle_idle_29: 4847740574402485072
+      Moldessa_battle_idle_290: -5468966378897463863
+      Moldessa_battle_idle_291: -2875245037344171185
+      Moldessa_battle_idle_292: 4756105711173478145
+      Moldessa_battle_idle_293: 1286682053249705849
+      Moldessa_battle_idle_294: -1923073242360521305
+      Moldessa_battle_idle_295: 4720221739668191492
+      Moldessa_battle_idle_296: 3886491080815448470
+      Moldessa_battle_idle_297: 5056206451030659501
+      Moldessa_battle_idle_298: 6423416378323357316
+      Moldessa_battle_idle_299: 2465142823416061725
+      Moldessa_battle_idle_3: 2003226699492335091
+      Moldessa_battle_idle_30: 1554815280946659969
+      Moldessa_battle_idle_300: -2781785548837390926
+      Moldessa_battle_idle_301: 8167163610833796036
+      Moldessa_battle_idle_302: -4414543459015183165
+      Moldessa_battle_idle_303: 4385372632270507624
+      Moldessa_battle_idle_304: 5336489748421044733
+      Moldessa_battle_idle_305: 4665962562751384158
+      Moldessa_battle_idle_306: 5850673298202777965
+      Moldessa_battle_idle_307: -4256125837409536170
+      Moldessa_battle_idle_308: -934117583460757706
+      Moldessa_battle_idle_309: 6413412670960641028
+      Moldessa_battle_idle_31: -3992470092203336109
+      Moldessa_battle_idle_310: -1850937632204903929
+      Moldessa_battle_idle_311: -2634437835644024647
+      Moldessa_battle_idle_312: -5712984511681086365
+      Moldessa_battle_idle_313: -2889595757259381772
+      Moldessa_battle_idle_314: -4131229010984874232
+      Moldessa_battle_idle_315: 5208938096069860938
+      Moldessa_battle_idle_316: 121355135116629997
+      Moldessa_battle_idle_317: 1233898882001289099
+      Moldessa_battle_idle_318: -6422074793330070904
+      Moldessa_battle_idle_319: 4177587211208866141
+      Moldessa_battle_idle_32: -3984971318247105448
+      Moldessa_battle_idle_320: 1377720916601168637
+      Moldessa_battle_idle_33: 2519408447183047049
+      Moldessa_battle_idle_34: 7204394422416036021
+      Moldessa_battle_idle_35: 6809393250070615135
+      Moldessa_battle_idle_36: 8808698569752829133
+      Moldessa_battle_idle_37: 6334749156390374522
+      Moldessa_battle_idle_38: 6043629919127619248
+      Moldessa_battle_idle_39: 1528357425108394487
+      Moldessa_battle_idle_4: -7658264576731664196
+      Moldessa_battle_idle_40: 3351137445092585508
+      Moldessa_battle_idle_41: 1844696973078524976
+      Moldessa_battle_idle_42: -8511670347209246392
+      Moldessa_battle_idle_43: -681968554572838358
+      Moldessa_battle_idle_44: 6208329955403986545
+      Moldessa_battle_idle_45: 4704455040554783444
+      Moldessa_battle_idle_46: 7999176882359515755
+      Moldessa_battle_idle_47: 8458267796495263457
+      Moldessa_battle_idle_48: 1685647388463098241
+      Moldessa_battle_idle_49: 5489149825692674559
+      Moldessa_battle_idle_5: 5082235979970968059
+      Moldessa_battle_idle_50: -2595050767840155786
+      Moldessa_battle_idle_51: 7273001257384598946
+      Moldessa_battle_idle_52: 6557173141340941966
+      Moldessa_battle_idle_53: 5635331611610431210
+      Moldessa_battle_idle_54: -2613735613183231487
+      Moldessa_battle_idle_55: 5285191985745711796
+      Moldessa_battle_idle_56: 5725253464237980716
+      Moldessa_battle_idle_57: -4410960147301863316
+      Moldessa_battle_idle_58: -516877567856540254
+      Moldessa_battle_idle_59: -8357735863912900601
+      Moldessa_battle_idle_6: -7004985310235351443
+      Moldessa_battle_idle_60: 3329088154327861945
+      Moldessa_battle_idle_61: -6016569400303910372
+      Moldessa_battle_idle_62: -1427689258523186939
+      Moldessa_battle_idle_63: -274365976742308788
+      Moldessa_battle_idle_64: -5878226184896329621
+      Moldessa_battle_idle_65: 6184952425281245453
+      Moldessa_battle_idle_66: -1664867343169956164
+      Moldessa_battle_idle_67: -3600080742924181781
+      Moldessa_battle_idle_68: 8553156200061590128
+      Moldessa_battle_idle_69: -5281059146098100146
+      Moldessa_battle_idle_7: -4160397068070074646
+      Moldessa_battle_idle_70: 7431499439476330758
+      Moldessa_battle_idle_71: 4447663734075893902
+      Moldessa_battle_idle_72: 9024113786869973193
+      Moldessa_battle_idle_73: 7768756551483960299
+      Moldessa_battle_idle_74: 615489472004348636
+      Moldessa_battle_idle_75: 4926307011100959708
+      Moldessa_battle_idle_76: 9081270185017561585
+      Moldessa_battle_idle_77: 2828544065784280735
+      Moldessa_battle_idle_78: -6129892250214229661
+      Moldessa_battle_idle_79: -7593921810447074009
+      Moldessa_battle_idle_8: 2485525658015564524
+      Moldessa_battle_idle_80: 2770331018675418111
+      Moldessa_battle_idle_81: -6960187071315455530
+      Moldessa_battle_idle_82: -5112019810881753505
+      Moldessa_battle_idle_83: 2918623411322551123
+      Moldessa_battle_idle_84: -3709762481876262985
+      Moldessa_battle_idle_85: 5545005008417486258
+      Moldessa_battle_idle_86: 84092993463077783
+      Moldessa_battle_idle_87: 3420232564511931654
+      Moldessa_battle_idle_88: -4359160282389988310
+      Moldessa_battle_idle_89: -526581613513885831
+      Moldessa_battle_idle_9: 5961551807522686333
+      Moldessa_battle_idle_90: -5192419214350281202
+      Moldessa_battle_idle_91: 8351242485316907173
+      Moldessa_battle_idle_92: 3197783502225152960
+      Moldessa_battle_idle_93: 6978217974839838673
+      Moldessa_battle_idle_94: -2936469108678701201
+      Moldessa_battle_idle_95: 6754926177795796256
+      Moldessa_battle_idle_96: 4656883175796031457
+      Moldessa_battle_idle_97: -3037872951207575687
+      Moldessa_battle_idle_98: -2962716402824756484
+      Moldessa_battle_idle_99: -2739355522765219115
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

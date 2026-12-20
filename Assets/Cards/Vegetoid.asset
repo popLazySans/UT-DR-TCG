@@ -1,0 +1,48 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d15ae9f724d956144ab17bfecdf51ddb, type: 3}
+  m_Name: Vegetoid
+  m_EditorClassIdentifier: UTCG.Core::UTCG.Core.CardDefinition
+  cardId: 105
+  cardType: 1
+  cardName: Vegetoid
+  cardDescription: '"Eat Your Greens"'
+  determinationCost: 1
+  atk: 1
+  hp: 3
+  effect: "Killed: \u0E1F\u0E37\u0E49\u0E19\u0E1F\u0E39\u0E1E\u0E25\u0E31\u0E07\u0E0A\u0E35\u0E27\u0E34\u0E15
+    Soul \u0E02\u0E2D\u0E07\u0E28\u0E31\u0E15\u0E23\u0E39 4"
+  art: {fileID: 2350176750807418366, guid: 88e843f2b517bcc42b4cfde72793e3c0, type: 3}
+  artAnimation: {fileID: 11400000, guid: c3b9f3ef465a6bc45b4950c52f6a0cbe, type: 2}
+  bgSound: {fileID: 0}
+  tribe: 0
+  keywords: 0
+  trapCondition: 0
+  autoTarget: 0
+  effectKind: 0
+  effectAmount: 0
+  effectTarget: 0
+  bonusDamage: 0
+  requirementKind: 0
+  requirementCard: {fileID: 0}
+  requirementCount: 0
+  effects:
+  - kind: 2
+    when: 0
+    amount: 0
+    chooseOne: 0
+    does:
+    - kind: 0
+      who: 1
+      amount: 4
+      atk: 0
+      hp: 0

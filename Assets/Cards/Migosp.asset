@@ -1,0 +1,43 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d15ae9f724d956144ab17bfecdf51ddb, type: 3}
+  m_Name: Migosp
+  m_EditorClassIdentifier: UTCG.Core::UTCG.Core.CardDefinition
+  cardId: 106
+  cardType: 1
+  cardName: Migosp
+  cardDescription: '"LEGION! WE ARE LEGION"'
+  determinationCost: 1
+  atk: 0
+  hp: 2
+  effect: "\u0E40\u0E21\u0E37\u0E48\u0E2D\u0E21\u0E35\u0E21\u0E2D\u0E19\u0E2A\u0E40\u0E15\u0E2D\u0E23\u0E4C\u0E15\u0E31\u0E27\u0E2D\u0E37\u0E48\u0E19
+    \u0E1A\u0E19\u0E2A\u0E19\u0E32\u0E21\u0E40\u0E23\u0E32 ATK +2"
+  art: {fileID: 5972981941306327402, guid: a5dab0057a92911428dc681203cf7185, type: 3}
+  artAnimation: {fileID: 11400000, guid: ffbf957ea1a03aa4096ec14399454c0d, type: 2}
+  bgSound: {fileID: 0}
+  tribe: 0
+  keywords: 0
+  trapCondition: 0
+  autoTarget: 0
+  effectKind: 0
+  effectAmount: 0
+  effectTarget: 0
+  bonusDamage: 0
+  requirementKind: 0
+  requirementCard: {fileID: 0}
+  requirementCount: 0
+  effects:
+  - kind: 0
+    when: 2
+    amount: 2
+    chooseOne: 0
+    does: []

@@ -1,0 +1,27 @@
+{
+    "name": "UTCG.Tests.PlayMode",
+    "rootNamespace": "UTCG.Tests.PlayMode",
+    "references": [
+        "UTCG.Core",
+        "UTCG.AI",
+        "UTCG.Presentation",
+        "UnityEngine.UI",
+        "Unity.TextMeshPro",
+        "NameFit",
+        "UnityEngine.TestRunner",
+        "UnityEditor.TestRunner"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": true,
+    "precompiledReferences": [
+        "nunit.framework.dll"
+    ],
+    "autoReferenced": false,
+    "defineConstraints": [
+        "UNITY_INCLUDE_TESTS"
+    ],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

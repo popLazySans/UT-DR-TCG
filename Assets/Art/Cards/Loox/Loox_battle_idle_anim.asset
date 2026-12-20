@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 00ceeac9aa08687448d0db5784ab73cf, type: 3}
+  m_Name: Loox_battle_idle_anim
+  m_EditorClassIdentifier: UTCG.Core::UTCG.Core.FrameAnimation
+  frames:
+  - sprite: {fileID: 2811110859497576818, guid: 9a28897203daf3b438795295c1bd97ee, type: 3}
+    seconds: 0.36
+  - sprite: {fileID: 3219913934063314580, guid: 9a28897203daf3b438795295c1bd97ee, type: 3}
+    seconds: 0.06
+  - sprite: {fileID: -2527811791415270735, guid: 9a28897203daf3b438795295c1bd97ee, type: 3}
+    seconds: 0.12
+  - sprite: {fileID: 3997659315460223789, guid: 9a28897203daf3b438795295c1bd97ee, type: 3}
+    seconds: 0.06
+  - sprite: {fileID: 3863681918316773670, guid: 9a28897203daf3b438795295c1bd97ee, type: 3}
+    seconds: 0.72
+  - sprite: {fileID: -6436158809775876840, guid: 9a28897203daf3b438795295c1bd97ee, type: 3}
+    seconds: 0.06
+  - sprite: {fileID: -5261609454266713370, guid: 9a28897203daf3b438795295c1bd97ee, type: 3}
+    seconds: 0.12
+  - sprite: {fileID: 6836518177219267855, guid: 9a28897203daf3b438795295c1bd97ee, type: 3}
+    seconds: 0.06
+  - sprite: {fileID: -7169608154815486866, guid: 9a28897203daf3b438795295c1bd97ee, type: 3}
+    seconds: 0.51
+  loop: 1

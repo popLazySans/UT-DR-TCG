@@ -1,0 +1,2187 @@
+fileFormatVersion: 2
+guid: 8c723ad048146914b9210df5ec022e27
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Parsnik_battle_idle_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1032
+        width: 114
+        height: 127
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a17ed4fdf28c6d5c0800000000000000
+      internalID: -4190942295286225126
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Parsnik_battle_idle_1
+      rect:
+        serializedVersion: 2
+        x: 116
+        y: 1032
+        width: 114
+        height: 127
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9563bff48b73da5b0800000000000000
+      internalID: -5355563117118278055
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Parsnik_battle_idle_2
+      rect:
+        serializedVersion: 2
+        x: 232
+        y: 1032
+        width: 114
+        height: 127
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e3e21f7fa9ab4c420800000000000000
+      internalID: 2649447655548202558
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Parsnik_battle_idle_3
+      rect:
+        serializedVersion: 2
+        x: 348
+        y: 1032
+        width: 114
+        height: 127
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c6f8184c7fe5d03c0800000000000000
+      internalID: -4391749643369607316
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Parsnik_battle_idle_4
+      rect:
+        serializedVersion: 2
+        x: 464
+        y: 1032
+        width: 114
+        height: 127
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7bacfbbc495f94af0800000000000000
+      internalID: -411527871505380681
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Parsnik_battle_idle_5
+      rect:
+        serializedVersion: 2
+        x: 580
+        y: 1032
+        width: 114
+        height: 127
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 636fc156dba2fe820800000000000000
+      internalID: 2949623273884546614
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Parsnik_battle_idle_6
+      rect:
+        serializedVersion: 2
+        x: 696
+        y: 1032
+        width: 114
+        height: 127
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b2cb726cd1782d6f0800000000000000
+      internalID: -661317633321747413
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Parsnik_battle_idle_7
+      rect:
+        serializedVersion: 2
+        x: 812
+        y: 1032
+        width: 114
+        height: 127
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bab9499ffe42acbe0800000000000000
+      internalID: -1456310916397884501
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Parsnik_battle_idle_8
+      rect:
+        serializedVersion: 2
+        x: 928
+        y: 1032
+        width: 114
+        height: 127
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4b1f9a0fea5aba580800000000000000
+      internalID: -8814769674867052108
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Parsnik_battle_idle_9
+      rect:
+        serializedVersion: 2
+        x: 1044
+        y: 1032
+        width: 114
+        height: 127
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b5d1d08dbf56c2a30800000000000000
+      internalID: 4191837485511023963
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Parsnik_battle_idle_10
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 903
+        width: 114
+        height: 127
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2ed95dd22bcc35e50800000000000000
+      internalID: 6797001328277429730
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Parsnik_battle_idle_11
+      rect:
+        serializedVersion: 2
+        x: 116
+        y: 903
+        width: 114
+        height: 127
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9920cd6c5abd27bb0800000000000000
+      internalID: -4939644336219618663
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Parsnik_battle_idle_12
+      rect:
+        serializedVersion: 2
+        x: 232
+        y: 903
+        width: 114
+        height: 127
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d257b81c7bb1a0390800000000000000
+      internalID: -7851432524326931155
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Parsnik_battle_idle_13
+      rect:
+        serializedVersion: 2
+        x: 348
+        y: 903
+        width: 114
+        height: 127
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ada943b886bd21de0800000000000000
+      internalID: -1363786495081276710
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Parsnik_battle_idle_14
+      rect:
+        serializedVersion: 2
+        x: 464
+        y: 903
+        width: 114
+        height: 127
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4782959aa3f3d2950800000000000000
+      internalID: 6425861764509411444
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Parsnik_battle_idle_15
+      rect:
+        serializedVersion: 2
+        x: 580
+        y: 903
+        width: 114
+        height: 127
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c2cdd67686313e7d0800000000000000
+      internalID: -2890445196708946900
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Parsnik_battle_idle_16
+      rect:
+        serializedVersion: 2
+        x: 696
+        y: 903
+        width: 114
+        height: 127
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f862e1a80b34de4f0800000000000000
+      internalID: -797907133464172913
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Parsnik_battle_idle_17
+      rect:
+        serializedVersion: 2
+        x: 812
+        y: 903
+        width: 114
+        height: 127
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b4f03d5aefd054ae0800000000000000
+      internalID: -1565829908086452405
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Parsnik_battle_idle_18
+      rect:
+        serializedVersion: 2
+        x: 928
+        y: 903
+        width: 114
+        height: 127
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b9f4e64e28f0a84f0800000000000000
+      internalID: -825830526816464997
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Parsnik_battle_idle_19
+      rect:
+        serializedVersion: 2
+        x: 1044
+        y: 903
+        width: 114
+        height: 127
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d69aec6293994a850800000000000000
+      internalID: 6387398642261469549
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Parsnik_battle_idle_20
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 774
+        width: 114
+        height: 127
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6345e17fa4d8479f0800000000000000
+      internalID: -471596707854003146
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Parsnik_battle_idle_21
+      rect:
+        serializedVersion: 2
+        x: 116
+        y: 774
+        width: 114
+        height: 127
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0f4c8cee04deaff10800000000000000
+      internalID: 2304415022493254896
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Parsnik_battle_idle_22
+      rect:
+        serializedVersion: 2
+        x: 232
+        y: 774
+        width: 114
+        height: 127
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a04735ac6c030e1f0800000000000000
+      internalID: -1017759885429607414
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Parsnik_battle_idle_23
+      rect:
+        serializedVersion: 2
+        x: 348
+        y: 774
+        width: 114
+        height: 127
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b472a850e658aaf00800000000000000
+      internalID: 1128861364195567435
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Parsnik_battle_idle_24
+      rect:
+        serializedVersion: 2
+        x: 464
+        y: 774
+        width: 114
+        height: 127
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 62d786c8c8cd2d380800000000000000
+      internalID: -8947847013422564058
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Parsnik_battle_idle_25
+      rect:
+        serializedVersion: 2
+        x: 580
+        y: 774
+        width: 114
+        height: 127
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aa6e15dcec7e9caf0800000000000000
+      internalID: -375514218514749782
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Parsnik_battle_idle_26
+      rect:
+        serializedVersion: 2
+        x: 696
+        y: 774
+        width: 114
+        height: 127
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0c81cf8bc307d3d10800000000000000
+      internalID: 2106963606783137984
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Parsnik_battle_idle_27
+      rect:
+        serializedVersion: 2
+        x: 812
+        y: 774
+        width: 114
+        height: 127
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d54ef5b4f5d62a8a0800000000000000
+      internalID: -6295349073056635811
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Parsnik_battle_idle_28
+      rect:
+        serializedVersion: 2
+        x: 928
+        y: 774
+        width: 114
+        height: 127
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5b35e6b76a17dae30800000000000000
+      internalID: 4516390961171813301
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Parsnik_battle_idle_29
+      rect:
+        serializedVersion: 2
+        x: 1044
+        y: 774
+        width: 114
+        height: 127
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ef34a239c133997f0800000000000000
+      internalID: -605396477083499522
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Parsnik_battle_idle_30
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 645
+        width: 114
+        height: 127
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1e2261187fa0fc4e0800000000000000
+      internalID: -1959335254743964959
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Parsnik_battle_idle_31
+      rect:
+        serializedVersion: 2
+        x: 116
+        y: 645
+        width: 114
+        height: 127
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 36a83bc25790df0c0800000000000000
+      internalID: -4540462450453804445
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Parsnik_battle_idle_32
+      rect:
+        serializedVersion: 2
+        x: 232
+        y: 645
+        width: 114
+        height: 127
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aecf3518458a4dc90800000000000000
+      internalID: -7145901627829650198
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Parsnik_battle_idle_33
+      rect:
+        serializedVersion: 2
+        x: 348
+        y: 645
+        width: 114
+        height: 127
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6ff63a3dcc60ef3d0800000000000000
+      internalID: -3171089610828451850
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Parsnik_battle_idle_34
+      rect:
+        serializedVersion: 2
+        x: 464
+        y: 645
+        width: 114
+        height: 127
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0fb6667530c49cad0800000000000000
+      internalID: -2681528525887476752
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Parsnik_battle_idle_35
+      rect:
+        serializedVersion: 2
+        x: 580
+        y: 645
+        width: 114
+        height: 127
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 16b77c8c125136ae0800000000000000
+      internalID: -1557377811293439135
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Parsnik_battle_idle_36
+      rect:
+        serializedVersion: 2
+        x: 696
+        y: 645
+        width: 114
+        height: 127
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9ca4a1421608f6380800000000000000
+      internalID: -8975814377620223287
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Parsnik_battle_idle_37
+      rect:
+        serializedVersion: 2
+        x: 812
+        y: 645
+        width: 114
+        height: 127
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a31da87256a425f30800000000000000
+      internalID: 4562791170795295034
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Parsnik_battle_idle_38
+      rect:
+        serializedVersion: 2
+        x: 928
+        y: 645
+        width: 114
+        height: 127
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 35937bdf2d1cb3c50800000000000000
+      internalID: 6646118787059235155
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Parsnik_battle_idle_39
+      rect:
+        serializedVersion: 2
+        x: 1044
+        y: 645
+        width: 114
+        height: 127
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e1f6870a6c8081f30800000000000000
+      internalID: 4546393473019309854
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Parsnik_battle_idle_40
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 516
+        width: 114
+        height: 127
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5c2402d7c760bd9e0800000000000000
+      internalID: -1595674511227731259
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Parsnik_battle_idle_41
+      rect:
+        serializedVersion: 2
+        x: 116
+        y: 516
+        width: 114
+        height: 127
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3a4a10637ec264ce0800000000000000
+      internalID: -1421399260833667933
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Parsnik_battle_idle_42
+      rect:
+        serializedVersion: 2
+        x: 232
+        y: 516
+        width: 114
+        height: 127
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 698e5cf1d7a2e11b0800000000000000
+      internalID: -5684058962802644842
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Parsnik_battle_idle_43
+      rect:
+        serializedVersion: 2
+        x: 348
+        y: 516
+        width: 114
+        height: 127
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b61234d68a61fc460800000000000000
+      internalID: 7264049636615332203
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Parsnik_battle_idle_44
+      rect:
+        serializedVersion: 2
+        x: 464
+        y: 516
+        width: 114
+        height: 127
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6e44f5f1ce28b2220800000000000000
+      internalID: 2462205571938338022
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Parsnik_battle_idle_45
+      rect:
+        serializedVersion: 2
+        x: 580
+        y: 516
+        width: 114
+        height: 127
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: db3ee9e0c1d2fd6c0800000000000000
+      internalID: -4116521935865715779
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Parsnik_battle_idle_46
+      rect:
+        serializedVersion: 2
+        x: 696
+        y: 516
+        width: 114
+        height: 127
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f8d5152010cfe9be0800000000000000
+      internalID: -1468459347212149361
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Parsnik_battle_idle_47
+      rect:
+        serializedVersion: 2
+        x: 812
+        y: 516
+        width: 114
+        height: 127
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 11b9d8b6a256e85c0800000000000000
+      internalID: -4211317368677360879
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Parsnik_battle_idle_48
+      rect:
+        serializedVersion: 2
+        x: 928
+        y: 516
+        width: 114
+        height: 127
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d0ea5a0f2b6f026d0800000000000000
+      internalID: -3017140501936230899
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Parsnik_battle_idle_49
+      rect:
+        serializedVersion: 2
+        x: 1044
+        y: 516
+        width: 114
+        height: 127
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ce8d9ff79aeb491f0800000000000000
+      internalID: -1038995978809911060
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Parsnik_battle_idle_50
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 387
+        width: 114
+        height: 127
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 659a15b739f8c4890800000000000000
+      internalID: -7472439818122581674
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Parsnik_battle_idle_51
+      rect:
+        serializedVersion: 2
+        x: 116
+        y: 387
+        width: 114
+        height: 127
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f021c416179b44450800000000000000
+      internalID: 6072182094217089551
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Parsnik_battle_idle_52
+      rect:
+        serializedVersion: 2
+        x: 232
+        y: 387
+        width: 114
+        height: 127
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d3640818a082a10c0800000000000000
+      internalID: -4604323643445459395
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Parsnik_battle_idle_53
+      rect:
+        serializedVersion: 2
+        x: 348
+        y: 387
+        width: 114
+        height: 127
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a186197240e4241a0800000000000000
+      internalID: -6826808305389574118
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Parsnik_battle_idle_54
+      rect:
+        serializedVersion: 2
+        x: 464
+        y: 387
+        width: 114
+        height: 127
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9cfadf9106a831bc0800000000000000
+      internalID: -3813552314095128631
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Parsnik_battle_idle_55
+      rect:
+        serializedVersion: 2
+        x: 580
+        y: 387
+        width: 114
+        height: 127
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8bb4fee0dcc6962c0800000000000000
+      internalID: -4437896329822254152
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Parsnik_battle_idle_56
+      rect:
+        serializedVersion: 2
+        x: 696
+        y: 387
+        width: 114
+        height: 127
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d5232a985f44f1400800000000000000
+      internalID: 297031921796526685
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Parsnik_battle_idle_57
+      rect:
+        serializedVersion: 2
+        x: 812
+        y: 387
+        width: 114
+        height: 127
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6d41ae7780926aff0800000000000000
+      internalID: -25287631555652394
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Parsnik_battle_idle_58
+      rect:
+        serializedVersion: 2
+        x: 928
+        y: 387
+        width: 114
+        height: 127
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 51bbf1d0d6cb90330800000000000000
+      internalID: 3677677747282361109
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Parsnik_battle_idle_59
+      rect:
+        serializedVersion: 2
+        x: 1044
+        y: 387
+        width: 114
+        height: 127
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 58a2c326e08f00390800000000000000
+      internalID: -7854005009472804219
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Parsnik_battle_idle_60
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 258
+        width: 114
+        height: 127
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 72c544def4c939c90800000000000000
+      internalID: -7164210715119297497
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Parsnik_battle_idle_61
+      rect:
+        serializedVersion: 2
+        x: 116
+        y: 258
+        width: 114
+        height: 127
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7eb596f0de7ffc970800000000000000
+      internalID: 8777506796306258919
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Parsnik_battle_idle_62
+      rect:
+        serializedVersion: 2
+        x: 232
+        y: 258
+        width: 114
+        height: 127
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4cd3678315a70c310800000000000000
+      internalID: 1423271971507289540
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Parsnik_battle_idle_63
+      rect:
+        serializedVersion: 2
+        x: 348
+        y: 258
+        width: 114
+        height: 127
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a395318e5572161b0800000000000000
+      internalID: -5665203606336087750
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Parsnik_battle_idle_64
+      rect:
+        serializedVersion: 2
+        x: 464
+        y: 258
+        width: 114
+        height: 127
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ec78481137fa5cda0800000000000000
+      internalID: -5925136825986021426
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Parsnik_battle_idle_65
+      rect:
+        serializedVersion: 2
+        x: 580
+        y: 258
+        width: 114
+        height: 127
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c869c7aaabc9a11b0800000000000000
+      internalID: -5685059254063688052
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Parsnik_battle_idle_66
+      rect:
+        serializedVersion: 2
+        x: 696
+        y: 258
+        width: 114
+        height: 127
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0e1d8dcbee0ba7590800000000000000
+      internalID: -7675628075482557984
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Parsnik_battle_idle_67
+      rect:
+        serializedVersion: 2
+        x: 812
+        y: 258
+        width: 114
+        height: 127
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8ebcb7bd71326c490800000000000000
+      internalID: -7726449525333963800
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Parsnik_battle_idle_68
+      rect:
+        serializedVersion: 2
+        x: 928
+        y: 258
+        width: 114
+        height: 127
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b20be21d32884ba20800000000000000
+      internalID: 3077234132815622187
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Parsnik_battle_idle_69
+      rect:
+        serializedVersion: 2
+        x: 1044
+        y: 258
+        width: 114
+        height: 127
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9ae33d2965a7038e0800000000000000
+      internalID: -1715736945779065175
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Parsnik_battle_idle_70
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 129
+        width: 114
+        height: 127
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 723872f09e8c3aa70800000000000000
+      internalID: 8837127797138228007
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Parsnik_battle_idle_71
+      rect:
+        serializedVersion: 2
+        x: 116
+        y: 129
+        width: 114
+        height: 127
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1ede08d47f97037d0800000000000000
+      internalID: -2940716453608755743
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Parsnik_battle_idle_72
+      rect:
+        serializedVersion: 2
+        x: 232
+        y: 129
+        width: 114
+        height: 127
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6436e70ce7b4de950800000000000000
+      internalID: 6479918446623482694
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Parsnik_battle_idle_73
+      rect:
+        serializedVersion: 2
+        x: 348
+        y: 129
+        width: 114
+        height: 127
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d883604e34d215e10800000000000000
+      internalID: 2184577063863072909
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Parsnik_battle_idle_74
+      rect:
+        serializedVersion: 2
+        x: 464
+        y: 129
+        width: 114
+        height: 127
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 87df0545786271e30800000000000000
+      internalID: 4474087117492911480
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Parsnik_battle_idle_75
+      rect:
+        serializedVersion: 2
+        x: 580
+        y: 129
+        width: 114
+        height: 127
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 789d24c1737dd5aa0800000000000000
+      internalID: -6170539282730395257
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Parsnik_battle_idle_76
+      rect:
+        serializedVersion: 2
+        x: 696
+        y: 129
+        width: 114
+        height: 127
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eabc2639dbbd01fa0800000000000000
+      internalID: -5831919910176765010
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Parsnik_battle_idle_77
+      rect:
+        serializedVersion: 2
+        x: 812
+        y: 129
+        width: 114
+        height: 127
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 01575ac689ea480d0800000000000000
+      internalID: -3421417847213689584
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Parsnik_battle_idle_78
+      rect:
+        serializedVersion: 2
+        x: 928
+        y: 129
+        width: 114
+        height: 127
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 09cacb882ed0cfc00800000000000000
+      internalID: 935638089194056848
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Parsnik_battle_idle_79
+      rect:
+        serializedVersion: 2
+        x: 1044
+        y: 129
+        width: 114
+        height: 127
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f2df667be78efdf00800000000000000
+      internalID: 1143888461315898671
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Parsnik_battle_idle_80
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 114
+        height: 127
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 72d9d3c215d585a70800000000000000
+      internalID: 8815898873793715495
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Parsnik_battle_idle_81
+      rect:
+        serializedVersion: 2
+        x: 116
+        y: 0
+        width: 114
+        height: 127
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 688bd1077b2a17d80800000000000000
+      internalID: -8254637733249697658
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Parsnik_battle_idle_82
+      rect:
+        serializedVersion: 2
+        x: 232
+        y: 0
+        width: 114
+        height: 127
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a72bc7f2864804b20800000000000000
+      internalID: 3116636525148549754
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Parsnik_battle_idle_83
+      rect:
+        serializedVersion: 2
+        x: 348
+        y: 0
+        width: 114
+        height: 127
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f0f7ee9167c4e7e80800000000000000
+      internalID: -8179015803133329649
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Parsnik_battle_idle_84
+      rect:
+        serializedVersion: 2
+        x: 464
+        y: 0
+        width: 114
+        height: 127
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 02f5bb63c8fd7b260800000000000000
+      internalID: 7113399929761652512
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Parsnik_battle_idle_85
+      rect:
+        serializedVersion: 2
+        x: 580
+        y: 0
+        width: 114
+        height: 127
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 24f6c60989f0c4fd0800000000000000
+      internalID: -2356491357089140926
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Parsnik_battle_idle_86
+      rect:
+        serializedVersion: 2
+        x: 696
+        y: 0
+        width: 114
+        height: 127
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6a7df09ea5078a590800000000000000
+      internalID: -7662751230211401818
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Parsnik_battle_idle_87
+      rect:
+        serializedVersion: 2
+        x: 812
+        y: 0
+        width: 114
+        height: 127
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c9c8a0e0816081380800000000000000
+      internalID: -9000437154915382116
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Parsnik_battle_idle_88
+      rect:
+        serializedVersion: 2
+        x: 928
+        y: 0
+        width: 114
+        height: 127
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a7f219242cc1b1980800000000000000
+      internalID: -8567222245476192390
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Parsnik_battle_idle_89
+      rect:
+        serializedVersion: 2
+        x: 1044
+        y: 0
+        width: 114
+        height: 127
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4f0ee8090baa65dc0800000000000000
+      internalID: -3650542772620959500
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Parsnik_battle_idle_0: -4190942295286225126
+      Parsnik_battle_idle_1: -5355563117118278055
+      Parsnik_battle_idle_10: 6797001328277429730
+      Parsnik_battle_idle_11: -4939644336219618663
+      Parsnik_battle_idle_12: -7851432524326931155
+      Parsnik_battle_idle_13: -1363786495081276710
+      Parsnik_battle_idle_14: 6425861764509411444
+      Parsnik_battle_idle_15: -2890445196708946900
+      Parsnik_battle_idle_16: -797907133464172913
+      Parsnik_battle_idle_17: -1565829908086452405
+      Parsnik_battle_idle_18: -825830526816464997
+      Parsnik_battle_idle_19: 6387398642261469549
+      Parsnik_battle_idle_2: 2649447655548202558
+      Parsnik_battle_idle_20: -471596707854003146
+      Parsnik_battle_idle_21: 2304415022493254896
+      Parsnik_battle_idle_22: -1017759885429607414
+      Parsnik_battle_idle_23: 1128861364195567435
+      Parsnik_battle_idle_24: -8947847013422564058
+      Parsnik_battle_idle_25: -375514218514749782
+      Parsnik_battle_idle_26: 2106963606783137984
+      Parsnik_battle_idle_27: -6295349073056635811
+      Parsnik_battle_idle_28: 4516390961171813301
+      Parsnik_battle_idle_29: -605396477083499522
+      Parsnik_battle_idle_3: -4391749643369607316
+      Parsnik_battle_idle_30: -1959335254743964959
+      Parsnik_battle_idle_31: -4540462450453804445
+      Parsnik_battle_idle_32: -7145901627829650198
+      Parsnik_battle_idle_33: -3171089610828451850
+      Parsnik_battle_idle_34: -2681528525887476752
+      Parsnik_battle_idle_35: -1557377811293439135
+      Parsnik_battle_idle_36: -8975814377620223287
+      Parsnik_battle_idle_37: 4562791170795295034
+      Parsnik_battle_idle_38: 6646118787059235155
+      Parsnik_battle_idle_39: 4546393473019309854
+      Parsnik_battle_idle_4: -411527871505380681
+      Parsnik_battle_idle_40: -1595674511227731259
+      Parsnik_battle_idle_41: -1421399260833667933
+      Parsnik_battle_idle_42: -5684058962802644842
+      Parsnik_battle_idle_43: 7264049636615332203
+      Parsnik_battle_idle_44: 2462205571938338022
+      Parsnik_battle_idle_45: -4116521935865715779
+      Parsnik_battle_idle_46: -1468459347212149361
+      Parsnik_battle_idle_47: -4211317368677360879
+      Parsnik_battle_idle_48: -3017140501936230899
+      Parsnik_battle_idle_49: -1038995978809911060
+      Parsnik_battle_idle_5: 2949623273884546614
+      Parsnik_battle_idle_50: -7472439818122581674
+      Parsnik_battle_idle_51: 6072182094217089551
+      Parsnik_battle_idle_52: -4604323643445459395
+      Parsnik_battle_idle_53: -6826808305389574118
+      Parsnik_battle_idle_54: -3813552314095128631
+      Parsnik_battle_idle_55: -4437896329822254152
+      Parsnik_battle_idle_56: 297031921796526685
+      Parsnik_battle_idle_57: -25287631555652394
+      Parsnik_battle_idle_58: 3677677747282361109
+      Parsnik_battle_idle_59: -7854005009472804219
+      Parsnik_battle_idle_6: -661317633321747413
+      Parsnik_battle_idle_60: -7164210715119297497
+      Parsnik_battle_idle_61: 8777506796306258919
+      Parsnik_battle_idle_62: 1423271971507289540
+      Parsnik_battle_idle_63: -5665203606336087750
+      Parsnik_battle_idle_64: -5925136825986021426
+      Parsnik_battle_idle_65: -5685059254063688052
+      Parsnik_battle_idle_66: -7675628075482557984
+      Parsnik_battle_idle_67: -7726449525333963800
+      Parsnik_battle_idle_68: 3077234132815622187
+      Parsnik_battle_idle_69: -1715736945779065175
+      Parsnik_battle_idle_7: -1456310916397884501
+      Parsnik_battle_idle_70: 8837127797138228007
+      Parsnik_battle_idle_71: -2940716453608755743
+      Parsnik_battle_idle_72: 6479918446623482694
+      Parsnik_battle_idle_73: 2184577063863072909
+      Parsnik_battle_idle_74: 4474087117492911480
+      Parsnik_battle_idle_75: -6170539282730395257
+      Parsnik_battle_idle_76: -5831919910176765010
+      Parsnik_battle_idle_77: -3421417847213689584
+      Parsnik_battle_idle_78: 935638089194056848
+      Parsnik_battle_idle_79: 1143888461315898671
+      Parsnik_battle_idle_8: -8814769674867052108
+      Parsnik_battle_idle_80: 8815898873793715495
+      Parsnik_battle_idle_81: -8254637733249697658
+      Parsnik_battle_idle_82: 3116636525148549754
+      Parsnik_battle_idle_83: -8179015803133329649
+      Parsnik_battle_idle_84: 7113399929761652512
+      Parsnik_battle_idle_85: -2356491357089140926
+      Parsnik_battle_idle_86: -7662751230211401818
+      Parsnik_battle_idle_87: -9000437154915382116
+      Parsnik_battle_idle_88: -8567222245476192390
+      Parsnik_battle_idle_89: -3650542772620959500
+      Parsnik_battle_idle_9: 4191837485511023963
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

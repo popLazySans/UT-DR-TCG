@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d15ae9f724d956144ab17bfecdf51ddb, type: 3}
+  m_Name: Just Acting
+  m_EditorClassIdentifier: UTCG.Core::UTCG.Core.CardDefinition
+  cardId: 2
+  cardType: 2
+  cardName: Just Acting
+  cardDescription: 
+  determinationCost: 2
+  atk: 0
+  hp: 0
+  effect: "\u0E2A\u0E23\u0E49\u0E32\u0E07\u0E04\u0E27\u0E32\u0E21\u0E40\u0E2A\u0E35\u0E22\u0E2B\u0E32\u0E22
+    2 \u0E43\u0E2B\u0E49\u0E40\u0E1B\u0E49\u0E32\u0E2B\u0E21\u0E32\u0E22\u0E43\u0E14\u0E01\u0E47\u0E44\u0E14\u0E49
+    (\u0E21\u0E2D\u0E19\u0E2A\u0E40\u0E15\u0E2D\u0E23\u0E4C\u0E2B\u0E23\u0E37\u0E2D
+    Soul \u0E1D\u0E48\u0E32\u0E22\u0E43\u0E14\u0E01\u0E47\u0E44\u0E14\u0E49)"
+  art: {fileID: 21300000, guid: 423fe66ff4e401649bac909fd62608f7, type: 3}
+  bgSound: {fileID: 0}
+  effectKind: 1
+  effectAmount: 2
+  effectTarget: 1
+  bonusDamage: 0
+  requirementKind: 0
+  requirementCard: {fileID: 0}
+  requirementCount: 0

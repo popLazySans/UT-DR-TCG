@@ -1,0 +1,2486 @@
+fileFormatVersion: 2
+guid: 08c2d71a81ec94d419ac1dd5e94c779c
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Migospel_battle_idle_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 968
+        width: 96
+        height: 119
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8b0891ba43624d010800000000000000
+      internalID: 1212636207320236216
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Migospel_battle_idle_1
+      rect:
+        serializedVersion: 2
+        x: 98
+        y: 968
+        width: 96
+        height: 119
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d3cc7aa60afeee370800000000000000
+      internalID: 8353877831082036285
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Migospel_battle_idle_2
+      rect:
+        serializedVersion: 2
+        x: 196
+        y: 968
+        width: 96
+        height: 119
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c7043b57f08c02330800000000000000
+      internalID: 3684164463913812092
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Migospel_battle_idle_3
+      rect:
+        serializedVersion: 2
+        x: 294
+        y: 968
+        width: 96
+        height: 119
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0a3e43b0c86f4a980800000000000000
+      internalID: -8528420712989006944
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Migospel_battle_idle_4
+      rect:
+        serializedVersion: 2
+        x: 392
+        y: 968
+        width: 96
+        height: 119
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a89f448e8e8a24f70800000000000000
+      internalID: 9170077509562464650
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Migospel_battle_idle_5
+      rect:
+        serializedVersion: 2
+        x: 490
+        y: 968
+        width: 96
+        height: 119
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a134619a3c4767d40800000000000000
+      internalID: 5581777171876561690
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Migospel_battle_idle_6
+      rect:
+        serializedVersion: 2
+        x: 588
+        y: 968
+        width: 96
+        height: 119
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 679c65dd042c3a5e0800000000000000
+      internalID: -1899461033973069450
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Migospel_battle_idle_7
+      rect:
+        serializedVersion: 2
+        x: 686
+        y: 968
+        width: 96
+        height: 119
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f3386bbd129e09e50800000000000000
+      internalID: 6814202567840924479
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Migospel_battle_idle_8
+      rect:
+        serializedVersion: 2
+        x: 784
+        y: 968
+        width: 96
+        height: 119
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 528a1a9787abae540800000000000000
+      internalID: 5038044159766800421
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Migospel_battle_idle_9
+      rect:
+        serializedVersion: 2
+        x: 882
+        y: 968
+        width: 96
+        height: 119
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b21681ad97096ba20800000000000000
+      internalID: 3077806248378786091
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Migospel_battle_idle_10
+      rect:
+        serializedVersion: 2
+        x: 980
+        y: 968
+        width: 96
+        height: 119
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ae194408bb519bb20800000000000000
+      internalID: 3150573309377417706
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Migospel_battle_idle_11
+      rect:
+        serializedVersion: 2
+        x: 1078
+        y: 968
+        width: 96
+        height: 119
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cdd0d7194f1eb1d60800000000000000
+      internalID: 7862126015034494428
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Migospel_battle_idle_12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 847
+        width: 96
+        height: 119
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 862e6333a69fbedd0800000000000000
+      internalID: -2455594937279389080
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Migospel_battle_idle_13
+      rect:
+        serializedVersion: 2
+        x: 98
+        y: 847
+        width: 96
+        height: 119
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: adbd82f4655db3ce0800000000000000
+      internalID: -1424310290460648486
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Migospel_battle_idle_14
+      rect:
+        serializedVersion: 2
+        x: 196
+        y: 847
+        width: 96
+        height: 119
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e542384fc88e01bc0800000000000000
+      internalID: -3814293192287509410
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Migospel_battle_idle_15
+      rect:
+        serializedVersion: 2
+        x: 294
+        y: 847
+        width: 96
+        height: 119
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 81924e98decf75df0800000000000000
+      internalID: -191406361989076712
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Migospel_battle_idle_16
+      rect:
+        serializedVersion: 2
+        x: 392
+        y: 847
+        width: 96
+        height: 119
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 88845005f64c6d720800000000000000
+      internalID: 2870697794858207368
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Migospel_battle_idle_17
+      rect:
+        serializedVersion: 2
+        x: 490
+        y: 847
+        width: 96
+        height: 119
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fd5a51bdc6a0c3140800000000000000
+      internalID: 4700643573716329951
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Migospel_battle_idle_18
+      rect:
+        serializedVersion: 2
+        x: 588
+        y: 847
+        width: 96
+        height: 119
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f305263ccf8152150800000000000000
+      internalID: 5847107165099282495
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Migospel_battle_idle_19
+      rect:
+        serializedVersion: 2
+        x: 686
+        y: 847
+        width: 96
+        height: 119
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 92ebe91fb923e8950800000000000000
+      internalID: 6453150961423531561
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Migospel_battle_idle_20
+      rect:
+        serializedVersion: 2
+        x: 784
+        y: 847
+        width: 96
+        height: 119
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9c016c0d947ad6ce0800000000000000
+      internalID: -1410287172820004663
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Migospel_battle_idle_21
+      rect:
+        serializedVersion: 2
+        x: 882
+        y: 847
+        width: 96
+        height: 119
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a435e96cdef34fa60800000000000000
+      internalID: 7706855152809825098
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Migospel_battle_idle_22
+      rect:
+        serializedVersion: 2
+        x: 980
+        y: 847
+        width: 96
+        height: 119
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8387d8beecc6061d0800000000000000
+      internalID: -3359565686047410120
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Migospel_battle_idle_23
+      rect:
+        serializedVersion: 2
+        x: 1078
+        y: 847
+        width: 96
+        height: 119
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8ea6001e76b022fd0800000000000000
+      internalID: -2368317913259021592
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Migospel_battle_idle_24
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 726
+        width: 96
+        height: 119
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 031af17797afb1040800000000000000
+      internalID: 4619561242395124016
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Migospel_battle_idle_25
+      rect:
+        serializedVersion: 2
+        x: 98
+        y: 726
+        width: 96
+        height: 119
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ce5e84613e7ed1570800000000000000
+      internalID: 8439156239279646188
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Migospel_battle_idle_26
+      rect:
+        serializedVersion: 2
+        x: 196
+        y: 726
+        width: 96
+        height: 119
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4396dfb1d75f4b370800000000000000
+      internalID: 8337558727858940212
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Migospel_battle_idle_27
+      rect:
+        serializedVersion: 2
+        x: 294
+        y: 726
+        width: 96
+        height: 119
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a26428f6746f1aba0800000000000000
+      internalID: -6079307235299539414
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Migospel_battle_idle_28
+      rect:
+        serializedVersion: 2
+        x: 392
+        y: 726
+        width: 96
+        height: 119
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 77eeff032d81f02d0800000000000000
+      internalID: -3310399910049747337
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Migospel_battle_idle_29
+      rect:
+        serializedVersion: 2
+        x: 490
+        y: 726
+        width: 96
+        height: 119
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8cf18f846ea4582d0800000000000000
+      internalID: -3277130800915013688
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Migospel_battle_idle_30
+      rect:
+        serializedVersion: 2
+        x: 588
+        y: 726
+        width: 96
+        height: 119
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d45c596a55d27b130800000000000000
+      internalID: 3582381874486822221
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Migospel_battle_idle_31
+      rect:
+        serializedVersion: 2
+        x: 686
+        y: 726
+        width: 96
+        height: 119
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: df4a2f806979ece10800000000000000
+      internalID: 2219878336991241469
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Migospel_battle_idle_32
+      rect:
+        serializedVersion: 2
+        x: 784
+        y: 726
+        width: 96
+        height: 119
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1fc6e92f6857e0a90800000000000000
+      internalID: -7345804719738163983
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Migospel_battle_idle_33
+      rect:
+        serializedVersion: 2
+        x: 882
+        y: 726
+        width: 96
+        height: 119
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9689d4574c0635a10800000000000000
+      internalID: 1896966264950986857
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Migospel_battle_idle_34
+      rect:
+        serializedVersion: 2
+        x: 980
+        y: 726
+        width: 96
+        height: 119
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c76cd5f29bb0598a0800000000000000
+      internalID: -6299115613816240516
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Migospel_battle_idle_35
+      rect:
+        serializedVersion: 2
+        x: 1078
+        y: 726
+        width: 96
+        height: 119
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4af9b1e9365f2b8b0800000000000000
+      internalID: -5137774416673136732
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Migospel_battle_idle_36
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 605
+        width: 96
+        height: 119
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3356b28d919549830800000000000000
+      internalID: 4076981530212918579
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Migospel_battle_idle_37
+      rect:
+        serializedVersion: 2
+        x: 98
+        y: 605
+        width: 96
+        height: 119
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b9c4191c0f7f3b650800000000000000
+      internalID: 6247609721504746651
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Migospel_battle_idle_38
+      rect:
+        serializedVersion: 2
+        x: 196
+        y: 605
+        width: 96
+        height: 119
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: de8261f3f8f5e00b0800000000000000
+      internalID: -5760561804516906771
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Migospel_battle_idle_39
+      rect:
+        serializedVersion: 2
+        x: 294
+        y: 605
+        width: 96
+        height: 119
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c4f1a4500b5eeb640800000000000000
+      internalID: 5097764372395728716
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Migospel_battle_idle_40
+      rect:
+        serializedVersion: 2
+        x: 392
+        y: 605
+        width: 96
+        height: 119
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d7c8f95318e215770800000000000000
+      internalID: 8597704296112295037
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Migospel_battle_idle_41
+      rect:
+        serializedVersion: 2
+        x: 490
+        y: 605
+        width: 96
+        height: 119
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b8e7a224dac8047e0800000000000000
+      internalID: -1783270776671404405
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Migospel_battle_idle_42
+      rect:
+        serializedVersion: 2
+        x: 588
+        y: 605
+        width: 96
+        height: 119
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 269ab0dd99bea6c10800000000000000
+      internalID: 2047708026664364386
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Migospel_battle_idle_43
+      rect:
+        serializedVersion: 2
+        x: 686
+        y: 605
+        width: 96
+        height: 119
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1ca4b7477d13e6ef0800000000000000
+      internalID: -113098139195716927
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Migospel_battle_idle_44
+      rect:
+        serializedVersion: 2
+        x: 784
+        y: 605
+        width: 96
+        height: 119
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c6944d00a3d0ead40800000000000000
+      internalID: 5597425929641281900
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Migospel_battle_idle_45
+      rect:
+        serializedVersion: 2
+        x: 882
+        y: 605
+        width: 96
+        height: 119
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 154ce9babd14a52c0800000000000000
+      internalID: -4442165670714620847
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Migospel_battle_idle_46
+      rect:
+        serializedVersion: 2
+        x: 980
+        y: 605
+        width: 96
+        height: 119
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 06c2b943a7c03c540800000000000000
+      internalID: 5026875328083733600
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Migospel_battle_idle_47
+      rect:
+        serializedVersion: 2
+        x: 1078
+        y: 605
+        width: 96
+        height: 119
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 89431e6f45626d820800000000000000
+      internalID: 2942581552894260376
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Migospel_battle_idle_48
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 484
+        width: 96
+        height: 119
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7c8463159f76f14b0800000000000000
+      internalID: -5467537102097463097
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Migospel_battle_idle_49
+      rect:
+        serializedVersion: 2
+        x: 98
+        y: 484
+        width: 96
+        height: 119
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6cf3c0609498fa200800000000000000
+      internalID: 193524255727304646
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Migospel_battle_idle_50
+      rect:
+        serializedVersion: 2
+        x: 196
+        y: 484
+        width: 96
+        height: 119
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a0444e6c83f0e4860800000000000000
+      internalID: 7515961564657370122
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Migospel_battle_idle_51
+      rect:
+        serializedVersion: 2
+        x: 294
+        y: 484
+        width: 96
+        height: 119
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3d21aaf41447ae9c0800000000000000
+      internalID: -3897174703677500717
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Migospel_battle_idle_52
+      rect:
+        serializedVersion: 2
+        x: 392
+        y: 484
+        width: 96
+        height: 119
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 634c90c98ad41e680800000000000000
+      internalID: -8727609216299580362
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Migospel_battle_idle_53
+      rect:
+        serializedVersion: 2
+        x: 490
+        y: 484
+        width: 96
+        height: 119
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9dd45ef9a52322b70800000000000000
+      internalID: 8872709580684348889
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Migospel_battle_idle_54
+      rect:
+        serializedVersion: 2
+        x: 588
+        y: 484
+        width: 96
+        height: 119
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 28e48f9cdb48232b0800000000000000
+      internalID: -5606272635450667390
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Migospel_battle_idle_55
+      rect:
+        serializedVersion: 2
+        x: 686
+        y: 484
+        width: 96
+        height: 119
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0da5cb8c4bfba3340800000000000000
+      internalID: 4844395132373195472
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Migospel_battle_idle_56
+      rect:
+        serializedVersion: 2
+        x: 784
+        y: 484
+        width: 96
+        height: 119
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: abeb3f9046180f580800000000000000
+      internalID: -8795387805590896966
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Migospel_battle_idle_57
+      rect:
+        serializedVersion: 2
+        x: 882
+        y: 484
+        width: 96
+        height: 119
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2619c724178908800800000000000000
+      internalID: 612657161536573794
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Migospel_battle_idle_58
+      rect:
+        serializedVersion: 2
+        x: 980
+        y: 484
+        width: 96
+        height: 119
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 886fd5998355e8d60800000000000000
+      internalID: 7894340898406659720
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Migospel_battle_idle_59
+      rect:
+        serializedVersion: 2
+        x: 1078
+        y: 484
+        width: 96
+        height: 119
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b51f42037f38442c0800000000000000
+      internalID: -4448285434247319205
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Migospel_battle_idle_60
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 363
+        width: 96
+        height: 119
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 05724ef751ac37380800000000000000
+      internalID: -8974607438730483888
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Migospel_battle_idle_61
+      rect:
+        serializedVersion: 2
+        x: 98
+        y: 363
+        width: 96
+        height: 119
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: be08c11aff5969aa0800000000000000
+      internalID: -6154566915603005205
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Migospel_battle_idle_62
+      rect:
+        serializedVersion: 2
+        x: 196
+        y: 363
+        width: 96
+        height: 119
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9cdf884f2bcbb26b0800000000000000
+      internalID: -5319951058015289911
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Migospel_battle_idle_63
+      rect:
+        serializedVersion: 2
+        x: 294
+        y: 363
+        width: 96
+        height: 119
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7408ac3ace69be7e0800000000000000
+      internalID: -1735127288316788665
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Migospel_battle_idle_64
+      rect:
+        serializedVersion: 2
+        x: 392
+        y: 363
+        width: 96
+        height: 119
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: da54e56cc2f11b850800000000000000
+      internalID: 6390923623382533549
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Migospel_battle_idle_65
+      rect:
+        serializedVersion: 2
+        x: 490
+        y: 363
+        width: 96
+        height: 119
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d98ac399fe6788500800000000000000
+      internalID: 398699338462439581
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Migospel_battle_idle_66
+      rect:
+        serializedVersion: 2
+        x: 588
+        y: 363
+        width: 96
+        height: 119
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a95ed5db3d3ce4680800000000000000
+      internalID: -8768856110261213798
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Migospel_battle_idle_67
+      rect:
+        serializedVersion: 2
+        x: 686
+        y: 363
+        width: 96
+        height: 119
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 605b5cd98af2d95f0800000000000000
+      internalID: -748389561825643258
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Migospel_battle_idle_68
+      rect:
+        serializedVersion: 2
+        x: 784
+        y: 363
+        width: 96
+        height: 119
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: beb964f3599a3c240800000000000000
+      internalID: 4810875285438634987
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Migospel_battle_idle_69
+      rect:
+        serializedVersion: 2
+        x: 882
+        y: 363
+        width: 96
+        height: 119
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 21bc98820ffa4afe0800000000000000
+      internalID: -1178623756457096430
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Migospel_battle_idle_70
+      rect:
+        serializedVersion: 2
+        x: 980
+        y: 363
+        width: 96
+        height: 119
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 827789ff653ceabd0800000000000000
+      internalID: -2616939555032893656
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Migospel_battle_idle_71
+      rect:
+        serializedVersion: 2
+        x: 1078
+        y: 363
+        width: 96
+        height: 119
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3dc14a7097f0a2c70800000000000000
+      internalID: 8946980622218566867
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Migospel_battle_idle_72
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 242
+        width: 96
+        height: 119
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 32d3ecbb000203a50800000000000000
+      internalID: 6498729449818570019
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Migospel_battle_idle_73
+      rect:
+        serializedVersion: 2
+        x: 98
+        y: 242
+        width: 96
+        height: 119
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e095470e298807500800000000000000
+      internalID: 391963331993557262
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Migospel_battle_idle_74
+      rect:
+        serializedVersion: 2
+        x: 196
+        y: 242
+        width: 96
+        height: 119
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 454480a99d6519c30800000000000000
+      internalID: 4364365006490846292
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Migospel_battle_idle_75
+      rect:
+        serializedVersion: 2
+        x: 294
+        y: 242
+        width: 96
+        height: 119
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0dcbb24ff2bcce8d0800000000000000
+      internalID: -2815652260192994096
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Migospel_battle_idle_76
+      rect:
+        serializedVersion: 2
+        x: 392
+        y: 242
+        width: 96
+        height: 119
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2f8a62f25c08dd160800000000000000
+      internalID: 7051934175920040178
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Migospel_battle_idle_77
+      rect:
+        serializedVersion: 2
+        x: 490
+        y: 242
+        width: 96
+        height: 119
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c994cabb0127ffdb0800000000000000
+      internalID: -4755957265286280804
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Migospel_battle_idle_78
+      rect:
+        serializedVersion: 2
+        x: 588
+        y: 242
+        width: 96
+        height: 119
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e4942c4a9fa877400800000000000000
+      internalID: 321878703195965774
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Migospel_battle_idle_79
+      rect:
+        serializedVersion: 2
+        x: 686
+        y: 242
+        width: 96
+        height: 119
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5d8e14c344c2494d0800000000000000
+      internalID: -3128827169535301419
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Migospel_battle_idle_80
+      rect:
+        serializedVersion: 2
+        x: 784
+        y: 242
+        width: 96
+        height: 119
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f2afd54cd4f9cee70800000000000000
+      internalID: 9145860099638426159
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Migospel_battle_idle_81
+      rect:
+        serializedVersion: 2
+        x: 882
+        y: 242
+        width: 96
+        height: 119
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1be06e9ab2c0c12f0800000000000000
+      internalID: -1000911635509539151
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Migospel_battle_idle_82
+      rect:
+        serializedVersion: 2
+        x: 980
+        y: 242
+        width: 96
+        height: 119
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 373132d9663b07d50800000000000000
+      internalID: 6733078696223249267
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Migospel_battle_idle_83
+      rect:
+        serializedVersion: 2
+        x: 1078
+        y: 242
+        width: 96
+        height: 119
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 68c69703f0fc51160800000000000000
+      internalID: 6995725260334656646
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Migospel_battle_idle_84
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 121
+        width: 96
+        height: 119
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1804b10bc7cfab840800000000000000
+      internalID: 5240778728859713665
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Migospel_battle_idle_85
+      rect:
+        serializedVersion: 2
+        x: 98
+        y: 121
+        width: 96
+        height: 119
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fd7b2426aa3858a60800000000000000
+      internalID: 7675685907739097055
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Migospel_battle_idle_86
+      rect:
+        serializedVersion: 2
+        x: 196
+        y: 121
+        width: 96
+        height: 119
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 592295f7872de8c90800000000000000
+      internalID: -7165558542125423979
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Migospel_battle_idle_87
+      rect:
+        serializedVersion: 2
+        x: 294
+        y: 121
+        width: 96
+        height: 119
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2509948a407314fa0800000000000000
+      internalID: -5818308750443179950
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Migospel_battle_idle_88
+      rect:
+        serializedVersion: 2
+        x: 392
+        y: 121
+        width: 96
+        height: 119
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0918b20a4e666f3b0800000000000000
+      internalID: -5479078764523847280
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Migospel_battle_idle_89
+      rect:
+        serializedVersion: 2
+        x: 490
+        y: 121
+        width: 96
+        height: 119
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b865fd99e72613270800000000000000
+      internalID: 8228466290069558923
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Migospel_battle_idle_90
+      rect:
+        serializedVersion: 2
+        x: 588
+        y: 121
+        width: 96
+        height: 119
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 697d0d230fe923130800000000000000
+      internalID: 3545070611175888790
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Migospel_battle_idle_91
+      rect:
+        serializedVersion: 2
+        x: 686
+        y: 121
+        width: 96
+        height: 119
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fd6817f6541af6b40800000000000000
+      internalID: 5435740594854004447
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Migospel_battle_idle_92
+      rect:
+        serializedVersion: 2
+        x: 784
+        y: 121
+        width: 96
+        height: 119
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fe5240aa84268f320800000000000000
+      internalID: 2591929649781286383
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Migospel_battle_idle_93
+      rect:
+        serializedVersion: 2
+        x: 882
+        y: 121
+        width: 96
+        height: 119
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0655485b975950a90800000000000000
+      internalID: -7348302867016166048
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Migospel_battle_idle_94
+      rect:
+        serializedVersion: 2
+        x: 980
+        y: 121
+        width: 96
+        height: 119
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 62372a7353a0f2de0800000000000000
+      internalID: -1355853739132292314
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Migospel_battle_idle_95
+      rect:
+        serializedVersion: 2
+        x: 1078
+        y: 121
+        width: 96
+        height: 119
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9a547d0cf919dfeb0800000000000000
+      internalID: -4684427922074286679
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Migospel_battle_idle_96
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 96
+        height: 119
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ba08630f0594284f0800000000000000
+      internalID: -828018769506434901
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Migospel_battle_idle_97
+      rect:
+        serializedVersion: 2
+        x: 98
+        y: 0
+        width: 96
+        height: 119
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8d42249f7a1941890800000000000000
+      internalID: -7488200129782864680
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Migospel_battle_idle_98
+      rect:
+        serializedVersion: 2
+        x: 196
+        y: 0
+        width: 96
+        height: 119
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 93c1a3657dbb2ff60800000000000000
+      internalID: 8066716416112991289
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Migospel_battle_idle_99
+      rect:
+        serializedVersion: 2
+        x: 294
+        y: 0
+        width: 96
+        height: 119
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 40041c18fc9067c70800000000000000
+      internalID: 8968366494794727428
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Migospel_battle_idle_100
+      rect:
+        serializedVersion: 2
+        x: 392
+        y: 0
+        width: 96
+        height: 119
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: defbcd06f33d6b9a0800000000000000
+      internalID: -6217549966376910867
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Migospel_battle_idle_101
+      rect:
+        serializedVersion: 2
+        x: 490
+        y: 0
+        width: 96
+        height: 119
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 656410319ca624a30800000000000000
+      internalID: 4198035214502544982
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Migospel_battle_idle_102
+      rect:
+        serializedVersion: 2
+        x: 588
+        y: 0
+        width: 96
+        height: 119
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2fac62aa439e6c410800000000000000
+      internalID: 1497140338549508850
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Migospel_battle_idle_0: 1212636207320236216
+      Migospel_battle_idle_1: 8353877831082036285
+      Migospel_battle_idle_10: 3150573309377417706
+      Migospel_battle_idle_100: -6217549966376910867
+      Migospel_battle_idle_101: 4198035214502544982
+      Migospel_battle_idle_102: 1497140338549508850
+      Migospel_battle_idle_11: 7862126015034494428
+      Migospel_battle_idle_12: -2455594937279389080
+      Migospel_battle_idle_13: -1424310290460648486
+      Migospel_battle_idle_14: -3814293192287509410
+      Migospel_battle_idle_15: -191406361989076712
+      Migospel_battle_idle_16: 2870697794858207368
+      Migospel_battle_idle_17: 4700643573716329951
+      Migospel_battle_idle_18: 5847107165099282495
+      Migospel_battle_idle_19: 6453150961423531561
+      Migospel_battle_idle_2: 3684164463913812092
+      Migospel_battle_idle_20: -1410287172820004663
+      Migospel_battle_idle_21: 7706855152809825098
+      Migospel_battle_idle_22: -3359565686047410120
+      Migospel_battle_idle_23: -2368317913259021592
+      Migospel_battle_idle_24: 4619561242395124016
+      Migospel_battle_idle_25: 8439156239279646188
+      Migospel_battle_idle_26: 8337558727858940212
+      Migospel_battle_idle_27: -6079307235299539414
+      Migospel_battle_idle_28: -3310399910049747337
+      Migospel_battle_idle_29: -3277130800915013688
+      Migospel_battle_idle_3: -8528420712989006944
+      Migospel_battle_idle_30: 3582381874486822221
+      Migospel_battle_idle_31: 2219878336991241469
+      Migospel_battle_idle_32: -7345804719738163983
+      Migospel_battle_idle_33: 1896966264950986857
+      Migospel_battle_idle_34: -6299115613816240516
+      Migospel_battle_idle_35: -5137774416673136732
+      Migospel_battle_idle_36: 4076981530212918579
+      Migospel_battle_idle_37: 6247609721504746651
+      Migospel_battle_idle_38: -5760561804516906771
+      Migospel_battle_idle_39: 5097764372395728716
+      Migospel_battle_idle_4: 9170077509562464650
+      Migospel_battle_idle_40: 8597704296112295037
+      Migospel_battle_idle_41: -1783270776671404405
+      Migospel_battle_idle_42: 2047708026664364386
+      Migospel_battle_idle_43: -113098139195716927
+      Migospel_battle_idle_44: 5597425929641281900
+      Migospel_battle_idle_45: -4442165670714620847
+      Migospel_battle_idle_46: 5026875328083733600
+      Migospel_battle_idle_47: 2942581552894260376
+      Migospel_battle_idle_48: -5467537102097463097
+      Migospel_battle_idle_49: 193524255727304646
+      Migospel_battle_idle_5: 5581777171876561690
+      Migospel_battle_idle_50: 7515961564657370122
+      Migospel_battle_idle_51: -3897174703677500717
+      Migospel_battle_idle_52: -8727609216299580362
+      Migospel_battle_idle_53: 8872709580684348889
+      Migospel_battle_idle_54: -5606272635450667390
+      Migospel_battle_idle_55: 4844395132373195472
+      Migospel_battle_idle_56: -8795387805590896966
+      Migospel_battle_idle_57: 612657161536573794
+      Migospel_battle_idle_58: 7894340898406659720
+      Migospel_battle_idle_59: -4448285434247319205
+      Migospel_battle_idle_6: -1899461033973069450
+      Migospel_battle_idle_60: -8974607438730483888
+      Migospel_battle_idle_61: -6154566915603005205
+      Migospel_battle_idle_62: -5319951058015289911
+      Migospel_battle_idle_63: -1735127288316788665
+      Migospel_battle_idle_64: 6390923623382533549
+      Migospel_battle_idle_65: 398699338462439581
+      Migospel_battle_idle_66: -8768856110261213798
+      Migospel_battle_idle_67: -748389561825643258
+      Migospel_battle_idle_68: 4810875285438634987
+      Migospel_battle_idle_69: -1178623756457096430
+      Migospel_battle_idle_7: 6814202567840924479
+      Migospel_battle_idle_70: -2616939555032893656
+      Migospel_battle_idle_71: 8946980622218566867
+      Migospel_battle_idle_72: 6498729449818570019
+      Migospel_battle_idle_73: 391963331993557262
+      Migospel_battle_idle_74: 4364365006490846292
+      Migospel_battle_idle_75: -2815652260192994096
+      Migospel_battle_idle_76: 7051934175920040178
+      Migospel_battle_idle_77: -4755957265286280804
+      Migospel_battle_idle_78: 321878703195965774
+      Migospel_battle_idle_79: -3128827169535301419
+      Migospel_battle_idle_8: 5038044159766800421
+      Migospel_battle_idle_80: 9145860099638426159
+      Migospel_battle_idle_81: -1000911635509539151
+      Migospel_battle_idle_82: 6733078696223249267
+      Migospel_battle_idle_83: 6995725260334656646
+      Migospel_battle_idle_84: 5240778728859713665
+      Migospel_battle_idle_85: 7675685907739097055
+      Migospel_battle_idle_86: -7165558542125423979
+      Migospel_battle_idle_87: -5818308750443179950
+      Migospel_battle_idle_88: -5479078764523847280
+      Migospel_battle_idle_89: 8228466290069558923
+      Migospel_battle_idle_9: 3077806248378786091
+      Migospel_battle_idle_90: 3545070611175888790
+      Migospel_battle_idle_91: 5435740594854004447
+      Migospel_battle_idle_92: 2591929649781286383
+      Migospel_battle_idle_93: -7348302867016166048
+      Migospel_battle_idle_94: -1355853739132292314
+      Migospel_battle_idle_95: -4684427922074286679
+      Migospel_battle_idle_96: -828018769506434901
+      Migospel_battle_idle_97: -7488200129782864680
+      Migospel_battle_idle_98: 8066716416112991289
+      Migospel_battle_idle_99: 8968366494794727428
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

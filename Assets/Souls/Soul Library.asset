@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 224aae65217cefb439cae5ceb3ed7aa4, type: 3}
+  m_Name: Soul Library
+  m_EditorClassIdentifier: UTCG.Core::UTCG.Core.SoulLibrary
+  red: {fileID: 21300000, guid: ae50a76fa35fe9947bb1f41d49c14bba, type: 3}
+  yellow: {fileID: 21300000, guid: 56df68c6a59f80041ba2ec1263ff198b, type: 3}
+  purple: {fileID: 21300000, guid: 9522073a7a11ef84791311138c43fed1, type: 3}
+  green: {fileID: 21300000, guid: c812577598775024085a50666f6254ff, type: 3}
+  cyan: {fileID: 21300000, guid: 5976ddd03b9f9b04b991c5bb71503e50, type: 3}

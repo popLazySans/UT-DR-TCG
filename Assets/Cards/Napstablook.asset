@@ -1,0 +1,47 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d15ae9f724d956144ab17bfecdf51ddb, type: 3}
+  m_Name: Napstablook
+  m_EditorClassIdentifier: UTCG.Core::UTCG.Core.CardDefinition
+  cardId: 107
+  cardType: 1
+  cardName: Napstablook
+  cardDescription: '"REALLY NOT FEELIN UP TO IT RIGHT NOW. SORRY."'
+  determinationCost: 3
+  atk: 1
+  hp: 5
+  effect: "Killed: \u0E19\u0E33\u0E01\u0E32\u0E23\u0E4C\u0E14\u0E43\u0E1A\u0E19\u0E35\u0E49\u0E01\u0E25\u0E31\u0E1A\u0E40\u0E02\u0E49\u0E32\u0E40\u0E14\u0E47\u0E04"
+  art: {fileID: -7185896083103588364, guid: b4f9da19832ca404a9b5f8b25433214f, type: 3}
+  artAnimation: {fileID: 11400000, guid: 3cc117f7849a42c449423173b9be573e, type: 2}
+  bgSound: {fileID: 0}
+  tribe: 0
+  keywords: 4
+  trapCondition: 0
+  autoTarget: 0
+  effectKind: 0
+  effectAmount: 0
+  effectTarget: 0
+  bonusDamage: 0
+  requirementKind: 0
+  requirementCard: {fileID: 0}
+  requirementCount: 0
+  effects:
+  - kind: 2
+    when: 0
+    amount: 0
+    chooseOne: 0
+    does:
+    - kind: 1
+      who: 0
+      amount: 0
+      atk: 0
+      hp: 0

@@ -1,0 +1,20 @@
+{
+    "name": "UTCG.Presentation",
+    "rootNamespace": "UTCG.Presentation",
+    "references": [
+        "UTCG.Core",
+        "UTCG.AI",
+        "UnityEngine.UI",
+        "Unity.TextMeshPro",
+        "NameFit"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

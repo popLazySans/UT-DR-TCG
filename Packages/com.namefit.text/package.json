@@ -1,0 +1,15 @@
+{
+  "name": "com.namefit.text",
+  "version": "1.0.0",
+  "displayName": "Name Fit Text",
+  "description": "Fits a name into its TextMeshPro box: a word that is too long makes the font smaller instead of being cut in two, and a name with spaces goes to the next line at a space.",
+  "unity": "6000.0",
+  "dependencies": {
+    "com.unity.ugui": "2.0.0"
+  },
+  "keywords": [
+    "ui",
+    "text",
+    "textmeshpro"
+  ]
+}

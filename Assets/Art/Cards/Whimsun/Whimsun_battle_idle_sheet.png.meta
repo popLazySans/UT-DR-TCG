@@ -1,0 +1,1612 @@
+fileFormatVersion: 2
+guid: 5d9c9a29a3e85d748a3926b62ea8866c
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Whimsun_battle_idle_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 763
+        width: 98
+        height: 107
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d0c69ec454d9c53e0800000000000000
+      internalID: -2063601608273859571
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Whimsun_battle_idle_1
+      rect:
+        serializedVersion: 2
+        x: 100
+        y: 763
+        width: 98
+        height: 107
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8812719d1d8f55140800000000000000
+      internalID: 4707942565659746696
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Whimsun_battle_idle_2
+      rect:
+        serializedVersion: 2
+        x: 200
+        y: 763
+        width: 98
+        height: 107
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dff03866ef2242770800000000000000
+      internalID: 8585025265711910909
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Whimsun_battle_idle_3
+      rect:
+        serializedVersion: 2
+        x: 300
+        y: 763
+        width: 98
+        height: 107
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dc4fea3c9038a4df0800000000000000
+      internalID: -195199555876227891
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Whimsun_battle_idle_4
+      rect:
+        serializedVersion: 2
+        x: 400
+        y: 763
+        width: 98
+        height: 107
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 60609979e63a15b90800000000000000
+      internalID: -7254837829332040186
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Whimsun_battle_idle_5
+      rect:
+        serializedVersion: 2
+        x: 500
+        y: 763
+        width: 98
+        height: 107
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 94a88d1f3737ec120800000000000000
+      internalID: 2436011390269950537
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Whimsun_battle_idle_6
+      rect:
+        serializedVersion: 2
+        x: 600
+        y: 763
+        width: 98
+        height: 107
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 242fa054097757060800000000000000
+      internalID: 6950593061433569858
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Whimsun_battle_idle_7
+      rect:
+        serializedVersion: 2
+        x: 700
+        y: 763
+        width: 98
+        height: 107
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4ee938d808eb51910800000000000000
+      internalID: 1807560284798426852
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Whimsun_battle_idle_8
+      rect:
+        serializedVersion: 2
+        x: 800
+        y: 763
+        width: 98
+        height: 107
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7265a8207311c1440800000000000000
+      internalID: 4907816621890491943
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Whimsun_battle_idle_9
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 654
+        width: 98
+        height: 107
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 803d00af37f359110800000000000000
+      internalID: 1266988637522809608
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Whimsun_battle_idle_10
+      rect:
+        serializedVersion: 2
+        x: 100
+        y: 654
+        width: 98
+        height: 107
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c55dfd0c44e8d3280800000000000000
+      internalID: -9061930449254754980
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Whimsun_battle_idle_11
+      rect:
+        serializedVersion: 2
+        x: 200
+        y: 654
+        width: 98
+        height: 107
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a66ad896a1cfd5d90800000000000000
+      internalID: -7107247446550534550
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Whimsun_battle_idle_12
+      rect:
+        serializedVersion: 2
+        x: 300
+        y: 654
+        width: 98
+        height: 107
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 506e13e7a68b23d50800000000000000
+      internalID: 6715632761886074373
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Whimsun_battle_idle_13
+      rect:
+        serializedVersion: 2
+        x: 400
+        y: 654
+        width: 98
+        height: 107
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1ea296a057bc714b0800000000000000
+      internalID: -5469679518871901471
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Whimsun_battle_idle_14
+      rect:
+        serializedVersion: 2
+        x: 500
+        y: 654
+        width: 98
+        height: 107
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e7743b3ac473d32d0800000000000000
+      internalID: -3297418549861857410
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Whimsun_battle_idle_15
+      rect:
+        serializedVersion: 2
+        x: 600
+        y: 654
+        width: 98
+        height: 107
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 239b08b62968ea640800000000000000
+      internalID: 5093156192029554994
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Whimsun_battle_idle_16
+      rect:
+        serializedVersion: 2
+        x: 700
+        y: 654
+        width: 98
+        height: 107
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 127a87baa33961420800000000000000
+      internalID: 2600427715047237409
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Whimsun_battle_idle_17
+      rect:
+        serializedVersion: 2
+        x: 800
+        y: 654
+        width: 98
+        height: 107
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 83403697801e80d00800000000000000
+      internalID: 939247948819268664
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Whimsun_battle_idle_18
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 545
+        width: 98
+        height: 107
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7d10260b16bd8a0a0800000000000000
+      internalID: -6870000018936167977
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Whimsun_battle_idle_19
+      rect:
+        serializedVersion: 2
+        x: 100
+        y: 545
+        width: 98
+        height: 107
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 53041ad7c189e0570800000000000000
+      internalID: 8434846400245743669
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Whimsun_battle_idle_20
+      rect:
+        serializedVersion: 2
+        x: 200
+        y: 545
+        width: 98
+        height: 107
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b411b62673f025710800000000000000
+      internalID: 1680422341511418187
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Whimsun_battle_idle_21
+      rect:
+        serializedVersion: 2
+        x: 300
+        y: 545
+        width: 98
+        height: 107
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f812b3d9ce8ef89d0800000000000000
+      internalID: -2769739142861741681
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Whimsun_battle_idle_22
+      rect:
+        serializedVersion: 2
+        x: 400
+        y: 545
+        width: 98
+        height: 107
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 14ea297b46a8d35d0800000000000000
+      internalID: -3081154404870345151
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Whimsun_battle_idle_23
+      rect:
+        serializedVersion: 2
+        x: 500
+        y: 545
+        width: 98
+        height: 107
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3f6eca1c96c57c480800000000000000
+      internalID: -8879026531046988045
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Whimsun_battle_idle_24
+      rect:
+        serializedVersion: 2
+        x: 600
+        y: 545
+        width: 98
+        height: 107
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c8b2969969f98fba0800000000000000
+      internalID: -6054914229831914612
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Whimsun_battle_idle_25
+      rect:
+        serializedVersion: 2
+        x: 700
+        y: 545
+        width: 98
+        height: 107
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e3f9b6d068b366ba0800000000000000
+      internalID: -6096119598662574274
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Whimsun_battle_idle_26
+      rect:
+        serializedVersion: 2
+        x: 800
+        y: 545
+        width: 98
+        height: 107
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ef6d1db471aea64c0800000000000000
+      internalID: -4293361908967155970
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Whimsun_battle_idle_27
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 436
+        width: 98
+        height: 107
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 283d7e77afc042940800000000000000
+      internalID: 5270351733823361922
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Whimsun_battle_idle_28
+      rect:
+        serializedVersion: 2
+        x: 100
+        y: 436
+        width: 98
+        height: 107
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b4ff0da84afd67230800000000000000
+      internalID: 3636339646944837451
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Whimsun_battle_idle_29
+      rect:
+        serializedVersion: 2
+        x: 200
+        y: 436
+        width: 98
+        height: 107
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9e4f54907249df460800000000000000
+      internalID: 7277135468280804585
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Whimsun_battle_idle_30
+      rect:
+        serializedVersion: 2
+        x: 300
+        y: 436
+        width: 98
+        height: 107
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cf26a0b26c3f7ce10800000000000000
+      internalID: 2218009373954433788
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Whimsun_battle_idle_31
+      rect:
+        serializedVersion: 2
+        x: 400
+        y: 436
+        width: 98
+        height: 107
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2ef5f1ee32d3aa870800000000000000
+      internalID: 8694829255120347106
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Whimsun_battle_idle_32
+      rect:
+        serializedVersion: 2
+        x: 500
+        y: 436
+        width: 98
+        height: 107
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2823e8c9498541690800000000000000
+      internalID: -7632378073181179262
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Whimsun_battle_idle_33
+      rect:
+        serializedVersion: 2
+        x: 600
+        y: 436
+        width: 98
+        height: 107
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2620b8816ecdc3fa0800000000000000
+      internalID: -5819533737657171358
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Whimsun_battle_idle_34
+      rect:
+        serializedVersion: 2
+        x: 700
+        y: 436
+        width: 98
+        height: 107
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d01f538517ed36360800000000000000
+      internalID: 7161812410841821453
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Whimsun_battle_idle_35
+      rect:
+        serializedVersion: 2
+        x: 800
+        y: 436
+        width: 98
+        height: 107
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c723c2a40ee8284b0800000000000000
+      internalID: -5439628305941908868
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Whimsun_battle_idle_36
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 327
+        width: 98
+        height: 107
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c24e12a14f4deb330800000000000000
+      internalID: 3728651686384886828
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Whimsun_battle_idle_37
+      rect:
+        serializedVersion: 2
+        x: 100
+        y: 327
+        width: 98
+        height: 107
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f7c5a499c5b8544a0800000000000000
+      internalID: -6609723648271295361
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Whimsun_battle_idle_38
+      rect:
+        serializedVersion: 2
+        x: 200
+        y: 327
+        width: 98
+        height: 107
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5453d5b8c16119710800000000000000
+      internalID: 1698162846348424517
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Whimsun_battle_idle_39
+      rect:
+        serializedVersion: 2
+        x: 300
+        y: 327
+        width: 98
+        height: 107
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e4a4b67b39ff28460800000000000000
+      internalID: 7242632160667716174
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Whimsun_battle_idle_40
+      rect:
+        serializedVersion: 2
+        x: 400
+        y: 327
+        width: 98
+        height: 107
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ddde1e4303f19de50800000000000000
+      internalID: 6834528201417551325
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Whimsun_battle_idle_41
+      rect:
+        serializedVersion: 2
+        x: 500
+        y: 327
+        width: 98
+        height: 107
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 407b90cad098c5f50800000000000000
+      internalID: 6871517823274432260
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Whimsun_battle_idle_42
+      rect:
+        serializedVersion: 2
+        x: 600
+        y: 327
+        width: 98
+        height: 107
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c3d91349db22f0300800000000000000
+      internalID: 220433104394886460
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Whimsun_battle_idle_43
+      rect:
+        serializedVersion: 2
+        x: 700
+        y: 327
+        width: 98
+        height: 107
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 68b720cd2ebd72cb0800000000000000
+      internalID: -4888697103087142010
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Whimsun_battle_idle_44
+      rect:
+        serializedVersion: 2
+        x: 800
+        y: 327
+        width: 98
+        height: 107
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9f0544e857db94300800000000000000
+      internalID: 236928768009326841
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Whimsun_battle_idle_45
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 218
+        width: 98
+        height: 107
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2a0e71a0b83ef7eb0800000000000000
+      internalID: -4719803698151694174
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Whimsun_battle_idle_46
+      rect:
+        serializedVersion: 2
+        x: 100
+        y: 218
+        width: 98
+        height: 107
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3bd460ee642c63810800000000000000
+      internalID: 1744795515549535667
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Whimsun_battle_idle_47
+      rect:
+        serializedVersion: 2
+        x: 200
+        y: 218
+        width: 98
+        height: 107
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fa43a74d967a7b690800000000000000
+      internalID: -7586410974304127825
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Whimsun_battle_idle_48
+      rect:
+        serializedVersion: 2
+        x: 300
+        y: 218
+        width: 98
+        height: 107
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5a76d243cd1758d50800000000000000
+      internalID: 6738917608011949989
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Whimsun_battle_idle_49
+      rect:
+        serializedVersion: 2
+        x: 400
+        y: 218
+        width: 98
+        height: 107
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4c7d9f4fe6d99fef0800000000000000
+      internalID: -73854818992924732
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Whimsun_battle_idle_50
+      rect:
+        serializedVersion: 2
+        x: 500
+        y: 218
+        width: 98
+        height: 107
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b69878a93fa768830800000000000000
+      internalID: 4073078099691407723
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Whimsun_battle_idle_51
+      rect:
+        serializedVersion: 2
+        x: 600
+        y: 218
+        width: 98
+        height: 107
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b2ef1f37c507c8aa0800000000000000
+      internalID: -6157423048137769429
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Whimsun_battle_idle_52
+      rect:
+        serializedVersion: 2
+        x: 700
+        y: 218
+        width: 98
+        height: 107
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 49a413681759287f0800000000000000
+      internalID: -611762284553745772
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Whimsun_battle_idle_53
+      rect:
+        serializedVersion: 2
+        x: 800
+        y: 218
+        width: 98
+        height: 107
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e880353f8006132f0800000000000000
+      internalID: -994908451113858930
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Whimsun_battle_idle_54
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 109
+        width: 98
+        height: 107
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f5956c287aef3d960800000000000000
+      internalID: 7625718589475412319
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Whimsun_battle_idle_55
+      rect:
+        serializedVersion: 2
+        x: 100
+        y: 109
+        width: 98
+        height: 107
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 747baf91140356e50800000000000000
+      internalID: 6801895868379871047
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Whimsun_battle_idle_56
+      rect:
+        serializedVersion: 2
+        x: 200
+        y: 109
+        width: 98
+        height: 107
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 193e7ed959051d3f0800000000000000
+      internalID: -877831848830966895
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Whimsun_battle_idle_57
+      rect:
+        serializedVersion: 2
+        x: 300
+        y: 109
+        width: 98
+        height: 107
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 11fbd4bca599b3a00800000000000000
+      internalID: 737351579242184465
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Whimsun_battle_idle_58
+      rect:
+        serializedVersion: 2
+        x: 400
+        y: 109
+        width: 98
+        height: 107
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 55ca2edbe11d895d0800000000000000
+      internalID: -3055462417205908395
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Whimsun_battle_idle_59
+      rect:
+        serializedVersion: 2
+        x: 500
+        y: 109
+        width: 98
+        height: 107
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dd87dd92eb4d99cd0800000000000000
+      internalID: -2550773800717420323
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Whimsun_battle_idle_60
+      rect:
+        serializedVersion: 2
+        x: 600
+        y: 109
+        width: 98
+        height: 107
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cce2067985b245920800000000000000
+      internalID: 2978052913095519948
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Whimsun_battle_idle_61
+      rect:
+        serializedVersion: 2
+        x: 700
+        y: 109
+        width: 98
+        height: 107
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1f811d4a184b0eb50800000000000000
+      internalID: 6620489921143576817
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Whimsun_battle_idle_62
+      rect:
+        serializedVersion: 2
+        x: 800
+        y: 109
+        width: 98
+        height: 107
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7df289c61fe2f0810800000000000000
+      internalID: 1733655996004839383
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Whimsun_battle_idle_63
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 98
+        height: 107
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9bd248ebc058a94e0800000000000000
+      internalID: -1974119196866105927
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Whimsun_battle_idle_64
+      rect:
+        serializedVersion: 2
+        x: 100
+        y: 0
+        width: 98
+        height: 107
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6c1a303c3462e7b60800000000000000
+      internalID: 7745670481600291270
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Whimsun_battle_idle_0: -2063601608273859571
+      Whimsun_battle_idle_1: 4707942565659746696
+      Whimsun_battle_idle_10: -9061930449254754980
+      Whimsun_battle_idle_11: -7107247446550534550
+      Whimsun_battle_idle_12: 6715632761886074373
+      Whimsun_battle_idle_13: -5469679518871901471
+      Whimsun_battle_idle_14: -3297418549861857410
+      Whimsun_battle_idle_15: 5093156192029554994
+      Whimsun_battle_idle_16: 2600427715047237409
+      Whimsun_battle_idle_17: 939247948819268664
+      Whimsun_battle_idle_18: -6870000018936167977
+      Whimsun_battle_idle_19: 8434846400245743669
+      Whimsun_battle_idle_2: 8585025265711910909
+      Whimsun_battle_idle_20: 1680422341511418187
+      Whimsun_battle_idle_21: -2769739142861741681
+      Whimsun_battle_idle_22: -3081154404870345151
+      Whimsun_battle_idle_23: -8879026531046988045
+      Whimsun_battle_idle_24: -6054914229831914612
+      Whimsun_battle_idle_25: -6096119598662574274
+      Whimsun_battle_idle_26: -4293361908967155970
+      Whimsun_battle_idle_27: 5270351733823361922
+      Whimsun_battle_idle_28: 3636339646944837451
+      Whimsun_battle_idle_29: 7277135468280804585
+      Whimsun_battle_idle_3: -195199555876227891
+      Whimsun_battle_idle_30: 2218009373954433788
+      Whimsun_battle_idle_31: 8694829255120347106
+      Whimsun_battle_idle_32: -7632378073181179262
+      Whimsun_battle_idle_33: -5819533737657171358
+      Whimsun_battle_idle_34: 7161812410841821453
+      Whimsun_battle_idle_35: -5439628305941908868
+      Whimsun_battle_idle_36: 3728651686384886828
+      Whimsun_battle_idle_37: -6609723648271295361
+      Whimsun_battle_idle_38: 1698162846348424517
+      Whimsun_battle_idle_39: 7242632160667716174
+      Whimsun_battle_idle_4: -7254837829332040186
+      Whimsun_battle_idle_40: 6834528201417551325
+      Whimsun_battle_idle_41: 6871517823274432260
+      Whimsun_battle_idle_42: 220433104394886460
+      Whimsun_battle_idle_43: -4888697103087142010
+      Whimsun_battle_idle_44: 236928768009326841
+      Whimsun_battle_idle_45: -4719803698151694174
+      Whimsun_battle_idle_46: 1744795515549535667
+      Whimsun_battle_idle_47: -7586410974304127825
+      Whimsun_battle_idle_48: 6738917608011949989
+      Whimsun_battle_idle_49: -73854818992924732
+      Whimsun_battle_idle_5: 2436011390269950537
+      Whimsun_battle_idle_50: 4073078099691407723
+      Whimsun_battle_idle_51: -6157423048137769429
+      Whimsun_battle_idle_52: -611762284553745772
+      Whimsun_battle_idle_53: -994908451113858930
+      Whimsun_battle_idle_54: 7625718589475412319
+      Whimsun_battle_idle_55: 6801895868379871047
+      Whimsun_battle_idle_56: -877831848830966895
+      Whimsun_battle_idle_57: 737351579242184465
+      Whimsun_battle_idle_58: -3055462417205908395
+      Whimsun_battle_idle_59: -2550773800717420323
+      Whimsun_battle_idle_6: 6950593061433569858
+      Whimsun_battle_idle_60: 2978052913095519948
+      Whimsun_battle_idle_61: 6620489921143576817
+      Whimsun_battle_idle_62: 1733655996004839383
+      Whimsun_battle_idle_63: -1974119196866105927
+      Whimsun_battle_idle_64: 7745670481600291270
+      Whimsun_battle_idle_7: 1807560284798426852
+      Whimsun_battle_idle_8: 4907816621890491943
+      Whimsun_battle_idle_9: 1266988637522809608
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

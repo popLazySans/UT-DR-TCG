@@ -1,0 +1,54 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 00ceeac9aa08687448d0db5784ab73cf, type: 3}
+  m_Name: Migosp_battle_idle_anim
+  m_EditorClassIdentifier: UTCG.Core::UTCG.Core.FrameAnimation
+  frames:
+  - sprite: {fileID: 5972981941306327402, guid: a5dab0057a92911428dc681203cf7185, type: 3}
+    seconds: 1.17
+  - sprite: {fileID: -4461759027192529267, guid: a5dab0057a92911428dc681203cf7185, type: 3}
+    seconds: 0.06
+  - sprite: {fileID: 4816470871852592665, guid: a5dab0057a92911428dc681203cf7185, type: 3}
+    seconds: 0.06
+  - sprite: {fileID: -1721498161351432053, guid: a5dab0057a92911428dc681203cf7185, type: 3}
+    seconds: 0.06
+  - sprite: {fileID: -2104900096437640201, guid: a5dab0057a92911428dc681203cf7185, type: 3}
+    seconds: 1.68
+  - sprite: {fileID: -2415212320033339678, guid: a5dab0057a92911428dc681203cf7185, type: 3}
+    seconds: 0.06
+  - sprite: {fileID: -3246732188633551424, guid: a5dab0057a92911428dc681203cf7185, type: 3}
+    seconds: 0.06
+  - sprite: {fileID: 1841251156384669927, guid: a5dab0057a92911428dc681203cf7185, type: 3}
+    seconds: 0.06
+  - sprite: {fileID: 2641674024157563444, guid: a5dab0057a92911428dc681203cf7185, type: 3}
+    seconds: 0.06
+  - sprite: {fileID: 3296105422098680968, guid: a5dab0057a92911428dc681203cf7185, type: 3}
+    seconds: 1.47
+  - sprite: {fileID: 298284999601451354, guid: a5dab0057a92911428dc681203cf7185, type: 3}
+    seconds: 0.09
+  - sprite: {fileID: -3374799949441240052, guid: a5dab0057a92911428dc681203cf7185, type: 3}
+    seconds: 0.06
+  - sprite: {fileID: -5023176681716620297, guid: a5dab0057a92911428dc681203cf7185, type: 3}
+    seconds: 0.06
+  - sprite: {fileID: -8747825582586976763, guid: a5dab0057a92911428dc681203cf7185, type: 3}
+    seconds: 1.47
+  - sprite: {fileID: 8988374990254373712, guid: a5dab0057a92911428dc681203cf7185, type: 3}
+    seconds: 0.06
+  - sprite: {fileID: 2506597572301731022, guid: a5dab0057a92911428dc681203cf7185, type: 3}
+    seconds: 0.06
+  - sprite: {fileID: 6840553361678937574, guid: a5dab0057a92911428dc681203cf7185, type: 3}
+    seconds: 0.06
+  - sprite: {fileID: 593677358498149349, guid: a5dab0057a92911428dc681203cf7185, type: 3}
+    seconds: 0.06
+  - sprite: {fileID: 3033434361803830589, guid: a5dab0057a92911428dc681203cf7185, type: 3}
+    seconds: 0.51
+  loop: 1

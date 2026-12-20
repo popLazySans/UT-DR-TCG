@@ -1,0 +1,52 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d15ae9f724d956144ab17bfecdf51ddb, type: 3}
+  m_Name: Moldessa
+  m_EditorClassIdentifier: UTCG.Core::UTCG.Core.CardDefinition
+  cardId: 108
+  cardType: 1
+  cardName: Moldessa
+  cardDescription: '"Shh..."'
+  determinationCost: 2
+  atk: 2
+  hp: 1
+  effect: "Choose one: ATK +2 \u0E2B\u0E23\u0E37\u0E2D HP +2"
+  art: {fileID: 5050225204687321956, guid: 749b1d13f5f8d7a48828a466a5ea452c, type: 3}
+  artAnimation: {fileID: 11400000, guid: 24b449d900e393347af02ea896f53c03, type: 2}
+  bgSound: {fileID: 0}
+  tribe: 0
+  keywords: 0
+  trapCondition: 0
+  autoTarget: 0
+  effectKind: 0
+  effectAmount: 0
+  effectTarget: 0
+  bonusDamage: 0
+  requirementKind: 0
+  requirementCard: {fileID: 0}
+  requirementCount: 0
+  effects:
+  - kind: 3
+    when: 0
+    amount: 0
+    chooseOne: 1
+    does:
+    - kind: 2
+      who: 0
+      amount: 0
+      atk: 2
+      hp: 0
+    - kind: 2
+      who: 0
+      amount: 0
+      atk: 0
+      hp: 2
