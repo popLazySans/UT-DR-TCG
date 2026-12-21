@@ -13,7 +13,9 @@ namespace UTCG.Core
     /// <summary>log().kind in engine.js (used by the UI to colour log lines).</summary>
     public enum LogKind { None, Field, Turn, Draw, Phase, Summon, Boss, Play, Heal, Damage, Over, Kill, Move, Attack, Soul,
         /// <summary>A keyword at work: Show off, Killed, a trap, a state put on a unit.</summary>
-        Keyword }
+        Keyword,
+        /// <summary>Rules.ItemShop: G got for a kill, a new shop, an item bought or dropped.</summary>
+        Shop }
 
     /// <summary>state.events[] in engine.js — things the UI should animate, cleared after each render.</summary>
     public enum GameEventType
@@ -52,6 +54,21 @@ namespace UTCG.Core
         /// (the Damage event of its hit follows), or on the Soul of the player whose turn begins (the Heal event follows).
         /// </summary>
         FieldTrigger,
+        /// <summary>Player got Amount G for killing the enemy unit Uid, which died at (R, C).</summary>
+        Gold,
+        /// <summary>A new shop came with the Field card (GameState.Shop, GameState.ShopRound).</summary>
+        ShopStocked,
+        /// <summary>Player bought the item Iid (the card Cid) from the shop for Amount G.</summary>
+        Bought,
+        /// <summary>Player threw the item Iid (the card Cid) out of their bag.</summary>
+        ItemDropped,
+        /// <summary>
+        /// A trap of Player (Retarget Random, Wrong switch) sent what was aimed at FromUid (at FromR, FromC)
+        /// to Uid (at R, C, also ToR, ToC). What that does to Uid follows.
+        /// </summary>
+        Retarget,
+        /// <summary>A trap of Player (Cancel Damage Heal Full) cancelled a hit of Amount on Uid (at R, C). The Heal event follows when it got HP back.</summary>
+        DamageCancelled,
     }
 
     /// <summary>The temporary states a Soul skill puts on a unit.</summary>
@@ -64,6 +81,19 @@ namespace UTCG.Core
         public float Cid;
         public CardInstance(int iid, float cid) { Iid = iid; Cid = cid; }
         public override string ToString() => CardDefinition.FormatId(Cid) + "#" + Iid;
+    }
+
+    /// <summary>One place in the shop (Rules.ItemShop): an item on sale, its price, and who bought it.</summary>
+    public sealed class ShopSlot
+    {
+        /// <summary>The item on sale. Bought, this very card goes into the buyer's bag.</summary>
+        public CardInstance Item;
+        /// <summary>What it costs, in G: the Price of its card when the shop was stocked.</summary>
+        public int Price;
+        /// <summary>The player who bought it; -1 while it is on sale.</summary>
+        public int SoldTo = -1;
+        public bool Sold => SoldTo >= 0;
+        public override string ToString() => Item + " " + Price + "G" + (Sold ? " sold to " + SoldTo : "");
     }
 
     public sealed class Unit
@@ -130,10 +160,23 @@ namespace UTCG.Core
         /// <summary>
         /// The traps this player has put down, the oldest first: face down, known to their owner only.
         /// Each takes effect in the opponent's turn, when what its card waits for happens (Trap Condition), and then goes to Actived.
+        /// One event turns up one of them at most, the first that fits in this order.
         /// </summary>
         public List<CardInstance> Traps = new List<CardInstance>();
         public int MaxD;
         public int D;
+        /// <summary>
+        /// Rules.ItemShop: the items this player has bought and not used or dropped yet, in the order
+        /// they were bought (Rules.BagSize at most). The item menu uses them from here.
+        /// </summary>
+        public List<CardInstance> Bag = new List<CardInstance>();
+        /// <summary>Rules.ItemShop: the G (gold) this player has: earned by killing enemy monsters, spent in the shop.</summary>
+        public int Gold;
+        /// <summary>
+        /// The turn (GameState.TurnNumber) in which this player last used an item from the item menu
+        /// (Rules.ItemShop); 0 = never. That turn has no Fight phase for them, and no second item.
+        /// </summary>
+        public int ItemTurn;
         /// <summary>How many times each card (by Card ID) was summoned by this player.</summary>
         public Dictionary<float, int> SummonCounts = new Dictionary<float, int>();
         public BossState Boss;
@@ -199,6 +242,8 @@ namespace UTCG.Core
         public int BuffAtk, BuffHp;
         /// <summary>FieldTrigger: the name of the Field card, for the word over the cell.</summary>
         public string Name;
+        /// <summary>Retarget: the unit it was aimed at before.</summary>
+        public int FromUid;
     }
 
     /// <summary>A unit with Killed that has been destroyed and waits for its effect (GameState.KilledQueue).</summary>
@@ -256,8 +301,26 @@ namespace UTCG.Core
         public int ActionDepth;
         /// <summary>The Killed queue is being run right now.</summary>
         public bool KilledRunning;
+        /// <summary>
+        /// A trap has taken effect in the event going on (TRAPS.md part 4.4: trapFiredThisEvent): no
+        /// other trap does until the next one. An event is one attack, one Soul skill, one card that is
+        /// used or summoned (its Show off included), one move, the start of a turn, one Killed effect.
+        /// </summary>
+        public bool TrapFired;
         /// <summary>The seeded RNG used for setup (same sequence as the JS prototype).</summary>
         public Mulberry32 Rng;
+        /// <summary>
+        /// Rules.ItemShop: the items on sale now, Rules.ShopSize of them, the cheapest first. A new shop
+        /// comes with every Field card (the first one included); an item sold stays in its place, marked sold.
+        /// </summary>
+        public List<ShopSlot> Shop = new List<ShopSlot>();
+        /// <summary>Rules.ItemShop: how many shops there have been in this game; 1 = the shop of the first Field card. 0 without the shop.</summary>
+        public int ShopRound;
+        /// <summary>
+        /// Rules.ItemShop: the RNG the shop picks its items with, seeded from Seed. A stream of its own,
+        /// so that the shop takes no number from Rng and the rest of a seeded game stays as it was.
+        /// </summary>
+        public Mulberry32 ShopRng;
 
         public bool IsOver => Winner.HasValue;
         public PlayerState CurrentPlayer => Players[Current];

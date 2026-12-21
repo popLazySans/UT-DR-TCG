@@ -191,7 +191,7 @@ namespace UTCG.Tests.EditMode
             var db = CardDatabase.CreateDefault();
             Assert.AreEqual(11, CardDatabase.Set1.Length);
             Assert.AreEqual(Table.Select(r => r.Id).ToArray(), CardDatabase.Set1, "in the order of CARDS.md");
-            Assert.AreEqual(21, db.Count, "the seven mock cards, the eleven of set 1, the Field cards Ruins and Toriel's Home and the Boss Toriel");
+            Assert.AreEqual(24, db.Count, "the seven mock cards, the eleven of set 1, the Field cards Ruins and Toriel's Home, the Boss Toriel and the three heart traps");
             foreach (var row in Table)
             {
                 var c = db[row.Id];
@@ -1023,7 +1023,7 @@ namespace UTCG.Tests.EditMode
 
         private sealed class Tally
         {
-            public int Attacks, KilledTriggers, Returns, Buffs, Heals, MoldessaAtk, MoldessaHp, JustActing, ConditionalAttacks;
+            public int Attacks, KilledTriggers, Returns, Buffs, Heals, MoldessaAtk, MoldessaHp, JustActing, ConditionalAttacks, HeartTraps;
         }
 
         /// <summary>One bot-vs-bot game on the test deck, with the invariants of CARDS.md part 7 checked around every action.</summary>
@@ -1084,12 +1084,19 @@ namespace UTCG.Tests.EditMode
                     tally.KilledTriggers += triggers; tally.Returns += returns;
                     tally.Buffs += st.Events.Count(e => e.Type == GameEventType.Buff);
                     tally.Heals += st.Events.Count(e => e.Type == GameEventType.Heal);
-                    // the damage of an attack is the ATK of that moment (plus the field), part of it on a shield
+                    // the damage of an attack is the ATK of that moment (plus the field), part of it on a shield.
+                    // The heart traps of the test deck (TRAPS.md): Wrong switch sends it to another unit,
+                    // Protect from killing makes it nothing
+                    tally.HeartTraps += st.Events.Count(e => e.Type == GameEventType.TrapSprung && System.Array.IndexOf(CardDatabase.HeartTraps, e.Cid) >= 0);
                     if (a.Type == ActionType.Attack && expectedDamage >= 0)
                     {
+                        var moved = st.Events.FirstOrDefault(e => e.Type == GameEventType.Retarget);
+                        if (moved != null) attackTarget = moved.Uid;
+                        bool cancelled = st.Events.Any(e => e.Type == GameEventType.DamageCancelled && e.Uid == attackTarget);
                         int dealt = st.Events.Where(e => e.Uid == attackTarget && e.Type == GameEventType.Damage).Sum(e => e.Amount)
                             + st.Events.Where(e => e.Uid == attackTarget && e.Type == GameEventType.Shield).Sum(e => e.Absorbed);
-                        if (dealt != expectedDamage) throw new InvariantViolation("seed " + seed + " T" + st.TurnNumber + " " + a + ": dealt " + dealt + ", the board says " + expectedDamage);
+                        if (cancelled ? dealt != 0 : dealt != expectedDamage)
+                            throw new InvariantViolation("seed " + seed + " T" + st.TurnNumber + " " + a + ": dealt " + dealt + ", the board says " + (cancelled ? 0 : expectedDamage));
                     }
                     // a Soul is never healed above its max HP
                     foreach (var p in st.Players)
@@ -1128,7 +1135,7 @@ namespace UTCG.Tests.EditMode
             Assert.GreaterOrEqual(games, 300, "CARDS.md part 7 asks for 300 games or more");
             TestContext.WriteLine(games + " games: " + tally.Attacks + " attacks (" + tally.ConditionalAttacks + " by Whimsun / Migosp / Loox), " + tally.KilledTriggers
                 + " Killed effects, " + tally.Returns + " Napstablook back into the deck, " + tally.Heals + " heals, Moldessa ATK " + tally.MoldessaAtk + " / HP " + tally.MoldessaHp
-                + ", Just Acting " + tally.JustActing);
+                + ", Just Acting " + tally.JustActing + ", heart traps turned up " + tally.HeartTraps);
             // the cards of set 1 really did their work in these games
             Assert.Greater(tally.ConditionalAttacks, 0);
             Assert.Greater(tally.KilledTriggers, 0);
@@ -1179,7 +1186,8 @@ namespace UTCG.Tests.EditMode
             for (int i = 0; i < MockGamesBefore.Length; i++)
             {
                 uint seed = 1000 + (uint)i;
-                var st = BotVsBotSimulation.PlayGame(seed, souls: new[] { SoulColor.Red, SoulColor.Red });
+                // the games of that engine had the items in the hand: the item shop off
+                var st = BotVsBotSimulation.PlayGame(seed, souls: new[] { SoulColor.Red, SoulColor.Red }, rules: new Rules { ItemShop = false });
                 string now = seed + " turns " + st.TurnNumber + " winner " + (st.Winner.HasValue ? st.Winner.Value.ToString() : "-") + " log " + st.Log.Count + " hash " + LogHash(st);
                 Assert.AreEqual(MockGamesBefore[i], now);
             }

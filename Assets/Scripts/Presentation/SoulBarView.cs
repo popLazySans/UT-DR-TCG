@@ -3,7 +3,8 @@
 // What the buttons say depends on the colour of the Soul, so GameController sets their labels
 // each time it draws the game: "เดิน" for red, "ยิง" and "เดิน" for yellow, "ใช้สกิล" for purple
 // (then "ยืนยัน" and "ยกเลิก" while the skill is being put together), "ตั้งโล่" for green,
-// "จั่วเด็ค" and "จั่วไอเทม" for cyan. A button that cannot be pressed right now is grey, and
+// "จั่วเด็ค" for cyan ("จั่วไอเทม" beside it only while the shop, Rules.ItemShop, is off:
+// the items are not drawn with it). A button that cannot be pressed right now is grey, and
 // its tooltip says why. Each button is as wide as its label.
 using System;
 using TMPro;

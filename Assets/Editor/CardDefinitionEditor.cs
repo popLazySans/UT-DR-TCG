@@ -26,7 +26,7 @@ namespace UTCG.EditorTools
         public static readonly string[] FieldNames =
         {
             "cardId", "cardType", "cardName", "cardDescription",
-            "determinationCost", "atk", "hp", "effect",
+            "determinationCost", "price", "atk", "hp", "effect",
             "art", "artAnimation", "bgSound",
             "tribe",
             "keywords", "trapCondition", "autoTarget",
@@ -74,6 +74,7 @@ namespace UTCG.EditorTools
 
             Group("Status");
             if (paysCost) Field("determinationCost", "Determination Cost");
+            if (mixed || type == CardType.Item) Field("price", "Price (G)");
             if (isUnit)
             {
                 Field("atk", "Atk");
@@ -248,6 +249,21 @@ namespace UTCG.EditorTools
                 case EffectKind.Stun:
                     does = "Root and Silence together: one unit may not move and is silenced until the end of the next turn. " + StateTargets;
                     break;
+                case EffectKind.SurviveAt:
+                    does = "Trap only, Trap Condition Lethal Damage: the unit that would die keeps Effect Amount HP (at least 1) instead; it does not go to the Killed zone " +
+                           "and its Killed effect does not happen. Effect Target and Auto Target are not used.";
+                    needsTarget = false;
+                    break;
+                case EffectKind.CancelDamageHealFull:
+                    does = "Trap only, Trap Condition Damage or Lethal Damage: the hit is cancelled and the unit gets all its HP back. " +
+                           "Effect Amount, Effect Target and Auto Target are not used.";
+                    needsTarget = false;
+                    break;
+                case EffectKind.RetargetRandom:
+                    does = "Trap only, Trap Condition Targeted: the attack, shot, ban on moving or card effect goes to another unit picked at random " +
+                           "(not the one it was aimed at, not the one that made it; Rules.RetargetExcludesSource). Effect Amount, Effect Target and Auto Target are not used.";
+                    needsTarget = false;
+                    break;
                 default:
                     does = "The card does nothing.";
                     needsTarget = false;
@@ -255,6 +271,7 @@ namespace UTCG.EditorTools
             }
             if (!mixed) does += "\n" + WhenAndWho(type, needsTarget);
             EditorGUILayout.HelpBox(does + "\nThe Effect text above is only what the card says; these fields are what happens.", MessageType.Info);
+            if (!mixed) InterruptWarning(type, (EffectKind)kind.intValue);
             if (mixed || !needsTarget || !(trap || killed)) return;
             var target = _fields["effectTarget"];
             var auto = _fields["autoTarget"];
@@ -262,6 +279,32 @@ namespace UTCG.EditorTools
             if (!AutoTargetCanWork((EffectKind)kind.intValue, (EffectTarget)target.intValue, (AutoTarget)auto.intValue))
                 EditorGUILayout.HelpBox("With this Effect Kind and Effect Target the effect can never act on the unit Auto Target names (" + Shown((AutoTarget)auto.intValue)
                     + "): nothing will happen. Change Effect Target or Auto Target.", MessageType.Warning);
+        }
+
+        // TRAPS.md: the three effects that change what the opponent is doing work only on a trap,
+        // at the moment of their own condition; at another condition, or on another card, the trap
+        // turns up and does nothing (or the card does nothing)
+        private void InterruptWarning(CardType type, EffectKind kind)
+        {
+            bool isTrap = type == CardType.Action && AnyCardHas(CardKeyword.Trap);
+            bool interruptKind = kind == EffectKind.SurviveAt || kind == EffectKind.CancelDamageHealFull || kind == EffectKind.RetargetRandom;
+            if (!isTrap)
+            {
+                if (interruptKind)
+                    EditorGUILayout.HelpBox("Effect Kind " + Shown(kind) + " works only on an Action card with the keyword Trap: this card does nothing.", MessageType.Warning);
+                return;
+            }
+            var condition = _fields["trapCondition"];
+            if (kind == EffectKind.None || condition.hasMultipleDifferentValues) return;
+            var when = (TrapCondition)condition.intValue;
+            if (KeywordDefinition.EffectWorksAt(when, kind)) return;
+            string say = KeywordDefinition.Interrupts(when)
+                ? "At Trap Condition " + Shown(when) + " only Effect Kind " + Shown(KeywordDefinition.InterruptEffect(when)) +
+                  (when == TrapCondition.LethalDamage ? " (or " + Shown(EffectKind.CancelDamageHealFull) + ")" : "") + " does something"
+                : "Effect Kind " + Shown(kind) + " does something only at Trap Condition " +
+                  (kind == EffectKind.SurviveAt ? Shown(TrapCondition.LethalDamage) : kind == EffectKind.RetargetRandom ? Shown(TrapCondition.Targeted)
+                      : Shown(TrapCondition.Damage) + " or " + Shown(TrapCondition.LethalDamage));
+            EditorGUILayout.HelpBox(say + ": this trap will turn up and do nothing.", MessageType.Warning);
         }
 
         /// <summary>

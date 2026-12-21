@@ -1,8 +1,9 @@
 // DeckSummaryView.cs — the left column of the deck builder's edit page: the Soul the deck is
 // played with (and the button that changes it), the main deck's
 // count against the 30 it needs (with a bar), how many of those are Monster and Action
-// cards, the D gauge of the Monster cards, the counts of the other parts (items, field,
-// boss) and what the deck still lacks. Part of the DeckBuilder scene (EditPage/Summary).
+// cards, the D gauge of the Monster cards, the counts of the other parts (field, boss; the
+// items line of older scenes is hidden, no deck holds items) and what the deck still lacks.
+// Part of the DeckBuilder scene (EditPage/Summary).
 using System;
 using TMPro;
 using UnityEngine;
@@ -95,7 +96,7 @@ namespace UTCG.Presentation
             ActionText.text = "Action " + actions + " ใบ";
             Gauge.Render(_byCost);
 
-            SetPart(ItemText, deck, DeckSection.Item);
+            if (ItemText != null) ItemText.gameObject.SetActive(false);   // items are bought in the shop: no part of a deck
             SetPart(FieldText, deck, DeckSection.Field);
             SetPart(BossText, deck, DeckSection.Boss);
 

@@ -37,7 +37,7 @@ namespace UTCG.Presentation
                 case SoulColor.Green:
                     return "กันดาเมจ " + d.Block + " แต้ม และยึดตำแหน่ง (ไม่ถูกย้าย) จนจบเทิร์นของอีกฝ่าย";
                 case SoulColor.Cyan:
-                    return "เสีย " + d.CostHp + " HP (ใช้ไม่ได้ ถ้า HP เหลือไม่เกิน " + d.CostHp + ") จั่ว 1 ใบ จากเด็คหลัก หรือไอเทมเด็ค แล้ววาร์ปไป ช่องว่างสุ่ม ในฝั่งตัวเอง";
+                    return "เสีย " + d.CostHp + " HP (ใช้ไม่ได้ ถ้า HP เหลือไม่เกิน " + d.CostHp + ") จั่ว 1 ใบ จากเด็คหลัก แล้ววาร์ปไป ช่องว่างสุ่ม ในฝั่งตัวเอง";   // the items are not drawn: they come from the shop (Rules.ItemShop)
                 default:
                     return "เดินไปช่องว่าง 1 ช่อง รอบตัว (8 ทิศ) ในฝั่งตัวเอง";
             }

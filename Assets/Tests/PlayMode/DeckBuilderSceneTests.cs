@@ -98,7 +98,11 @@ namespace UTCG.Tests.PlayMode
             Assert.IsFalse(Directory.Exists(_folder), "opening the deck builder writes nothing");
 
             Assert.IsTrue(Application.CanStreamedLevelBeLoaded(ctrl.GameScene), "the game scene \"" + ctrl.GameScene + "\" is in the scene list, so the deck builder can open it");
-            Assert.AreEqual(ctrl.Cards.cards.Count, ctrl.Pool.Count, "every card of the library can be picked");
+            int items = 0;
+            foreach (var card in ctrl.Cards.cards) if (card != null && card.cardType == CardType.Item) items++;
+            Assert.Greater(items, 0, "the library has items");
+            Assert.AreEqual(ctrl.Cards.cards.Count - items, ctrl.Pool.Count, "every card of the library but the items (bought in the shop) can be picked");
+            Assert.AreEqual(items, ctrl.Items.Count, "the items are there to look at (the Item button)");
             Assert.AreEqual(CardPoolView.FilterCount, ctrl.EditPage.Pool.FilterButtons.Length);
             Assert.AreEqual(CostGaugeView.Columns, ctrl.EditPage.Summary.Gauge.Bars.Length);
         }
@@ -190,9 +194,7 @@ namespace UTCG.Tests.PlayMode
             page.Contents.RowsOf(DeckSection.Main).Find(r => r.CardId == CardDatabase.AnnoyingDog).PlusButton.onClick.Invoke();
             Assert.AreEqual("30/30", page.Summary.MainCountText.text);
 
-            // the other parts
-            Click(ctrl, CardDatabase.Pie, 3);
-            Click(ctrl, CardDatabase.DogBone, 7);
+            // the other parts (no items: they are bought in the shop)
             Click(ctrl, CardDatabase.StrangeForest, 3);
             Assert.IsFalse(page.PlayButton.interactable, "no boss yet");
             Click(ctrl, CardDatabase.BiggerAnnoyingDog);
@@ -239,6 +241,18 @@ namespace UTCG.Tests.PlayMode
             StartDeck(ctrl);
             yield return null;
 
+            // items are bought in the shop of the game: no deck holds one, so no card of the pool is an item
+            // (the Item button lists them in words instead: TheItemButton_ListsEveryItem...)
+            Assert.IsNull(pool.ViewOf(CardOf(ctrl, CardDatabase.Pie)), "no item in the pool");
+            Assert.IsNull(pool.ViewOf(CardOf(ctrl, CardDatabase.DogBone)));
+            foreach (var card in pool.Visible) Assert.AreNotEqual(CardType.Item, card.cardType);
+            for (int i = 0; i < CardPoolView.FilterCount; i++)
+                Assert.IsTrue(pool.FilterButtons[i].gameObject.activeSelf, (CardPoolView.Filter)i + " filter");
+            var contents = ctrl.EditPage.Contents;
+            Assert.IsFalse(contents.Headers[(int)DeckSection.Item].gameObject.activeSelf, "no item part in the deck");
+            Assert.IsTrue(contents.Headers[(int)DeckSection.Main].gameObject.activeSelf);
+            Assert.IsFalse(ctrl.EditPage.Summary.ItemText.gameObject.activeSelf, "the summary counts no items");
+
             pool.FilterButtons[(int)CardPoolView.Filter.Monster].onClick.Invoke();
             Assert.Greater(pool.Visible.Count, 0);
             foreach (var card in pool.Visible) Assert.AreEqual(CardType.Monster, card.cardType);
@@ -261,6 +275,148 @@ namespace UTCG.Tests.PlayMode
             pool.SearchInput.text = "";
             Assert.AreEqual(ctrl.Pool.Count, pool.Visible.Count);
         }
+
+        [UnityTest]
+        public IEnumerator TheItemButton_ListsEveryItem_InWords_WithItsPrice_AndNoneGoesIntoTheDeck()
+        {
+            yield return LoadDeckBuilder();
+            var ctrl = Controller();
+            var page = ctrl.EditPage;
+            var pool = page.Pool;
+            StartDeck(ctrl);
+            yield return null;
+            Assert.IsTrue(pool.CardsRoot.activeSelf, "the cards are shown first");
+            Assert.IsFalse(pool.ItemsRoot.activeSelf);
+            Assert.IsFalse(page.Preview.IsShowing);
+
+            pool.FilterButtons[(int)CardPoolView.Filter.Item].onClick.Invoke();
+            yield return null;
+            Assert.IsTrue(pool.ShowsItems);
+            Assert.IsFalse(pool.CardsRoot.activeSelf, "the list of items takes the place of the cards");
+            Assert.IsTrue(pool.ItemsRoot.activeSelf);
+            Assert.AreEqual(0, pool.Visible.Count, "no card is shown");
+            Assert.AreEqual(UiTheme.Text, pool.FilterButtons[(int)CardPoolView.Filter.Item].GetComponent<ButtonSkin>().Normal, "the chosen button is white");
+            Assert.AreEqual(0, pool.ItemsRoot.GetComponentsInChildren<CardView>(true).Length, "words only: no card, no picture");
+
+            // every item of the library, the cheapest first as in the shop: a line each, name and price
+            var items = new List<CardDefinition>();
+            foreach (var card in ctrl.Cards.cards) if (card != null && card.cardType == CardType.Item) items.Add(card);
+            Assert.Greater(items.Count, 0);
+            CollectionAssert.AreEquivalent(items, (System.Collections.ICollection)pool.VisibleItems);
+            for (int i = 1; i < pool.VisibleItems.Count; i++)
+                Assert.LessOrEqual(pool.VisibleItems[i - 1].Price, pool.VisibleItems[i].Price, "the cheapest first");
+            Assert.AreEqual(ItemText.PoolCount(items.Count, items.Count), pool.ResultText.text);
+            var bone = CardOf(ctrl, CardDatabase.DogBone);
+            var pie = CardOf(ctrl, CardDatabase.Pie);
+            Assert.AreEqual(bone, pool.VisibleItems[0], "Dog Bone (1 G) before Pie (4 G)");
+            foreach (var item in pool.VisibleItems)
+            {
+                var row = pool.RowOf(item);
+                Assert.IsNotNull(row, item.cardName + " has a line");
+                Assert.IsTrue(row.gameObject.activeInHierarchy);
+                Assert.AreEqual(item.cardName, row.Label.text);
+                Assert.AreEqual(ItemText.Gold(item.Price), row.Count.text, "its price in the shop on the right");
+            }
+            Assert.AreEqual("1 G", pool.RowOf(bone).Count.text);
+            Assert.AreEqual("4 G", pool.RowOf(pie).Count.text);
+            Assert.AreEqual(ItemText.PoolNote, pool.ItemNoteText.text, "under the list: where items come from");
+            Assert.IsFalse(pool.ItemEmptyText.gameObject.activeSelf);
+
+            // the heart starts on the first item, and the preview shows it: no picture, its price on the type line
+            Assert.AreEqual(bone, pool.PickedItem);
+            Assert.IsTrue(pool.RowOf(bone).Heart.enabled);
+            Assert.IsFalse(pool.RowOf(pie).Heart.enabled);
+            Assert.AreEqual(UiTheme.ButtonLit, pool.RowOf(bone).Label.color);
+            Assert.AreEqual(UiTheme.Text, pool.RowOf(pie).Label.color);
+            Assert.IsTrue(page.Preview.IsShowing);
+            Assert.AreEqual(bone.cardName, page.Preview.ShownName);
+            StringAssert.Contains(ItemText.PreviewPrice(bone), page.Preview.Face.TypeText.text);
+            Assert.IsFalse(page.Preview.Face.ArtImage.enabled, "an item has no picture");
+
+            // a click puts the heart on another item, which the preview shows; nothing goes into the deck
+            pool.RowOf(pie).Button.onClick.Invoke();
+            Assert.AreEqual(pie, pool.PickedItem);
+            Assert.IsTrue(pool.RowOf(pie).Heart.enabled);
+            Assert.IsFalse(pool.RowOf(bone).Heart.enabled, "one heart");
+            Assert.AreEqual(pie.cardName, page.Preview.ShownName);
+            StringAssert.Contains("ราคา 4 G", page.Preview.Face.TypeText.text);
+            Assert.AreEqual(0, ctrl.Editing.CountOf(pie.cardId));
+            Assert.IsFalse(ctrl.IsDirty, "an item never goes into the deck");
+
+            // the pointer on a line does the same, and the heart stays when it leaves
+            var boneRow = pool.RowOf(bone);
+            boneRow.Hover.OnPointerEnter(null);
+            Assert.AreEqual(bone, pool.PickedItem);
+            Assert.AreEqual(bone.cardName, page.Preview.ShownName);
+            boneRow.Hover.OnPointerExit(null);
+            Assert.AreEqual(bone, pool.PickedItem);
+            Assert.IsTrue(boneRow.Heart.enabled);
+
+            // the search: an item left out takes the heart to the first one left, and the preview follows
+            pool.SearchInput.text = "pie";
+            Assert.AreEqual(1, pool.VisibleItems.Count);
+            Assert.AreEqual(pie, pool.VisibleItems[0]);
+            Assert.AreEqual(pie, pool.PickedItem);
+            Assert.AreEqual(pie.cardName, page.Preview.ShownName);
+            Assert.AreEqual(ItemText.PoolCount(1, items.Count), pool.ResultText.text);
+            pool.SearchInput.text = "no item is called this";
+            Assert.AreEqual(0, pool.VisibleItems.Count);
+            Assert.IsNull(pool.PickedItem);
+            Assert.IsTrue(pool.ItemEmptyText.gameObject.activeSelf);
+            Assert.AreEqual(ItemText.PoolEmpty, pool.ItemEmptyText.text);
+            pool.SearchInput.text = "";
+            Assert.AreEqual(items.Count, pool.VisibleItems.Count);
+            Assert.AreEqual(bone, pool.PickedItem);
+
+            // it fits: every name and price on its line, the note's lines in the column, none wrapped, all inside the pool's frame
+            yield return null;
+            Canvas.ForceUpdateCanvases();
+            var column = WorldRect((RectTransform)pool.transform);
+            foreach (var item in pool.VisibleItems)
+            {
+                var row = pool.RowOf(item);
+                Assert.LessOrEqual(row.Label.preferredWidth, row.Label.rectTransform.rect.width + 0.5f, item.cardName + " fits its line");
+                Assert.LessOrEqual(row.Count.preferredWidth, row.Count.rectTransform.rect.width + 0.5f, "the price fits");
+                Assert.IsTrue(Inside(WorldRect((RectTransform)row.transform), column), item.cardName + "'s line is in the pool");
+            }
+            pool.ItemNoteText.ForceMeshUpdate();
+            Assert.AreEqual(ItemText.PoolNote.Split('\n').Length, pool.ItemNoteText.textInfo.lineCount, "each line of the note on a line of its own");
+            Assert.LessOrEqual(pool.ItemNoteText.preferredHeight, pool.ItemNoteText.rectTransform.rect.height + 0.5f, "the note fits its box");
+            Assert.IsTrue(Inside(WorldRect(pool.ItemNoteText.rectTransform), column), "the note is in the pool");
+            var type = page.Preview.Face.TypeText;
+            foreach (var item in pool.VisibleItems)
+            {
+                pool.PickItem(item);
+                type.ForceMeshUpdate();
+                Assert.AreEqual(1, type.textInfo.lineCount, "\"" + type.text + "\": the preview's type line with the price stays on one line");
+            }
+            pool.PickItem(bone);
+
+            // back to the cards: the list goes and the cards come back, still with no item among them
+            pool.FilterButtons[(int)CardPoolView.Filter.All].onClick.Invoke();
+            Assert.IsFalse(pool.ShowsItems);
+            Assert.IsTrue(pool.CardsRoot.activeSelf);
+            Assert.IsFalse(pool.ItemsRoot.activeSelf);
+            Assert.AreEqual(ctrl.Pool.Count, pool.Visible.Count);
+            Assert.AreEqual(0, pool.VisibleItems.Count);
+            foreach (var card in pool.Visible) Assert.AreNotEqual(CardType.Item, card.cardType);
+            Assert.IsFalse(ctrl.IsDirty);
+
+            // and to the items again: the heart is where it was
+            pool.FilterButtons[(int)CardPoolView.Filter.Item].onClick.Invoke();
+            Assert.AreEqual(bone, pool.PickedItem);
+            Assert.AreEqual(bone.cardName, page.Preview.ShownName);
+        }
+
+        private static Rect WorldRect(RectTransform rt)
+        {
+            var c = new Vector3[4];
+            rt.GetWorldCorners(c);
+            return Rect.MinMaxRect(c[0].x, c[0].y, c[2].x, c[2].y);
+        }
+
+        private static bool Inside(Rect inner, Rect outer) =>
+            inner.xMin >= outer.xMin - 0.5f && inner.xMax <= outer.xMax + 0.5f && inner.yMin >= outer.yMin - 0.5f && inner.yMax <= outer.yMax + 0.5f;
 
         [UnityTest]
         public IEnumerator BackWithUnsavedChanges_AndDelete_TakeASecondPress()
@@ -307,7 +463,6 @@ namespace UTCG.Tests.PlayMode
             var page = ctrl.EditPage;
             StartDeck(ctrl);
             Click(ctrl, CardDatabase.JustActing, DeckList.MainSize);
-            Click(ctrl, CardDatabase.Pie, DeckList.ItemSize);
             Click(ctrl, CardDatabase.Blank, DeckList.FieldSize);
             Click(ctrl, CardDatabase.BiggerAnnoyingDog);
             Assert.IsTrue(page.PlayButton.interactable);
@@ -471,7 +626,6 @@ namespace UTCG.Tests.PlayMode
                 dog.tribe = CardTribe.Red;   // the red Soul's own card, for as long as this test runs
                 StartDeck(ctrl, SoulColor.Red);
                 Click(ctrl, CardDatabase.AnnoyingDog, DeckList.MainSize);
-                Click(ctrl, CardDatabase.Pie, DeckList.ItemSize);
                 Click(ctrl, CardDatabase.Blank, DeckList.FieldSize);
                 Click(ctrl, CardDatabase.BiggerAnnoyingDog);
                 Assert.IsTrue(ctrl.Editing.IsComplete);

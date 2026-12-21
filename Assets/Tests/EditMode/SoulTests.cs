@@ -170,13 +170,15 @@ namespace UTCG.Tests.EditMode
                 (1002, 832, 89, 17882746222306731986UL), (1003, 390, 31, 14174686017893493082UL),
                 (1004, 532, 53, 14403894404660636450UL), (1005, 527, 51, 15983842130535407939UL),
             };
+            // the games of that engine had the items in the hand: the item shop off
+            var handItems = new Rules { ItemShop = false };
             foreach (var game in before)
             {
-                var st = BotVsBotSimulation.PlayGame(game.seed);
+                var st = BotVsBotSimulation.PlayGame(game.seed, rules: handItems);
                 Assert.AreEqual(game.lines, st.Log.Count, "seed " + game.seed + ": log lines");
                 Assert.AreEqual(game.turn, st.TurnNumber, "seed " + game.seed + ": last turn");
                 Assert.AreEqual(game.fnv, Fnv(st), "seed " + game.seed + ": the log, line by line");
-                var named = BotVsBotSimulation.PlayGame(game.seed, souls: new[] { SoulColor.Red, SoulColor.Red });
+                var named = BotVsBotSimulation.PlayGame(game.seed, souls: new[] { SoulColor.Red, SoulColor.Red }, rules: handItems);
                 Assert.AreEqual(game.fnv, Fnv(named), "seed " + game.seed + ": red named for both players is the same game");
             }
         }
@@ -728,13 +730,19 @@ namespace UTCG.Tests.EditMode
             Do(twin, GameAction.SoulCyan(DrawSource.Deck));
             Assert.AreEqual((soul.Row, soul.Col), (twin.SoulOf(0).Row, twin.SoulOf(0).Col));
 
-            // the item deck is the other pile
-            st = Fight(SoulColor.Cyan);
+            // the item deck is the other pile, while the items are drawn into the hand (the item shop off)
+            st = Fight(SoulColor.Cyan, rules: new Rules { ItemShop = false });
             p0 = st.Players[0];
             int items = p0.ItemDeck.Count;
             Do(st, GameAction.SoulCyan(DrawSource.Item));
             Assert.AreEqual(items - 1, p0.ItemDeck.Count);
             StringAssert.Contains("จั่วไอเทม", LastLog(st));
+
+            // with the item shop (the default) there is no item deck: items are bought
+            st = Fight(SoulColor.Cyan);
+            items = st.Players[0].ItemDeck.Count;
+            Refused(st, GameAction.SoulCyan(DrawSource.Item), GameEngine.ItemNoDrawReason);
+            Assert.AreEqual(items, st.Players[0].ItemDeck.Count);
         }
 
         [Test]
@@ -750,7 +758,16 @@ namespace UTCG.Tests.EditMode
             Assert.AreEqual(1, soul.Hp);
             Assert.IsNull(st.Winner);
 
+            // with the item shop the main deck is the only pile to draw from: once it is empty there is nothing to draw
             st = Fight(SoulColor.Cyan);
+            st.Players[0].Deck.Clear();
+            st.Players[0].Bag.Add(new CardInstance(st.NextIid++, CardDatabase.Pie));   // what is in the bag is not drawn
+            Assert.AreEqual(0, st.Players[0].ItemDeck.Count);
+            Assert.AreEqual("ไม่มีการ์ดเหลือให้จั่ว", GameEngine.SoulActionInfo(st, 0).Reason, "the items are not drawn");
+            Refused(st, GameAction.SoulCyan(DrawSource.Item), GameEngine.ItemNoDrawReason);
+
+            // the item shop off: two piles
+            st = Fight(SoulColor.Cyan, rules: new Rules { ItemShop = false });
             st.Players[0].ItemDeck.Clear();
             Refused(st, GameAction.SoulCyan(DrawSource.Item), "Item deck หมดแล้ว");
             Refused(st, GameAction.SoulCyan(DrawSource.None), "แหล่งจั่วไม่ถูกต้อง");
@@ -832,11 +849,14 @@ namespace UTCG.Tests.EditMode
                 cards[CardDatabase.AnnoyingDog].tribe = CardTribe.Yellow;
                 cards[CardDatabase.JustActing].tribe = CardTribe.Yellow;
                 cards[CardDatabase.BiggerAnnoyingDog].tribe = CardTribe.Yellow;
+                cards[CardDatabase.DogBone].tribe = CardTribe.Yellow;
                 var st = GameEngine.CreateGame(new GameOptions { Seed = 1, FirstPlayer = 0, Cards = cards, Souls = new[] { mine, SoulColor.Red } });
                 var p0 = st.Players[0];
                 p0.Hand.Insert(0, new CardInstance(900, CardDatabase.AnnoyingDog));
                 p0.Hand.Insert(0, new CardInstance(901, CardDatabase.JustActing));
-                p0.Hand.Insert(0, new CardInstance(902, CardDatabase.Pie));   // no tribe: for everyone
+                p0.Bag.Insert(0, new CardInstance(902, CardDatabase.Pie));            // the bag; no tribe: for everyone
+                p0.Bag.Insert(0, new CardInstance(903, CardDatabase.DogBone));        // the yellow Soul's only
+                st.SoulOf(0).Hp = 15;   // something for the Dog Bone to heal
                 p0.MaxD = 9; p0.D = 9; p0.Boss.Revealed = true;
                 var summon = GameAction.Summon(900, 3, 0);
                 var play = GameAction.Play(901, st.Players[1].SoulUid);
@@ -851,8 +871,15 @@ namespace UTCG.Tests.EditMode
                     Refused(st, summon, reason); Refused(st, play, reason); Refused(st, boss, reason);
                     Assert.AreEqual(reason, GameEngine.Announce(st, summon).Reason);
                     Assert.IsNull(st.Pending);
+                    // an item of the bag: the same
+                    Assert.AreEqual(reason, GameEngine.WhyCannotUseItem(st, 0, CardDatabase.DogBone));
+                    Refused(st, GameAction.UseItem(903, st.SoulOf(0).Uid), reason);
+                    Do(st, GameAction.UseItem(902));   // no tribe: for everyone
+                    Assert.AreEqual(20, st.SoulOf(0).Hp);
+                    continue;
                 }
-                Do(st, GameAction.Play(902));
+                Do(st, GameAction.UseItem(903, st.SoulOf(0).Uid));
+                Assert.AreEqual(16, st.SoulOf(0).Hp);
             }
             Assert.IsTrue(SoulDefinition.Allows(CardTribe.None, SoulColor.Cyan));
             Assert.IsTrue(SoulDefinition.Allows(CardTribe.Cyan, SoulColor.Cyan));
@@ -980,11 +1007,17 @@ namespace UTCG.Tests.EditMode
             Assert.AreEqual(DrawSource.Deck, a.Source);
             Do(st, a);
 
-            st = Fight(SoulColor.Cyan);
+            // the main deck empty: the items, while they are drawn into the hand (the item shop off)
+            st = Fight(SoulColor.Cyan, rules: new Rules { ItemShop = false });
             st.Players[0].Hand.RemoveRange(2, st.Players[0].Hand.Count - 2);
             st.Players[0].Deck.Clear();
             a = BotSoulAction(st);
             Assert.AreEqual(DrawSource.Item, a.Source, "the main deck is empty");
+            // with the item shop there is nothing to draw then
+            st = Fight(SoulColor.Cyan);
+            st.Players[0].Hand.RemoveRange(2, st.Players[0].Hand.Count - 2);
+            st.Players[0].Deck.Clear();
+            Assert.IsNull(BotSoulAction(st), "there is no item deck: items are bought");
 
             st = Fight(SoulColor.Cyan);
             Put(st, 1, 2, 2);

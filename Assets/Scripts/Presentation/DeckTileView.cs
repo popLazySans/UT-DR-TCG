@@ -1,5 +1,5 @@
 // DeckTileView.cs — one saved deck on the first page of the deck builder: its name, the Soul
-// it is played with, whether it can be played, the count of each part (main deck, items, field, boss) and the buttons
+// it is played with, whether it can be played, the count of each part (main deck, field, boss; no items) and the buttons
 // to edit it or to play a game with it. The deck the next game is played with has a blue
 // frame and a mark. The hierarchy is Assets/Prefabs/UI/DeckTile.prefab.
 using System;
@@ -53,6 +53,8 @@ namespace UTCG.Presentation
             string soul = UiTheme.Tag(UiTheme.OfSoul(deck.Soul)) + SoulDefinition.Get(deck.Soul).Name + "</color> · ";
             StatusText.text = soul + (otherSoulCards > 0 ? "มีการ์ดสีอื่น" : complete ? "พร้อมเล่น" : "ยังไม่ครบ");
             StatusText.color = otherSoulCards > 0 ? UiTheme.Warn : complete ? UiTheme.Good : UiTheme.Muted;
+            for (int i = 0; i < PartTexts.Length; i++)   // a part a deck does not have (items) is hidden
+                if (PartTexts[i] != null && !SavedDeck.HasSection((DeckSection)i)) PartTexts[i].gameObject.SetActive(false);
             foreach (var section in SavedDeck.Sections)
             {
                 var t = PartTexts[(int)section];

@@ -112,6 +112,7 @@ namespace UTCG.Presentation
                 case LogKind.Field: return marker + Tag(UiTheme.FieldLog) + msg + "</color>";
                 case LogKind.Soul: return marker + Tag(UiTheme.Pink) + msg + "</color>";   // a Soul skill other than a walk or a shot
                 case LogKind.Keyword: return marker + Tag(UiTheme.Pink) + msg + "</color>";   // a keyword at work: Show off, Killed, a trap, a state
+                case LogKind.Shop: return marker + Tag(UiTheme.Gold) + msg + "</color>";      // G for a kill, a new shop, an item bought or dropped
                 default: return marker + msg;
             }
         }

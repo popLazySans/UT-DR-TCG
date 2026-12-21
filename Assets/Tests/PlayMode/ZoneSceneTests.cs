@@ -39,7 +39,7 @@ namespace UTCG.Tests.PlayMode
             Assert.IsNotNull(ctrl, "scene must contain a GameController");
             Assert.IsTrue(ctrl.enabled, "GameController disables itself when a view reference is missing");
             // these tests act and look in the same frame: a used card takes effect at once
-            ctrl.Feel.BotCardShowTime = 0f; ctrl.Feel.MyCardShowTime = 0f;
+            ctrl.Feel.BotCardShowTime = 0f; ctrl.Feel.MyCardShowTime = 0f; ctrl.Feel.TrapShowTime = 0f;
             ctrl.BotDelay = 0.01f;
         }
 
@@ -75,8 +75,9 @@ namespace UTCG.Tests.PlayMode
             var moved = new List<CardInstance>();
             for (int i = 0; i < count; i++)
             {
-                // a different pile every other time, so the zone holds more than one kind of card
-                var from = i % 2 == 0 && pl.ItemDeck.Count > 0 ? pl.ItemDeck : pl.Deck;
+                // a different pile every other time, so the zone holds more than one kind of card (with the item
+                // shop there is no item deck: the bag, else the main deck)
+                var from = i % 2 == 0 && pl.ItemDeck.Count > 0 ? pl.ItemDeck : i % 2 == 0 && pl.Bag.Count > 0 ? pl.Bag : pl.Deck;
                 Assert.Greater(from.Count, 0, "the decks hold enough cards for this test");
                 var inst = from[from.Count - 1];
                 from.RemoveAt(from.Count - 1);
@@ -227,15 +228,19 @@ namespace UTCG.Tests.PlayMode
             yield return StartMyAct(ctrl);
             st = ctrl.State;
             var me = st.Players[ME];
-            CardInstance item = null;
-            foreach (var inst in me.Hand)
-                if (st.Cards[inst.Cid].cardType == CardType.Item && !GameEngine.NeedsTarget(st, st.Cards[inst.Cid].cardId)) { item = inst; break; }
-            if (item == null)
-                foreach (var inst in me.ItemDeck)
-                    if (!GameEngine.NeedsTarget(st, st.Cards[inst.Cid].cardId)) { item = inst; break; }
-            Assert.IsNotNull(item, "the starter decks have an item that needs no target (Pie)");
-            if (me.ItemDeck.Remove(item)) { me.Hand.Add(item); ctrl.Render(); }
-            ctrl.OnHandCard(item, st.Cards[item.Cid], true);   // an item without a target is used at once
+            // an item of the bag (bought: put there by hand), used from the item menu (the bag clicked, the item picked, ใช้)
+            me.Bag.Add(new CardInstance(st.NextIid++, CardDatabase.DogBone));
+            me.Bag.Add(new CardInstance(st.NextIid++, CardDatabase.Pie));
+            ctrl.Render();
+            ctrl.DecksMe.ItemDeck.Button.onClick.Invoke();
+            Assert.IsTrue(ctrl.ItemMenu.IsOpen, "the bag opens the item menu");
+            int line = -1;
+            for (int i = 0; i < ctrl.ItemMenu.Entries.Count; i++)
+                if (!GameEngine.NeedsTarget(st, ctrl.ItemMenu.Entries[i].Cid)) { line = i; break; }
+            Assert.GreaterOrEqual(line, 0, "an item that needs no target (Pie)");
+            var item = ctrl.ItemMenu.Entries[line].Inst;
+            ctrl.ItemMenu.Pick(line);
+            ctrl.ItemMenu.Use();   // an item without a target is used at once
             Assert.Contains(item, me.Actived, "a used item lies in my Actived zone");
             Assert.AreEqual("1", ctrl.ActivedMe.CountText.text, "the pile counts it");
             Assert.AreEqual("0", ctrl.KilledMe.CountText.text);
@@ -261,6 +266,111 @@ namespace UTCG.Tests.PlayMode
             AssertColour(UiTheme.ButtonLit, FrameOf(ctrl.KilledBot.Button).color, "a pile under the pointer");
             ExecuteEvents.Execute(ctrl.KilledBot.gameObject, pointer, ExecuteEvents.pointerExitHandler);
             AssertColour(UiTheme.Button, FrameOf(ctrl.KilledBot.Button).color, "the pointer left");
+        }
+
+        [UnityTest]
+        public IEnumerator TrapPiles_StandBetweenTheKilledPiles_CountTheTrapsFaceDown_AndOnlyMineOpens()
+        {
+            // TRAPS.md part 3 and 7, the owner's answer of 2026-12-21: one TRAP pile for each side in
+            // the gap between the two Killed piles, as large as they are
+            yield return LoadGameScene();
+            var ctrl = Controller();
+            Assert.IsNotNull(ctrl.TrapBot); Assert.IsNotNull(ctrl.TrapMe);
+            Assert.AreEqual(ZoneKind.Trap, ctrl.TrapBot.Kind); Assert.AreEqual(BOT, ctrl.TrapBot.Player);
+            Assert.AreEqual(ZoneKind.Trap, ctrl.TrapMe.Kind); Assert.AreEqual(ME, ctrl.TrapMe.Player);
+            Canvas.ForceUpdateCanvases();
+            yield return null;
+
+            var board = WorldRect(ctrl.Board);
+            float unit = board.width / 532f;
+            var kb = WorldRect(ctrl.KilledBot); var km = WorldRect(ctrl.KilledMe);
+            var tb = WorldRect(ctrl.TrapBot); var tm = WorldRect(ctrl.TrapMe);
+            foreach (var t in new[] { tb, tm })
+            {
+                Assert.AreEqual(kb.xMin, t.xMin, 0.01f * unit, "in the column of the Killed piles");
+                Assert.AreEqual(kb.width, t.width, 0.01f * unit, "as wide as a Killed pile");
+                Assert.AreEqual(kb.height, t.height, 0.01f * unit, "as high");
+            }
+            Assert.AreEqual(12f, (kb.yMin - tb.yMax) / unit, 0.01f, "the bot's 12 units under the bot's Killed pile");
+            Assert.AreEqual(12f, (tm.yMin - km.yMax) / unit, 0.01f, "mine 12 units over my Killed pile");
+            Assert.Greater(tb.yMin, tm.yMax, "the bot's above mine, with room between them");
+            foreach (var pile in new[] { ctrl.TrapBot, ctrl.TrapMe })
+            {
+                foreach (var other in Piles(ctrl)) Assert.IsFalse(WorldRect(pile).Overlaps(WorldRect(other)), pile.name + " overlaps " + other.name);
+                var rt = (RectTransform)pile.transform;
+                Assert.AreEqual(0f, Mathf.Repeat(rt.anchoredPosition.x, 2f), 0.001f, pile.name + " x");
+                Assert.AreEqual(0f, Mathf.Repeat(rt.anchoredPosition.y, 2f), 0.001f, pile.name + " y");
+                AssertHitsInside(pile.transform, pile.name);
+                var label = pile.transform.Find("Card/Fill/Label").GetComponent<TMPro.TMP_Text>();
+                Assert.AreEqual("TRAP", label.text);
+                AssertColour(pile.Player == ME ? UiTheme.Me : UiTheme.Bot, label.color, pile.name + " label");
+                AssertFits(label, pile.name + " label");
+                // nothing put down yet: grey, nothing to open
+                Assert.AreEqual("0", pile.CountText.text, pile.name);
+                Assert.IsFalse(pile.Button.interactable, pile.name);
+                StringAssert.Contains("ไม่มีกับดักคว่ำอยู่", pile.Tooltip.Text);
+                ctrl.OnZonePile(pile);
+                Assert.AreEqual(ZoneKind.None, ctrl.OpenZone);
+            }
+
+            yield return StartMyAct(ctrl);
+            var st = ctrl.State;
+            var me = st.Players[ME];
+            string botName = st.Players[BOT].Name;
+            var tooltip = TooltipView.Current;
+            var pointer = new PointerEventData(EventSystem.current);
+            // mine: how many, and by name in the order they take effect, with what each waits for
+            var first = new CardInstance(st.NextIid++, CardDatabase.ProtectFromKilling);
+            var second = new CardInstance(st.NextIid++, CardDatabase.YouIdiot);
+            me.Traps.Add(first); me.Traps.Add(second);
+            ctrl.Render();
+            Canvas.ForceUpdateCanvases();
+            yield return null;
+            Assert.AreEqual("2", ctrl.TrapMe.CountText.text);
+            Assert.IsTrue(ctrl.TrapMe.Button.interactable, "my own traps can be looked at");
+            ExecuteEvents.Execute(ctrl.TrapMe.gameObject, pointer, ExecuteEvents.pointerEnterHandler);
+            yield return new WaitForSecondsRealtime(tooltip.Delay + 0.2f);
+            Assert.IsTrue(tooltip.IsVisible);
+            StringAssert.Contains("Trap zone", tooltip.Text.text);
+            StringAssert.Contains("1. Protect from killing", tooltip.Text.text, "the one put down first takes effect first");
+            StringAssert.Contains("2. You idiot.", tooltip.Text.text);
+            StringAssert.Contains("เมื่อมอนสเตอร์ของเรา จะตายจากดาเมจ</color>", tooltip.Text.text, "what it waits for, under its name");
+            StringAssert.Contains("ทำงานในเทิร์นของ" + botName, tooltip.Text.text, "in whose turn: once for all of them");
+            StringAssert.Contains("กดเพื่อดูการ์ดทั้งหมด", tooltip.Text.text);
+            AssertNoLineBroken(tooltip.Text, "tooltip of my Trap zone");
+            ExecuteEvents.Execute(ctrl.TrapMe.gameObject, pointer, ExecuteEvents.pointerExitHandler);
+            Assert.IsFalse(ctrl.ActivedMe.Tooltip.Text.Contains("กับดัก"), "the Actived pile leaves the traps to the TRAP pile");
+
+            // a click: both cards, in the order they take effect
+            ctrl.TrapMe.Button.onClick.Invoke();
+            Assert.IsTrue(ctrl.ZoneViewer.IsOpen);
+            Assert.AreEqual(ZoneKind.Trap, ctrl.OpenZone);
+            Assert.AreEqual(2, ctrl.ZoneViewer.Shown.Count);
+            Assert.AreSame(first, ctrl.ZoneViewer.Shown[0].Inst);
+            Assert.AreSame(second, ctrl.ZoneViewer.Shown[1].Inst);
+            StringAssert.Contains("ใบที่ 1", ctrl.ZoneViewer.Shown[0].Note);
+            ctrl.TrapMe.Button.onClick.Invoke();
+            Assert.IsFalse(ctrl.ZoneViewer.IsOpen, "a second click puts them away");
+
+            // the bot's: only how many (TRAPS.md part 3: the other side sees the number), and it never opens
+            st.Players[BOT].Traps.Add(new CardInstance(st.NextIid++, CardDatabase.WrongSwitch));
+            st.Players[BOT].Traps.Add(new CardInstance(st.NextIid++, CardDatabase.YouIdiot));
+            ctrl.Render();
+            Canvas.ForceUpdateCanvases();
+            yield return null;
+            Assert.AreEqual("2", ctrl.TrapBot.CountText.text);
+            Assert.IsFalse(ctrl.TrapBot.Button.interactable, "the bot's traps lie face down");
+            ExecuteEvents.Execute(ctrl.TrapBot.gameObject, pointer, ExecuteEvents.pointerEnterHandler);
+            yield return new WaitForSecondsRealtime(tooltip.Delay + 0.2f);
+            Assert.IsTrue(tooltip.IsVisible, "its tooltip still says how many");
+            StringAssert.Contains("คว่ำอยู่ 2 ใบ", tooltip.Text.text);
+            Assert.IsFalse(tooltip.Text.text.Contains("Wrong switch") || tooltip.Text.text.Contains("You idiot"), "no name");
+            StringAssert.DoesNotContain("กดเพื่อดู", tooltip.Text.text);
+            AssertNoLineBroken(tooltip.Text, "tooltip of the bot's Trap zone");
+            ExecuteEvents.Execute(ctrl.TrapBot.gameObject, pointer, ExecuteEvents.pointerExitHandler);
+            ctrl.OnZonePile(ctrl.TrapBot);
+            Assert.AreEqual(ZoneKind.None, ctrl.OpenZone, "the bot's Trap zone does not open");
+            Assert.IsFalse(ctrl.ZoneViewer.IsOpen);
         }
 
         [UnityTest]

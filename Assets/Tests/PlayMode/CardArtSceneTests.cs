@@ -177,7 +177,7 @@ namespace UTCG.Tests.PlayMode
             Assert.IsTrue(_scene.isLoaded);
             var ctrl = Object.FindFirstObjectByType<GameController>();
             Assert.IsNotNull(ctrl, "scene must contain a GameController");
-            ctrl.Feel.BotCardShowTime = 0f; ctrl.Feel.MyCardShowTime = 0f;
+            ctrl.Feel.BotCardShowTime = 0f; ctrl.Feel.MyCardShowTime = 0f; ctrl.Feel.TrapShowTime = 0f;
             ctrl.BotDelay = 0.01f;
         }
 

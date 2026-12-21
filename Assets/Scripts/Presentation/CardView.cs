@@ -1,7 +1,8 @@
 // CardView.cs — one card in the hand, drawn like a small trading card: the art on top with
 // the cost on its corner, the name under it, then ATK left and HP right (unit cards) or
 // the card type (other cards). The effect text is not on the small card; the card preview
-// at the top right shows it while the pointer is on the card.
+// at the top right shows it while the pointer is on the card. The name of a card only one
+// Soul can use (a heart card) is in that Soul's colour, that of every other card white (UiTheme.NameOf).
 // Everything shown comes from the card's asset (CardDefinition).
 // The hierarchy is Assets/Prefabs/UI/Card.prefab: the root is the slot the hand's layout
 // group positions, Body is the card itself, which is nudged up when selected.
@@ -51,6 +52,7 @@ namespace UTCG.Presentation
             CostRoot.SetActive(card.HasCost);
             CostText.text = card.HasCost ? card.Cost.ToString() : "";   // the plate has its own "D" over the number
             NameText.text = card.cardName;
+            NameText.color = UiTheme.NameOf(card);   // a card of one Soul only: its name in that Soul's colour
             CardArt.Show(ArtImage, card);   // a sprite sheet moves, a still picture stands, no picture leaves the space empty
             TypeText.text = card.cardType.ToString();
             TypeText.gameObject.SetActive(!card.IsUnitCard);

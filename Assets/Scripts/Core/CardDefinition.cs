@@ -4,7 +4,7 @@
 //
 // The Inspector (Assets/Editor/CardDefinitionEditor.cs) shows the fields in four groups:
 //   Data       Card ID, Card Type, Card Name, Card Description
-//   Status     Determination Cost (not for Item / Field), Atk and HP (Monster / Boss), Effect
+//   Status     Determination Cost (not for Item / Field), Price in G (Item), Atk and HP (Monster / Boss), Effect
 //   Reference  Art, BG Sound
 //   Soul       Tribe: the Soul colour the card belongs to (None = every Soul can use it)
 //   Keywords   the keywords of the card (CardKeyword.cs): Show off, Killed, Famous, ...
@@ -29,8 +29,14 @@ namespace UTCG.Core
     /// <summary>
     /// The numbers are what the card assets store: add new kinds at the end, never renumber.
     /// Root, Silence and Stun put that state on the target until the end of the next turn.
+    /// The last three are what a trap does in the middle of what the opponent does (TRAPS.md,
+    /// KeywordDefinition.InterruptEffect), to the unit of the moment; anywhere else they do nothing:
+    /// SurviveAt (Trap Condition Lethal Damage) leaves the unit Effect Amount HP (at least 1)
+    /// instead of dying; CancelDamageHealFull (Damage, Lethal Damage) cancels the hit and gives
+    /// the unit all its HP back; RetargetRandom (Targeted) sends what was aimed at the unit to
+    /// another unit of the board at random.
     /// </summary>
-    public enum EffectKind { None = 0, Damage = 1, Heal = 2, HealFull = 3, Root = 4, Silence = 5, Stun = 6 }
+    public enum EffectKind { None = 0, Damage = 1, Heal = 2, HealFull = 3, Root = 4, Silence = 5, Stun = 6, SurviveAt = 7, CancelDamageHealFull = 8, RetargetRandom = 9 }
     public enum EffectTarget { None, Any, Enemy, Ally, OwnSoul }
     /// <summary>
     /// What turns a boss card face up. The numbers are what the card assets store: add new kinds at the end.
@@ -54,6 +60,8 @@ namespace UTCG.Core
         // ---------- Status ----------
         [Tooltip("D paid to play the card. Item and Field cards cost nothing: the game ignores this for them.")]
         [Min(0)] public int determinationCost;
+        [Tooltip("Item only: what the item costs in the shop, in G (gold). Players get G by killing enemy monsters (as much as the monster's Determination Cost).")]
+        [Min(0)] public int price;
         [Tooltip("Monster and Boss only")]
         [Min(0)] public int atk;
         [Tooltip("Monster and Boss only")]
@@ -112,10 +120,14 @@ namespace UTCG.Core
         public bool HasCost => cardType != CardType.Item && cardType != CardType.Field;
         /// <summary>D the engine takes for this card (0 for the types without a cost).</summary>
         public int Cost => HasCost ? determinationCost : 0;
+        /// <summary>What an Item costs in the shop, in G (Rules.ItemShop); 0 for every other type, which the shop does not sell.</summary>
+        public int Price => cardType == CardType.Item ? price : 0;
         public bool HasEffect => effectKind != EffectKind.None;
         /// <summary>Does the effect act on one unit that has to be named: damage, heal, or a state put on it?</summary>
         public bool EffectNeedsTarget => effectKind == EffectKind.Damage || effectKind == EffectKind.Heal
             || effectKind == EffectKind.Root || effectKind == EffectKind.Silence || effectKind == EffectKind.Stun;
+        /// <summary>Is the effect one a trap does in the middle of what the opponent does (Survive At, Cancel Damage Heal Full, Retarget Random)? It acts on the unit of that moment and needs no target.</summary>
+        public bool EffectInterrupts => effectKind == EffectKind.SurviveAt || effectKind == EffectKind.CancelDamageHealFull || effectKind == EffectKind.RetargetRandom;
         /// <summary>Action or Item: the cards that are used, not summoned.</summary>
         public bool IsPlayCard => cardType == CardType.Action || cardType == CardType.Item;
         /// <summary>

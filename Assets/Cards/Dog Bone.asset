@@ -17,6 +17,7 @@ MonoBehaviour:
   cardName: Dog Bone
   cardDescription: 
   determinationCost: 0
+  price: 1
   atk: 0
   hp: 0
   effect: "\u0E1F\u0E37\u0E49\u0E19\u0E1F\u0E39 HP 1 \u0E43\u0E2B\u0E49\u0E22\u0E39\u0E19\u0E34\u0E15\u0E1D\u0E48\u0E32\u0E22\u0E40\u0E23\u0E32

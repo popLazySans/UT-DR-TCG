@@ -2,6 +2,10 @@
 // and the boss card, each a DeckBlock prefab instance (the DecksBot / DecksMe objects of
 // the Game scene). The player draws by clicking one of their two decks in the Draw phase
 // and summons the boss by clicking the boss card once it is face up.
+// With the shop (Rules.ItemShop, the default) only the main deck is drawn from, and the block
+// where the item deck was is the player's bag (กระเป๋า): how many items it holds. A click on the
+// player's own bag opens the item menu (ItemMenuView), at any time, and the bag is orange while
+// an item can be used.
 // What the old side panel listed (hand size, Killed, Actived, boss condition) is in the
 // tooltips of these blocks.
 using System;
@@ -20,7 +24,10 @@ namespace UTCG.Presentation
         public DeckBlockView ItemDeck;
         public DeckBlockView Boss;
 
-        /// <summary>The deck that was clicked (only raised while it can be drawn from).</summary>
+        /// <summary>
+        /// The deck that was clicked (only raised while it can be drawn from). With the shop
+        /// (Rules.ItemShop) DrawSource.Item is the bag: the item menu is to be opened or closed.
+        /// </summary>
         public event Action<DrawSource> DrawClicked;
         public event Action BossClicked;
         /// <summary>The pointer came onto or left the boss card.</summary>
@@ -39,32 +46,67 @@ namespace UTCG.Presentation
 
         private static string Tag(Color c) => "<color=#" + ColorUtility.ToHtmlStringRGB(c) + ">";
 
-        public void Render(GameState st, Selection sel, bool isMyTurn, int me)
+        /// <param name="itemMenuOpen">the item menu is open (only for the player's own piles)</param>
+        public void Render(GameState st, Selection sel, bool isMyTurn, int me, bool itemMenuOpen = false)
         {
             int p = Player;
             var pl = st.Players[p];
             bool mine = p == me;
             bool canDraw = mine && isMyTurn && st.Phase == Phase.Draw;
+            bool shop = st.Rules.ItemShop;
             string drawLine = "\n" + Tag(UiTheme.Button) + "กดเพื่อจั่ว 1 ใบ</color>";
 
-            RenderPile(Deck, pl.Deck.Count, canDraw,
+            // with the shop the main deck is the only one to draw from: pink, there is no other way on
+            RenderPile(Deck, pl.Deck.Count, canDraw, shop ? Urge.Forced : Urge.None,
                 "<b>เด็คหลักของ" + pl.Name + "</b>\nเหลือ " + pl.Deck.Count + " ใบ\n" +
                 Tag(UiTheme.Muted) + "มือ " + pl.Hand.Count + " ใบ · Killed " + pl.Killed.Count + " · Actived " + pl.Actived.Count + "</color>" +
                 (canDraw && pl.Deck.Count > 0 ? drawLine : ""));
-            RenderPile(ItemDeck, pl.ItemDeck.Count, canDraw,
+            ItemDeck.TitleText.text = shop ? BagTitle : ItemDeckTitle;
+            if (shop) RenderBag(st, p, me, isMyTurn, itemMenuOpen && mine);
+            else RenderPile(ItemDeck, pl.ItemDeck.Count, canDraw, Urge.None,
                 "<b>ไอเทมเด็คของ" + pl.Name + "</b>\nเหลือ " + pl.ItemDeck.Count + " ใบ" +
                 (canDraw && pl.ItemDeck.Count > 0 ? drawLine : ""));
             RenderBoss(st, pl, mine, sel, isMyTurn);
         }
 
-        private static void RenderPile(DeckBlockView block, int count, bool canDraw, string tooltip)
+        private static void RenderPile(DeckBlockView block, int count, bool canDraw, Urge urge, string tooltip)
         {
             bool ready = canDraw && count > 0;
             block.CountText.text = count.ToString();
             block.Stack.SetActive(count > 1);
-            // orange like any button: a card has to be drawn, but which of the two decks is the player's choice
-            block.Set(ready ? "กดเพื่อจั่ว 1 ใบ" : count == 0 ? "หมดแล้ว" : "", ready ? UiTheme.Button : UiTheme.LineStrong, ready ? UiTheme.Button : UiTheme.Muted, ready, count == 0, ready);
+            // orange like any button while a card has to be drawn but which of the two decks is the player's choice;
+            // pink when it is the only deck that can be drawn from (with the shop)
+            var colour = UiTheme.Of(urge);
+            block.Set(ready ? "กดเพื่อจั่ว 1 ใบ" : count == 0 ? "หมดแล้ว" : "", ready ? colour : UiTheme.LineStrong, ready ? colour : UiTheme.Muted, ready, count == 0, ready);
             block.Tooltip.SetText(tooltip);
+        }
+
+        /// <summary>The title of the block where the item deck was, with the shop (Rules.ItemShop) and without it.</summary>
+        public const string BagTitle = "กระเป๋า", ItemDeckTitle = "ไอเทมเด็ค";
+
+        /// <summary>
+        /// The bag (Rules.ItemShop): the items bought and not used or dropped yet. The player's own
+        /// opens the item menu at any time; orange while an item can be used, the white frame while
+        /// the menu is open. The other player's only says how many items it holds.
+        /// </summary>
+        private void RenderBag(GameState st, int p, int me, bool isMyTurn, bool open)
+        {
+            var block = ItemDeck;
+            int count = st.Players[p].Bag.Count;
+            bool mine = p == me;
+            bool usable = mine && isMyTurn && GameEngine.CanUseAnyItem(st, p);
+            block.CountText.text = count.ToString();
+            block.Stack.SetActive(count > 1);
+            string sub;
+            Color border, subColor;
+            if (!mine) { sub = count == 0 ? "ว่าง" : ""; border = UiTheme.LineStrong; subColor = UiTheme.Muted; }
+            else if (open) { sub = "เมนูไอเทมเปิดอยู่"; border = UiTheme.Text; subColor = UiTheme.Button; }
+            else if (usable) { sub = "กดเพื่อใช้ไอเทม"; border = UiTheme.Button; subColor = UiTheme.Button; }
+            else if (count == 0) { sub = "ว่าง · ซื้อที่ SHOP"; border = UiTheme.LineStrong; subColor = UiTheme.Muted; }
+            else { sub = "กดเพื่อดูไอเทม"; border = UiTheme.LineStrong; subColor = UiTheme.Muted; }
+            // the player's own lights up under the pointer like any button: it can always be opened to look
+            block.Set(sub, border, subColor, mine, count == 0 && !open, mine && !open);
+            block.Tooltip.SetText(ItemText.BagTooltip(st, p, me, open));
         }
 
         private void RenderBoss(GameState st, PlayerState pl, bool mine, Selection sel, bool isMyTurn)

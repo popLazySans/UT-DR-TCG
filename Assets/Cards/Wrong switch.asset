@@ -1,0 +1,42 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d15ae9f724d956144ab17bfecdf51ddb, type: 3}
+  m_Name: Wrong switch
+  m_EditorClassIdentifier: UTCG.Core::UTCG.Core.CardDefinition
+  cardId: 117
+  cardType: 2
+  cardName: Wrong switch
+  cardDescription: 
+  determinationCost: 2
+  price: 0
+  atk: 0
+  hp: 0
+  effect: "Trap: \u0E40\u0E21\u0E37\u0E48\u0E2D\u0E22\u0E39\u0E19\u0E34\u0E15\u0E1D\u0E31\u0E48\u0E07\u0E40\u0E23\u0E32
+    \u0E15\u0E01\u0E40\u0E1B\u0E47\u0E19\u0E40\u0E1B\u0E49\u0E32\u0E2B\u0E21\u0E32\u0E22\u0E01\u0E32\u0E23\u0E42\u0E08\u0E21\u0E15\u0E35\u0E2B\u0E23\u0E37\u0E2D\u0E2A\u0E01\u0E34\u0E25
+    \u0E43\u0E2B\u0E49\u0E2A\u0E38\u0E48\u0E21\u0E44\u0E1B\u0E17\u0E35\u0E48\u0E40\u0E1B\u0E49\u0E32\u0E2B\u0E21\u0E32\u0E22\u0E43\u0E2B\u0E21\u0E48\u0E41\u0E17\u0E19"
+  art: {fileID: 21300000, guid: d518005b73a55b34781c989def598765, type: 3}
+  artAnimation: {fileID: 0}
+  bgSound: {fileID: 0}
+  tribe: 2
+  keywords: 512
+  trapCondition: 8
+  autoTarget: 1
+  effectKind: 9
+  effectAmount: 0
+  effectTarget: 3
+  bonusDamage: 0
+  enterDamage: 0
+  turnStartHeal: 0
+  requirementKind: 0
+  requirementCard: {fileID: 0}
+  requirementCount: 0
+  effects: []

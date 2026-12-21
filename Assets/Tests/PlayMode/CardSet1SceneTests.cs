@@ -62,7 +62,7 @@ namespace UTCG.Tests.PlayMode
             var ctrl = Object.FindFirstObjectByType<GameController>();
             Assert.IsNotNull(ctrl, "scene must contain a GameController");
             Assert.IsTrue(ctrl.enabled);
-            ctrl.Feel.BotCardShowTime = 0f; ctrl.Feel.MyCardShowTime = 0f;
+            ctrl.Feel.BotCardShowTime = 0f; ctrl.Feel.MyCardShowTime = 0f; ctrl.Feel.TrapShowTime = 0f;
             ctrl.BotDelay = 0.01f;
         }
 
@@ -418,7 +418,8 @@ namespace UTCG.Tests.PlayMode
             StringAssert.Contains("เลือก ATK +2", ctrl.HintText.text);
             AssertHintFits(ctrl, "Moldessa on show with its choice");
             Assert.IsTrue(FitsItsBox(ctrl.PlayedCard.Card), "Moldessa fits the card on show");
-            ctrl.OnPhaseButton();   // the next input ends the show
+            ctrl.Feel.QueueDuringShow = false;   // so that the next input ends the show (on, it would go into the queue: KeywordSceneTests.QueueDuringShow_…)
+            ctrl.OnPhaseButton();
             Assert.IsNull(st.Pending);
             var atk = st.UnitAt(3, 3);
             Assert.IsNotNull(atk);
@@ -479,6 +480,117 @@ namespace UTCG.Tests.PlayMode
             Assert.IsNull(st.GetUnit(veg.Uid));
             Assert.AreEqual(14, mySoul.Hp);
             yield return null;
+        }
+
+        [UnityTest]
+        public IEnumerator TheHeartTraps_FitTheCardBoxes_AndTheHintSaysWhatEachWaitsFor()
+        {
+            yield return LoadGameScene();
+            var ctrl = Controller();
+            yield return StartMyTurn(ctrl);
+            var st = ctrl.State;
+            var me = st.Players[ME];
+            var face = ctrl.Preview.Face;
+            string botName = st.Players[BOT].Name;
+            ctrl.Feel.MyCardShowTime = 5f;
+            ctrl.Feel.QueueDuringShow = false;   // the next input ends each show (on, it would go into the queue)
+            foreach (float id in CardDatabase.HeartTraps)
+            {
+                var card = st.Cards[id];
+                // the preview of a hand card: name on one line, "Trap: …" whole
+                ctrl.Preview.ShowCard(card, "ในมือของคุณ");
+                Assert.AreEqual(card.cardName, face.NameText.text);
+                Assert.IsFalse(face.NameText.isTextTruncated, card.cardName + ": its name is whole");
+                Assert.AreEqual("D 2", face.CostText.text, card.cardName);
+                StringAssert.Contains(KeywordText.CardText(card.Keywords, card.effect), face.RulesText.text, card.cardName);
+                int rules = LinesOf(face.RulesText);
+                Debug.Log("heart trap " + card.cardName + ": effect " + rules + " line(s) in the preview: " + face.RulesText.text.Replace("\n", " / "));
+                Assert.IsTrue(FitsItsBox(face), card.cardName + " fits the card preview (" + rules + " lines)");
+
+                // the card on show, as it is turned face up when it takes effect
+                ctrl.PlayedCard.Show(card, me.Name + KeywordText.TrapSprungTitle, UiTheme.Me);
+                Assert.IsTrue(FitsItsBox(ctrl.PlayedCard.Card), card.cardName + " fits the card on show");
+                ctrl.PlayedCard.Hide();
+
+                // put down by a click (a Soul of its colour): the hint says what it waits for, in whose turn, and fits
+                me.Soul = SoulDefinition.ColorOf(card.tribe);
+                me.D = 9;
+                int traps = me.Traps.Count;
+                var inst = Give(ctrl, id);
+                ctrl.OnHandCard(inst, card, true);
+                Assert.IsNotNull(st.Pending, card.cardName + " is put down at once");
+                StringAssert.Contains(KeywordDefinition.TrapWhen(card.trapCondition, botName), ctrl.HintText.text, card.cardName);
+                AssertHintFits(ctrl, card.cardName + " on show");
+                // Thai has no spaces between words: a line of the hint breaks at a space or where the text says so, never inside a word
+                var hint = ctrl.HintText;
+                hint.ForceMeshUpdate();
+                for (int line = 0; line < hint.textInfo.lineCount - 1; line++)
+                {
+                    int last = hint.textInfo.lineInfo[line].lastCharacterIndex;
+                    char end = hint.textInfo.characterInfo[last].character;
+                    char next = last + 1 < hint.textInfo.characterCount ? hint.textInfo.characterInfo[last + 1].character : ' ';
+                    Assert.IsTrue(char.IsWhiteSpace(end) || char.IsWhiteSpace(next),
+                        card.cardName + ": line " + (line + 1) + " of the hint breaks inside a word: \"" + hint.text + "\"");
+                }
+                var mySoul = st.SoulOf(ME);
+                ctrl.OnCell(mySoul.Row, mySoul.Col);   // the next input ends the show
+                Assert.IsNull(st.Pending);
+                Assert.AreEqual(traps + 1, me.Traps.Count, card.cardName + " lies face down");
+                Assert.AreEqual(7, me.D, card.cardName + " costs 2 D");
+                yield return null;
+            }
+            Assert.AreEqual("3", ctrl.TrapMe.CountText.text, "the TRAP pile counts them");
+        }
+
+        [UnityTest]
+        public IEnumerator TheHeartCards_HaveTheirNameInTheColourOfTheirSoul_EveryOtherCardWhite()
+        {
+            yield return LoadGameScene();
+            var ctrl = Controller();
+            yield return StartMyTurn(ctrl);
+            var st = ctrl.State;
+            var face = ctrl.Preview.Face;
+            var wild = st.Cards[CardDatabase.JustActing];
+            Assert.AreEqual(CardTribe.None, wild.tribe, "Just Acting is a card every Soul can use");
+
+            // the hand: the heart cards in the colour of their Soul, the others white
+            st.Players[ME].Hand.Clear();
+            Give(ctrl, CardDatabase.JustActing);
+            foreach (float id in CardDatabase.HeartTraps) Give(ctrl, id);
+            yield return null;
+            var views = ctrl.Hand.Content.GetComponentsInChildren<CardView>(false);
+            Assert.AreEqual(1 + CardDatabase.HeartTraps.Length, views.Length);
+            for (int i = 0; i < views.Length; i++)
+            {
+                var card = st.Cards[st.Players[ME].Hand[i].Cid];
+                Assert.AreEqual(card.cardName, views[i].NameText.text);
+                Color expected = card.tribe == CardTribe.None ? UiTheme.Text : UiTheme.OfSoul(SoulDefinition.ColorOf(card.tribe));
+                Assert.AreEqual(expected, views[i].NameText.color, card.cardName + ": the name of its card in the hand");
+            }
+
+            foreach (float id in CardDatabase.HeartTraps)
+            {
+                var card = st.Cards[id];
+                Color heart = UiTheme.OfSoul(SoulDefinition.ColorOf(card.tribe));
+                // the preview, and what it shows next: a card any Soul can use, a Soul, a face-down trap are white again
+                ctrl.Preview.ShowCard(card, "ในมือของคุณ");
+                Assert.AreEqual(heart, face.NameText.color, card.cardName + ": its name in the preview");
+                ctrl.Preview.ShowCard(wild, "ในมือของคุณ");
+                Assert.AreEqual(UiTheme.Text, face.NameText.color, "Just Acting after " + card.cardName);
+                face.ShowCard(card);
+                face.ShowSoul(st.SoulOf(ME), null);
+                Assert.AreEqual(UiTheme.Text, face.NameText.color, "a Soul after " + card.cardName);
+                face.ShowCard(card);
+                face.ShowHidden("กับดัก", "Trap", "?");
+                Assert.AreEqual(UiTheme.Text, face.NameText.color, "a face-down trap does not tell its Soul by the colour of its name");
+
+                // the card on show, as it is turned face up
+                ctrl.PlayedCard.Show(card, st.Players[ME].Name + KeywordText.TrapSprungTitle, UiTheme.Me);
+                Assert.AreEqual(heart, ctrl.PlayedCard.Card.NameText.color, card.cardName + ": its name on show");
+                ctrl.PlayedCard.Hide();
+            }
+            Assert.AreEqual(UiTheme.Soul, UiTheme.NameOf(st.Cards[CardDatabase.YouIdiot]), "red");
+            Assert.AreEqual(UiTheme.Yellow, UiTheme.NameOf(st.Cards[CardDatabase.WrongSwitch]), "yellow");
         }
 
         [UnityTest]

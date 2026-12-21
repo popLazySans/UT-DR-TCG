@@ -1,5 +1,6 @@
 // DeckContentsView.cs — the right column of the deck builder's edit page: every card in the
-// deck being edited, grouped by part (main deck, items, field, boss), each part under a title
+// deck being edited, grouped by part (main deck, field, boss; the items part of older scenes is
+// hidden, no deck holds items), each part under a title
 // with its count, one DeckRow prefab instance per card. Part of the DeckBuilder scene
 // (EditPage/Contents).
 using System;
@@ -52,6 +53,14 @@ namespace UTCG.Presentation
         /// <param name="onPlus">put one more copy of this card in</param>
         public void Render(SavedDeck deck, CardDatabase cards, Action<float> onMinus, Action<CardDefinition> onPlus)
         {
+            // a part a deck does not have (items: bought in the shop) is hidden, whatever the scene holds for it
+            for (int i = 0; i < Parts; i++)
+            {
+                if (SavedDeck.HasSection((DeckSection)i)) continue;
+                if (Headers[i] != null) Headers[i].gameObject.SetActive(false);
+                if (Lists[i] != null) Lists[i].gameObject.SetActive(false);
+                if (Empties[i] != null) Empties[i].SetActive(false);
+            }
             foreach (var section in SavedDeck.Sections)
             {
                 int s = (int)section;

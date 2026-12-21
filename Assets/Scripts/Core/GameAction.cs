@@ -1,8 +1,16 @@
 // GameAction.cs — the command objects accepted by GameEngine.Apply, mirroring
-// the nine action types of applyAction(state, action) in engine.js.
+// the nine action types of applyAction(state, action) in engine.js, and three of the item shop
+// (Rules.ItemShop), which engine.js does not have: UseItem (an item used from the bag, through the
+// item menu), Buy (an item bought from the shop) and DropItem (an item thrown out of the bag).
 namespace UTCG.Core
 {
-    public enum ActionType { Draw, Summon, SummonBoss, Play, EndAct, Move, Attack, SoulSkill, EndTurn }
+    public enum ActionType { Draw, Summon, SummonBoss, Play, EndAct, Move, Attack, SoulSkill, EndTurn,
+        /// <summary>An item of the bag, used from the item menu (Rules.ItemShop): Iid, and Target when its effect needs one.</summary>
+        UseItem,
+        /// <summary>The item on sale in slot Slot of the shop (GameState.Shop) goes into the bag of the player whose turn it is (Rules.ItemShop).</summary>
+        Buy,
+        /// <summary>The item Iid is thrown out of the bag (Rules.ItemShop).</summary>
+        DropItem }
     public enum DrawSource { Deck, Item, None }
     /// <summary>What a soulSkill action asks for. The engine goes by the colour of the player's Soul; None is the red walk as it always was.</summary>
     public enum SoulMode { None, Shoot, Walk, Discard, Shield, Draw }
@@ -15,10 +23,11 @@ namespace UTCG.Core
 
         public ActionType Type;
         public DrawSource Source;   // draw
-        public int Iid;             // summon, play
+        public int Iid;             // summon, play, useItem, dropItem (an item of the bag)
+        public int Slot;            // buy: the place of the item in the shop (0 = the first)
         public int Uid;             // move, attack
         public int R, C;            // summon, summonBoss, move, soulSkill (red, yellow walk, purple walk)
-        public int Target = NoTarget; // play; summon and summonBoss of a card whose Show off effect needs a target
+        public int Target = NoTarget; // play, useItem; summon and summonBoss of a card whose Show off effect needs a target
         public SoulMode Mode;       // soulSkill: yellow shoot or walk; set by the factories of the other colours as well
         public int DiscardIid;      // soulSkill, purple: the hand card thrown away
         public bool HasWalk;        // soulSkill, purple: the Soul walks to (R, C)
@@ -31,6 +40,14 @@ namespace UTCG.Core
         /// <param name="target">as for Summon</param>
         public static GameAction SummonBoss(int r, int c, int target = NoTarget, int choice = NoChoice) => new GameAction { Type = ActionType.SummonBoss, R = r, C = c, Target = target, Choice = choice };
         public static GameAction Play(int iid, int target = NoTarget) => new GameAction { Type = ActionType.Play, Iid = iid, Target = target };
+        /// <summary>The item iid of the bag, from the item menu; target = the unit its effect acts on, when it needs one.</summary>
+        public static GameAction UseItem(int iid, int target = NoTarget) => new GameAction { Type = ActionType.UseItem, Iid = iid, Target = target };
+        /// <summary>Buy the item in this slot of the shop (0 = the first).</summary>
+        public static GameAction Buy(int slot) => new GameAction { Type = ActionType.Buy, Slot = slot };
+        /// <summary>Throw the item iid out of the bag.</summary>
+        public static GameAction DropItem(int iid) => new GameAction { Type = ActionType.DropItem, Iid = iid };
+        /// <summary>Play or UseItem: a card that is used, not summoned. It lands on no cell.</summary>
+        public bool IsUse => Type == ActionType.Play || Type == ActionType.UseItem;
         public static GameAction EndAct() => new GameAction { Type = ActionType.EndAct };
         public static GameAction Move(int uid, int r, int c) => new GameAction { Type = ActionType.Move, Uid = uid, R = r, C = c };
         public static GameAction Attack(int uid) => new GameAction { Type = ActionType.Attack, Uid = uid };
@@ -61,6 +78,9 @@ namespace UTCG.Core
                 case ActionType.Summon: return "summon(iid " + Iid + " → " + GameEngine.CellName(R, C) + (Target != NoTarget ? ", target " + Target : "") + (Choice != NoChoice ? ", choice " + Choice : "") + ")";
                 case ActionType.SummonBoss: return "summonBoss(" + GameEngine.CellName(R, C) + (Target != NoTarget ? ", target " + Target : "") + (Choice != NoChoice ? ", choice " + Choice : "") + ")";
                 case ActionType.Play: return "play(iid " + Iid + (Target != NoTarget ? ", target " + Target : "") + ")";
+                case ActionType.UseItem: return "useItem(iid " + Iid + (Target != NoTarget ? ", target " + Target : "") + ")";
+                case ActionType.Buy: return "buy(slot " + Slot + ")";
+                case ActionType.DropItem: return "dropItem(iid " + Iid + ")";
                 case ActionType.Move: return "move(uid " + Uid + " → " + GameEngine.CellName(R, C) + ")";
                 case ActionType.Attack: return "attack(uid " + Uid + ")";
                 case ActionType.SoulSkill:

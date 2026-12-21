@@ -3,9 +3,11 @@ using System.Collections.Generic;
 
 namespace UTCG.Presentation
 {
-    public enum SelectionKind { None, Hand, Boss, Unit }
+    public enum SelectionKind { None, Hand, Boss, Unit,
+        /// <summary>An item picked in the item menu whose effect needs a target: Iid is its card in the item deck.</summary>
+        Item }
 
-    /// <summary>sel in ui.js: { kind: 'hand', iid } | { kind: 'boss' } | { kind: 'unit', uid } | null.</summary>
+    /// <summary>sel in ui.js: { kind: 'hand', iid } | { kind: 'boss' } | { kind: 'unit', uid } | null; and the item menu's item (Item, iid).</summary>
     public struct Selection
     {
         public SelectionKind Kind;
@@ -30,6 +32,8 @@ namespace UTCG.Presentation
         public static Selection Hand(int iid) => new Selection { Kind = SelectionKind.Hand, Iid = iid };
         public static Selection Boss() => new Selection { Kind = SelectionKind.Boss };
         public static Selection Unit(int uid) => new Selection { Kind = SelectionKind.Unit, Uid = uid };
+        /// <summary>The item iid of the item deck, waiting for its target.</summary>
+        public static Selection Item(int iid) => new Selection { Kind = SelectionKind.Item, Iid = iid };
     }
 
     /// <summary>

@@ -71,6 +71,21 @@ namespace UTCG.Tests.EditMode
         }
 
         [Test]
+        public void Price_IsWhatAnItemCostsInTheShop_AndNothingForAnyOtherType()
+        {
+            foreach (CardType type in System.Enum.GetValues(typeof(CardType)))
+            {
+                var card = Card(1, type, type.ToString());
+                card.price = 4;
+                Assert.AreEqual(type == CardType.Item ? 4 : 0, card.Price, type + ": the price the shop asks");
+            }
+            // the owner's ruling of 2026-12-21: Dog Bone 1 G, Pie 4 G
+            var db = CardDatabase.CreateDefault();
+            Assert.AreEqual(1, db[CardDatabase.DogBone].Price);
+            Assert.AreEqual(4, db[CardDatabase.Pie].Price);
+        }
+
+        [Test]
         public void CardInspector_DrawsEveryFieldOfTheCard()
         {
             var so = new SerializedObject(Card(1, CardType.Monster, "m"));

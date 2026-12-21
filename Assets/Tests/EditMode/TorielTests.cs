@@ -76,9 +76,9 @@ namespace UTCG.Tests.EditMode
         /// second turn (turn 3) with 9 D, an empty hand, only the two Souls on the board, this card
         /// as the current field and no field deck. Nothing has been hurt or healed yet.
         /// </summary>
-        private static GameState Act(float field = CardDatabase.Blank, float boss = CardDatabase.Toriel, SoulColor[] souls = null)
+        private static GameState Act(float field = CardDatabase.Blank, float boss = CardDatabase.Toriel, SoulColor[] souls = null, Rules rules = null)
         {
-            var st = GameEngine.CreateGame(new GameOptions { Seed = 1, FirstPlayer = 0, Cards = Cards(), Decks = Deck(boss), Souls = souls });
+            var st = GameEngine.CreateGame(new GameOptions { Seed = 1, FirstPlayer = 0, Cards = Cards(), Decks = Deck(boss), Souls = souls, Rules = rules });
             st.FieldCard = new CardInstance(9000, field);
             st.FieldDeck.Clear();
             Do(st, GameAction.EndAct());
@@ -140,7 +140,7 @@ namespace UTCG.Tests.EditMode
         public void Toriel_IsABossCard_WithTheOwnersNumbersAndText()
         {
             var db = CardDatabase.CreateDefault();
-            Assert.AreEqual(21, db.Count, "the seven mock cards, the eleven of set 1, Ruins, Toriel's Home and Toriel");
+            Assert.AreEqual(24, db.Count, "the seven mock cards, the eleven of set 1, Ruins, Toriel's Home, Toriel and the three heart traps");
             var toriel = db[CardDatabase.Toriel];
             Assert.AreEqual(114f, CardDatabase.Toriel);
             Assert.AreEqual(CardType.Boss, toriel.cardType);
@@ -190,7 +190,8 @@ namespace UTCG.Tests.EditMode
         [Test]
         public void EveryHitAndEveryHeal_OfAnyUnitOfEitherPlayer_IsCounted_AndTheFifthTurnsBothBossesUp()
         {
-            var st = Act();
+            // two heals with items in one turn: items played from the hand (the item shop off allows more than one a turn)
+            var st = Act(rules: new Rules { ItemShop = false });
             var mine = Put(st, 0, 3, 0, Pawn);
             var theirs = Put(st, 1, 2, 4, Pawn);
             var progress = GameEngine.BossProgress(st, 0);

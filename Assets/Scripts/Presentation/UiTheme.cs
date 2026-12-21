@@ -41,6 +41,8 @@ namespace UTCG.Presentation
         /// <summary>The purple of the purple Soul's picture: the one Soul colour the base colours do not have.</summary>
         public static readonly Color SoulPurple = Hex("#dd32d9");
         public static readonly Color Dt = Yellow;
+        /// <summary>G (gold), the money of the shop (Rules.ItemShop): the yellow of D, as both are what a player spends.</summary>
+        public static readonly Color Gold = Yellow;
         public static readonly Color Me = Blue;                  // the player's side: blue
         public static readonly Color Bot = Hex("#ff6b6b");       // the other side: red
         public static readonly Color Good = Green;
@@ -103,6 +105,17 @@ namespace UTCG.Presentation
                 case SoulColor.Cyan: return Blue;
                 default: return Soul;
             }
+        }
+
+        /// <summary>
+        /// The colour of a card's name on a card (CardView, CardFaceView): that of its Soul for a card
+        /// only one Soul can use (CardDefinition.tribe), so it stands apart from the cards every Soul
+        /// can use, whose name is white.
+        /// </summary>
+        public static Color NameOf(CardDefinition card)
+        {
+            if (card == null || card.tribe == CardTribe.None) return Text;
+            return OfSoul(SoulDefinition.ColorOf(card.tribe));
         }
 
         public static string Tag(Color c) => "<color=#" + ColorUtility.ToHtmlStringRGB(c) + ">";

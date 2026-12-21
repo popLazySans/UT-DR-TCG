@@ -4,6 +4,9 @@
 // two steps, Announce and then Resolve, by a UI that shows the card before its effect.
 // The keywords of the cards (CardKeyword.cs) are applied here: search for "keywords" below.
 // What the Effects list of a card does (CardEffect.cs) is in GameEngine.Effects.cs.
+// Items (Rules.ItemShop): search for "item shop" below. G for each enemy monster killed, a shop
+// with every Field card (Buy), a bag the items wait in (DropItem throws one away); an item of the
+// bag is used (UseItem) one a turn in the Act phase, and the turn then has no Fight phase.
 using System;
 using System.Collections.Generic;
 
@@ -216,17 +219,24 @@ namespace UTCG.Core
                 Cards = opts.Cards ?? CardDatabase.CreateDefault(),
                 Decks = opts.Decks ?? DeckList.CreateDefault(),
                 Rng = rnd,
+                ShopRng = new Mulberry32(seed ^ 0x5EED5409u),   // a stream of its own: the shop takes no number from Rng
             };
             var names = opts.Names ?? new[] { "Player", "Bot" };
             var fieldAll = new List<CardInstance>();
             for (int p = 0; p < 2; p++)
             {
                 var deck = opts.PlayerDecks != null && p < opts.PlayerDecks.Length && opts.PlayerDecks[p] != null ? opts.PlayerDecks[p] : s.Decks;
-                s.PlayerDecks[p] = deck;
                 var pl = new PlayerState { Idx = p, Name = names[p] };
                 if (opts.Souls != null && p < opts.Souls.Length && SoulDefinition.IsValid(opts.Souls[p])) pl.Soul = opts.Souls[p];
+                deck = deck.ForSoul(pl.Soul);   // the starter deck of set 1: the heart cards of this Soul in place of some Just Acting
+                s.PlayerDecks[p] = deck;
                 pl.Deck = MakeInstances(s, deck.main); Shuffle(pl.Deck, rnd);
-                pl.ItemDeck = MakeInstances(s, deck.item); Shuffle(pl.ItemDeck, rnd);
+                // with the shop no deck brings items: the item deck stays empty and the bag starts empty.
+                // The items of the deck list are still shuffled, and then left out of the game, so that
+                // a seed draws the same numbers and deals the same game under both rules.
+                var items = MakeInstances(s, deck.item); Shuffle(items, rnd);
+                if (!s.Rules.ItemShop) pl.ItemDeck = items;
+                pl.Gold = s.Rules.ItemShop ? s.Rules.StartGold : 0;
                 pl.MaxD = 0; pl.D = 0;
                 pl.Boss = new BossState { Inst = new CardInstance(s.NextIid++, deck.boss), Revealed = false, Summoned = false, Dead = false };
                 pl.SoulUid = 0;
@@ -250,6 +260,7 @@ namespace UTCG.Core
             s.FirstPlayer = (opts.FirstPlayer == 0 || opts.FirstPlayer == 1) ? opts.FirstPlayer.Value : (rnd.NextDouble() < 0.5 ? 0 : 1);
             s.Current = s.FirstPlayer;
             Log(s, "เริ่มเกม · Field เริ่มต้น: " + s.Cards[s.FieldCard.Cid].cardName, LogKind.Field);
+            if (s.Rules.ItemShop) StockShop(s, emit: false);   // the first shop comes with the first Field card
             Log(s, "สุ่มได้ " + names[s.FirstPlayer] + " เล่นก่อน", LogKind.Turn);
             BeginTurn(s);
             return s;
@@ -268,6 +279,7 @@ namespace UTCG.Core
             s.Phase = s.TurnNumber == 1 ? Phase.Act : Phase.Draw;
             Log(s, "เทิร์น " + s.TurnNumber + " (รอบ " + s.Round + ") · " + p.Name + " · D " + p.D + "/" + p.MaxD, LogKind.Turn);
             if (s.TurnNumber == 1) Log(s, p.Name + " เล่นก่อน: เทิร์นแรกไม่จั่วการ์ดและไม่มี Fight phase");
+            s.TrapFired = false;      // the start of a turn is an event of its own (keywords: Trap)
             FieldOnTurnStart(s, p);   // the field lies there before either player's card does anything
             SpringTraps(s, 1 - p.Idx, TrapCondition.TurnStart, p.SoulUid);   // the first thing a card does in the turn
         }
@@ -279,6 +291,20 @@ namespace UTCG.Core
             s.FieldCard = s.FieldDeck[0]; s.FieldDeck.RemoveAt(0);
             Log(s, "Field เปลี่ยนเป็น " + s.Cards[s.FieldCard.Cid].cardName, LogKind.Field);
             Emit(s, new GameEvent { Type = GameEventType.Field });
+            if (s.Rules.ItemShop) StockShop(s);   // a new shop comes with every Field card
+        }
+
+        /// <summary>Why there is no item deck to draw from while items come from the shop (Rules.ItemShop).</summary>
+        public const string ItemNoDrawReason = "ไม่มีไอเทมเด็ค: ไอเทมซื้อจากร้านค้า";
+
+        /// <summary>
+        /// Is there a card player p could draw? The main deck, and with the prototype's item rule the
+        /// item deck as well; with the shop (Rules.ItemShop) there is no item deck to draw from.
+        /// </summary>
+        public static bool HasCardToDraw(GameState s, int p)
+        {
+            var pl = s.Players[p];
+            return pl.Deck.Count > 0 || (!s.Rules.ItemShop && pl.ItemDeck.Count > 0);
         }
 
         public static ActionResult Draw(GameState s, DrawSource source)
@@ -293,13 +319,14 @@ namespace UTCG.Core
             }
             else if (source == DrawSource.Item)
             {
+                if (s.Rules.ItemShop) return Fail(ItemNoDrawReason);
                 if (p.ItemDeck.Count == 0) return Fail("Item deck หมดแล้ว");
                 p.Hand.Add(p.ItemDeck[0]); p.ItemDeck.RemoveAt(0);
                 Log(s, p.Name + " จั่วไอเทม", LogKind.Draw);
             }
             else if (source == DrawSource.None)
             {
-                if (p.Deck.Count > 0 || p.ItemDeck.Count > 0) return Fail("ยังมีการ์ดให้จั่ว");
+                if (HasCardToDraw(s, p.Idx)) return Fail("ยังมีการ์ดให้จั่ว");
                 Log(s, p.Name + " ไม่มีการ์ดเหลือให้จั่ว", LogKind.Draw);
             }
             else return Fail("แหล่งจั่วไม่ถูกต้อง");
@@ -307,10 +334,19 @@ namespace UTCG.Core
             return Ok();
         }
 
+        /// <summary>Has player p used an item from the item menu in the turn that is going on? Then there is no Fight phase for them.</summary>
+        public static bool UsedItemThisTurn(GameState s, int p) => s.Current == p && s.TurnNumber > 0 && s.Players[p].ItemTurn == s.TurnNumber;
+
+        /// <summary>
+        /// Does the turn that is going on have a Fight phase? Not the first turn of the game, and not
+        /// the turn in which its player used an item from the item menu: ending the Act phase ends the turn then.
+        /// </summary>
+        public static bool HasFightPhase(GameState s) => s.TurnNumber != 1 && !UsedItemThisTurn(s, s.Current);
+
         public static ActionResult EndAct(GameState s)
         {
             if (s.Phase != Phase.Act) return Fail("ไม่ได้อยู่ใน Act phase");
-            if (s.TurnNumber == 1) return EndTurn(s);
+            if (!HasFightPhase(s)) return EndTurn(s);   // the first turn, or an item was used
             s.Phase = Phase.Fight;
             Log(s, Cur(s).Name + " เข้าสู่ Fight phase", LogKind.Phase);
             return Ok();
@@ -408,13 +444,13 @@ namespace UTCG.Core
         /// <summary>Why nothing else is accepted while a card is pending.</summary>
         public const string PendingReason = "การ์ดที่เพิ่งใช้ยังไม่เกิดผล";
 
-        /// <summary>Does the action use a card (summon, boss summon, play)?</summary>
+        /// <summary>Does the action use a card (summon, boss summon, play, an item from the item menu)?</summary>
         public static bool UsesCard(GameAction a)
         {
-            return a != null && (a.Type == ActionType.Summon || a.Type == ActionType.SummonBoss || a.Type == ActionType.Play);
+            return a != null && (a.Type == ActionType.Summon || a.Type == ActionType.SummonBoss || a.IsUse);
         }
 
-        /// <summary>First half of a summon, a boss summon or a play. On success the card is GameState.Pending.</summary>
+        /// <summary>First half of a summon, a boss summon, a play or an item from the item menu. On success the card is GameState.Pending.</summary>
         public static ActionResult Announce(GameState s, GameAction a)
         {
             if (!UsesCard(a)) return Fail("action นี้ไม่ได้ใช้การ์ด");
@@ -424,6 +460,7 @@ namespace UTCG.Core
             {
                 case ActionType.Summon: return AnnounceSummon(s, a);
                 case ActionType.SummonBoss: return AnnounceBoss(s, a);
+                case ActionType.UseItem: return AnnounceItem(s, a);
                 default: return AnnouncePlay(s, a);
             }
         }
@@ -434,6 +471,7 @@ namespace UTCG.Core
             var pc = s.Pending;
             if (pc == null) return Fail("ไม่มีการ์ดที่รอเกิดผล");
             s.Pending = null;
+            s.TrapFired = false;   // a card that is used or summoned is one event, its Show off included (keywords: Trap)
             s.ActionDepth++;
             try
             {
@@ -646,7 +684,9 @@ namespace UTCG.Core
             var card = s.Cards[p.Hand[hi].Cid];
             if (!PhaseAllows(s, card)) return Fail(ActPhaseOnlyReason);   // the Fight phase takes cards with Fast only
             if (card.cardType != CardType.Action && card.cardType != CardType.Item) return Fail("การ์ดนี้ต้องอัญเชิญ ไม่ใช่ใช้");
+            if (card.cardType == CardType.Item && s.Rules.ItemShop) return Fail(ItemFromMenuReason);   // not one in the hand: UseItem, from the bag
             if (!SoulDefinition.Allows(card.tribe, p.Soul)) return Fail(SoulDefinition.TribeReason(card.tribe));
+            if (card.Has(CardKeyword.Trap) && s.Rules.MaxTraps > 0 && p.Traps.Count >= s.Rules.MaxTraps) return Fail(TrapLimitReason(s.Rules.MaxTraps));
             int cost = card.Cost;
             if (p.D < cost) return Fail("D ไม่พอ (ต้องใช้ " + cost + ")");
             if (NeedsTarget(s, card.cardId) && !ValidTargets(s, p.Idx, card.cardId).Contains(a.Target)) return Fail("เป้าหมายไม่ถูกต้อง");
@@ -671,10 +711,242 @@ namespace UTCG.Core
             else
             {
                 p.Actived.Add(pc.Inst);
-                ApplyEffect(s, p.Idx, card, pc.Action.Target);
+                int target = pc.Action.Target;
+                // keywords: Trap. An effect aimed at a unit of the other side may turn up its trap first (Targeted)
+                if (NeedsTarget(s, card.cardId) && s.Rules.RetargetOnCardEffects) target = TargetedTraps(s, target, 0);
+                ApplyEffect(s, p.Idx, card, target);
             }
             SpringTraps(s, 1 - p.Idx, TrapCondition.PlayCard, p.SoulUid);
             return Ok();
+        }
+
+        /// <summary>"วางกับดักได้สูงสุด 3 ใบ": why no more traps can be put down (Rules.MaxTraps).</summary>
+        public static string TrapLimitReason(int max) => "วางกับดักได้สูงสุด " + max + " ใบ";
+
+        /// <summary>How many traps player p has face down: all the other side may know of them (TRAPS.md part 6).</summary>
+        public static int TrapCount(GameState s, int p) => s.Players[p].Traps.Count;
+
+        // ---------- the item shop (Rules.ItemShop) ----------
+        // No deck holds items and no player has one to begin with. A player gets G for each enemy
+        // monster they kill, as much as its D cost (GiveKillGold, from ApplyDamage). A shop comes
+        // with every Field card, the first one too (StockShop): Rules.ShopSize items picked at
+        // random, the cheapest first. The player whose turn it is buys from it (Buy) into their bag,
+        // Rules.BagSize items at most; an item sold is gone from that shop for both players. An item
+        // in the bag can be thrown away (DropItem) in your own turn.
+        // The item menu uses an item of the bag (UseItem): one a turn, in the Act phase, free of D;
+        // the player who uses one has no Fight phase that turn (EndAct ends the turn then). It is
+        // used like an Action: announced (out of the bag, ItemTurn set), then resolved by
+        // ResolvePlay (Actived zone, effect, traps that wait for a card).
+
+        public const string ItemFromMenuReason = "ไอเทมใช้จากกระเป๋า (เมนูไอเทม) ไม่ได้ใช้จากมือ";
+        /// <summary>The shop is off (Rules.ItemShop): items are drawn into the hand and used from there.</summary>
+        public const string ItemInHandReason = "ไอเทมใช้จากการ์ดในมือ (ไม่มีกระเป๋าไอเทม)";
+        /// <summary>The shop is off (Rules.ItemShop): there is no gold, no shop and no bag.</summary>
+        public const string NoShopReason = "ไม่มีร้านค้า (ไอเทมมาจากไอเทมเด็ค)";
+        public const string ItemActOnlyReason = "ใช้ไอเทมได้เฉพาะใน Act phase";
+        public const string OneItemReason = "เทิร์นนี้ใช้ไอเทมแล้ว (เทิร์นละ 1 ชิ้น)";   // one line under the item menu's list
+        public const string NoItemTargetReason = "ไม่มีเป้าหมายที่ใช้ไอเทมนี้ได้";
+        public const string NotYourTurnReason = "ยังไม่ถึงเทิร์นของคุณ";
+        public const string SoldReason = "ขายไปแล้ว";
+
+        /// <summary>"กระเป๋าเต็มแล้ว (8 ชิ้น)": why nothing can be bought while the bag is full.</summary>
+        public static string BagFullReason(GameState s) => "กระเป๋าเต็มแล้ว (" + s.Rules.BagSize + " ชิ้น)";
+
+        /// <summary>Is player p's bag full? Then they buy nothing until they use or drop an item.</summary>
+        public static bool BagFull(GameState s, int p) => s.Players[p].Bag.Count >= s.Rules.BagSize;
+
+        /// <summary>
+        /// Why player p may not use an item from the item menu right now, whichever it is; null when
+        /// an item can be used (that one item has its own checks: WhyCannotUseItem with its Card ID).
+        /// </summary>
+        public static string WhyCannotUseItem(GameState s, int p)
+        {
+            if (!s.Rules.ItemShop) return ItemInHandReason;
+            if (s.Winner.HasValue) return "เกมจบแล้ว";
+            if (s.Current != p) return NotYourTurnReason;
+            if (s.Pending != null) return PendingReason;
+            if (s.Phase != Phase.Act) return ItemActOnlyReason;
+            if (UsedItemThisTurn(s, p)) return OneItemReason;
+            return null;
+        }
+
+        /// <summary>Why player p may not use an item of this card from their bag right now; null when it can be used.</summary>
+        /// <param name="cid">Card ID</param>
+        public static string WhyCannotUseItem(GameState s, int p, float cid)
+        {
+            string why = WhyCannotUseItem(s, p);
+            if (why != null) return why;
+            var card = s.Cards[cid];
+            if (card.cardType != CardType.Item) return "การ์ดนี้ไม่ใช่ไอเทม";
+            if (!SoulDefinition.Allows(card.tribe, s.Players[p].Soul)) return SoulDefinition.TribeReason(card.tribe);
+            if (NeedsTarget(s, cid) && ValidTargets(s, p, cid).Count == 0) return NoItemTargetReason;
+            return null;
+        }
+
+        /// <summary>Can player p use any item of their bag right now?</summary>
+        public static bool CanUseAnyItem(GameState s, int p)
+        {
+            if (WhyCannotUseItem(s, p) != null) return false;
+            var tried = new HashSet<float>();
+            foreach (var inst in s.Players[p].Bag)
+                if (tried.Add(inst.Cid) && WhyCannotUseItem(s, p, inst.Cid) == null) return true;
+            return false;
+        }
+
+        /// <summary>The first item of player p's bag with this Card ID, or null.</summary>
+        public static CardInstance FindItem(GameState s, int p, float cid)
+        {
+            foreach (var inst in s.Players[p].Bag) if (inst.Cid == cid) return inst;
+            return null;
+        }
+
+        public static ActionResult UseItem(GameState s, int iid, int targetUid = GameAction.NoTarget) => UseCard(s, GameAction.UseItem(iid, targetUid));
+
+        private static ActionResult AnnounceItem(GameState s, GameAction a)
+        {
+            var p = Cur(s);
+            string why = WhyCannotUseItem(s, p.Idx);
+            if (why != null) return Fail(why);
+            int ii = p.Bag.FindIndex(x => x.Iid == a.Iid);
+            if (ii < 0) return Fail("ไม่มีไอเทมชิ้นนี้ในกระเป๋า");
+            var card = s.Cards[p.Bag[ii].Cid];
+            if (card.cardType != CardType.Item) return Fail("การ์ดนี้ไม่ใช่ไอเทม");
+            if (!SoulDefinition.Allows(card.tribe, p.Soul)) return Fail(SoulDefinition.TribeReason(card.tribe));
+            if (NeedsTarget(s, card.cardId) && !ValidTargets(s, p.Idx, card.cardId).Contains(a.Target)) return Fail("เป้าหมายไม่ถูกต้อง");
+            var inst = p.Bag[ii]; p.Bag.RemoveAt(ii);
+            p.ItemTurn = s.TurnNumber;
+            s.Pending = new PendingCard { Player = p.Idx, Inst = inst, Action = a };
+            Log(s, p.Name + " ใช้ไอเทม " + card.cardName + " · เทิร์นนี้ไม่มี Fight phase", LogKind.Play, p.Idx);
+            return Ok();
+        }
+
+        /// <summary>
+        /// Why player p may not buy from the shop or drop an item of their bag right now, whatever it
+        /// is; null in their own turn (any phase) while no card waits to be resolved.
+        /// </summary>
+        public static string WhyCannotShop(GameState s, int p)
+        {
+            if (!s.Rules.ItemShop) return NoShopReason;
+            if (s.Winner.HasValue) return "เกมจบแล้ว";
+            if (s.Current != p) return NotYourTurnReason;
+            if (s.Pending != null) return PendingReason;
+            return null;
+        }
+
+        /// <summary>Why player p may not buy the item in this slot of the shop right now; null when they can.</summary>
+        public static string WhyCannotBuy(GameState s, int p, int slot)
+        {
+            string why = WhyCannotShop(s, p);
+            if (why != null) return why;
+            if (slot < 0 || slot >= s.Shop.Count) return "ไม่มีของชิ้นนี้ในร้าน";
+            var sl = s.Shop[slot];
+            if (sl.Sold) return SoldReason;
+            if (BagFull(s, p)) return BagFullReason(s);
+            var card = s.Cards[sl.Item.Cid];
+            if (!SoulDefinition.Allows(card.tribe, s.Players[p].Soul)) return SoulDefinition.TribeReason(card.tribe);
+            if (s.Players[p].Gold < sl.Price) return "G ไม่พอ (ต้องใช้ " + sl.Price + " G)";
+            return null;
+        }
+
+        /// <summary>Can player p buy anything from the shop right now?</summary>
+        public static bool CanBuyAny(GameState s, int p)
+        {
+            if (WhyCannotShop(s, p) != null) return false;
+            for (int i = 0; i < s.Shop.Count; i++) if (WhyCannotBuy(s, p, i) == null) return true;
+            return false;
+        }
+
+        /// <summary>The player whose turn it is buys the item in this slot of the shop (0 = the first): it goes into their bag.</summary>
+        public static ActionResult Buy(GameState s, int slot)
+        {
+            var p = Cur(s);
+            string why = WhyCannotBuy(s, p.Idx, slot);
+            if (why != null) return Fail(why);
+            var sl = s.Shop[slot];
+            p.Gold -= sl.Price;
+            sl.SoldTo = p.Idx;
+            p.Bag.Add(sl.Item);
+            Log(s, p.Name + " ซื้อ " + s.Cards[sl.Item.Cid].cardName + " (−" + sl.Price + " G · เหลือ " + p.Gold + " G)", LogKind.Shop, p.Idx);
+            Emit(s, new GameEvent { Type = GameEventType.Bought, Player = p.Idx, Iid = sl.Item.Iid, Cid = sl.Item.Cid, Amount = sl.Price });
+            return Ok();
+        }
+
+        /// <summary>The player whose turn it is throws the item iid out of their bag. It leaves the game; nothing is given back for it.</summary>
+        public static ActionResult DropItem(GameState s, int iid)
+        {
+            var p = Cur(s);
+            string why = WhyCannotShop(s, p.Idx);
+            if (why != null) return Fail(why);
+            int bi = p.Bag.FindIndex(x => x.Iid == iid);
+            if (bi < 0) return Fail("ไม่มีไอเทมชิ้นนี้ในกระเป๋า");
+            var inst = p.Bag[bi]; p.Bag.RemoveAt(bi);
+            Log(s, p.Name + " ทิ้ง " + s.Cards[inst.Cid].cardName, LogKind.Shop, p.Idx);
+            Emit(s, new GameEvent { Type = GameEventType.ItemDropped, Player = p.Idx, Iid = inst.Iid, Cid = inst.Cid });
+            return Ok();
+        }
+
+        /// <summary>Every Item card of the game that the shop can sell, the cheapest first (then by Card ID).</summary>
+        public static List<CardDefinition> ShopCatalogue(GameState s)
+        {
+            var items = new List<CardDefinition>();
+            foreach (var card in s.Cards.All) if (card != null && card.cardType == CardType.Item) items.Add(card);
+            items.Sort(CompareByPrice);
+            return items;
+        }
+
+        private static int CompareByPrice(CardDefinition a, CardDefinition b)
+        {
+            int c = a.Price.CompareTo(b.Price);
+            return c != 0 ? c : a.cardId.CompareTo(b.cardId);
+        }
+
+        /// <summary>
+        /// A new shop: Rules.ShopSize items, picked from the catalogue (cheapest first) so that they
+        /// run from cheap to dear. The catalogue is cut into as many stretches as the shop has
+        /// places, each a little wider so that neighbours overlap by one item, and each place takes
+        /// one item at random from its own stretch: the first place a cheap one, the last a dear one,
+        /// never all cheap nor all dear. The same item may be in more than one place; each place is
+        /// one item to sell. What was left of the old shop is gone. The first shop, stocked while
+        /// the game is made, is not an event: a new game starts with nothing to animate.
+        /// </summary>
+        private static void StockShop(GameState s, bool emit = true)
+        {
+            s.Shop.Clear();
+            s.ShopRound++;
+            var items = ShopCatalogue(s);
+            int n = items.Count, k = Math.Max(0, s.Rules.ShopSize);
+            var picked = new List<CardDefinition>();
+            for (int i = 0; i < k && n > 0; i++)
+            {
+                int lo = i * n / k;
+                int hi = Math.Max(lo, Math.Min(n - 1, ((i + 1) * n + k - 1) / k - 1));   // ceil((i + 1) n / k) − 1
+                picked.Add(items[lo + s.ShopRng.NextInt(hi - lo + 1)]);
+            }
+            picked.Sort(CompareByPrice);
+            var names = new List<string>();
+            foreach (var card in picked)
+            {
+                s.Shop.Add(new ShopSlot { Item = new CardInstance(s.NextIid++, card.cardId), Price = card.Price });
+                names.Add(card.cardName + " " + card.Price + " G");
+            }
+            Log(s, "ร้านค้ามาพร้อม Field: " + (names.Count == 0 ? "ไม่มีของขาย" : string.Join(" · ", names)), LogKind.Shop, -1);
+            if (emit) Emit(s, new GameEvent { Type = GameEventType.ShopStocked, Amount = s.ShopRound });
+        }
+
+        /// <summary>
+        /// Rules.ItemShop: the player who killed an enemy unit (the owner of the unit that dealt the
+        /// blow, or of the card or Soul skill that did) gets as much G as the D cost of its card.
+        /// Nobody gets G for a unit of their own, nor for one no unit killed (a Field card's damage).
+        /// </summary>
+        private static void GiveKillGold(GameState s, int killer, Unit dead)
+        {
+            if (!s.Rules.ItemShop || killer < 0 || killer == dead.Owner || dead.IsSoul) return;
+            int gold = s.Cards.TryGet(dead.Cid, out var card) ? card.Cost : 0;
+            if (gold <= 0) return;
+            var pl = s.Players[killer];
+            pl.Gold += gold;
+            Log(s, pl.Name + " ได้ " + gold + " G จาก " + dead.Name + " (มี " + pl.Gold + " G)", LogKind.Shop, killer);
+            Emit(s, new GameEvent { Type = GameEventType.Gold, R = dead.Row, C = dead.Col, Uid = dead.Uid, Player = killer, Amount = gold });
         }
 
         /// <summary>
@@ -770,7 +1042,14 @@ namespace UTCG.Core
                 single = false;
             }
             Log(s, "Show off ของ " + card.cardName + " ทำงาน", LogKind.Keyword, player);
-            if (single) ApplyEffect(s, player, card, targetUid, u.Uid);
+            if (single)
+            {
+                // keywords: Trap. A target picked for a Show off may turn up a trap of the other side first
+                // (Targeted; the owner's ruling of 2026-12-21: Show off counts as a card effect)
+                int target = targetUid;
+                if (card.EffectNeedsTarget && s.Rules.RetargetOnCardEffects) target = TargetedTraps(s, target, u.Uid);
+                ApplyEffect(s, player, card, target, u.Uid);
+            }
             if (listed && !s.Winner.HasValue) RunEffects(s, u, card, CardEffectKind.ShowOff, choice);
         }
 
@@ -787,6 +1066,15 @@ namespace UTCG.Core
         private static void TriggerKilled(GameState s, Unit dead, int killerUid)
         {
             if (s.Winner.HasValue) return;
+            // a Killed effect is an event of its own (keywords: Trap); the event it happens in goes on after it
+            bool outer = s.TrapFired;
+            s.TrapFired = false;
+            try { TriggerKilledNow(s, dead, killerUid); }
+            finally { s.TrapFired = outer; }
+        }
+
+        private static void TriggerKilledNow(GameState s, Unit dead, int killerUid)
+        {
             var card = s.Cards[dead.Cid];
             bool single = card.SingleEffectOn(CardKeyword.Killed), listed = card.HasEffects(CardEffectKind.OnKilled);
             if (!single && !listed) return;
@@ -803,37 +1091,176 @@ namespace UTCG.Core
             if (listed && !s.Winner.HasValue) RunEffects(s, dead, card, CardEffectKind.OnKilled, GameAction.NoChoice);
         }
 
+        // ---------- keywords: Trap ----------
+        // A trap takes effect only in the turn of its owner's opponent, and one event turns up one
+        // trap at most: the first of the owner's traps, in the order they were put down, that fits
+        // what is happening (TRAPS.md part 2, for every trap: the owner's ruling of 2026-12-21).
+        // The rest stay face down for the next event. GameState.TrapFired marks the event that has
+        // had its trap; every event clears it as it begins (BeginTurn, Resolve, Attack, Move,
+        // SoulSkill, TriggerKilled, a hit dealt outside an action).
+        // Six conditions come after what they wait for and take the ordinary effects on the Auto
+        // Target of the card (SpringTraps). Three come in the middle of it and change it, with the
+        // effect kinds made for them: a hit on a monster or boss of the owner (Lethal Damage,
+        // Damage, in ApplyDamage) and a unit of the owner picked as a target (Targeted: an attack,
+        // the yellow Soul's shot, the purple Soul's ban, a card effect).
+
         /// <summary>
-        /// Trap: something has just happened in the turn of the other player. Every trap this player
-        /// put down that waits for it (the Trap Condition of its card) takes effect, the oldest
-        /// first, and goes to the Actived zone; the card's Auto Target says on whom. The other traps
-        /// stay face down. A trap that ends the game leaves the rest where they lie.
+        /// The first trap of owner that fits, turned face up: out of the trap zone into the Actived
+        /// zone (the Killed zone with Rules.SprungTrapToKilled), the TrapSprung event, the event marked
+        /// as having had its trap. null when no trap may take effect now or none fits.
+        /// </summary>
+        private static CardInstance SpringFirst(GameState s, int owner, Func<CardDefinition, bool> fits)
+        {
+            if (s.Winner.HasValue || s.Current == owner || s.TrapFired) return null;
+            var pl = s.Players[owner];
+            foreach (var inst in pl.Traps)
+            {
+                if (!fits(s.Cards[inst.Cid])) continue;
+                pl.Traps.Remove(inst);
+                (s.Rules.SprungTrapToKilled ? pl.Killed : pl.Actived).Add(inst);
+                s.TrapFired = true;
+                Emit(s, new GameEvent { Type = GameEventType.TrapSprung, Player = owner, Iid = inst.Iid, Cid = inst.Cid });
+                return inst;
+            }
+            return null;
+        }
+
+        // "กับดักของ คุณ ทำงาน: You idiot." — what follows says what it did
+        private static string TrapWorks(GameState s, int owner, CardDefinition card) => "กับดักของ " + s.Players[owner].Name + " ทำงาน: " + card.cardName;
+
+        // a trap whose effect has nothing to do at the moment it took effect: turned up and lost
+        private static void TrapDoesNothing(GameState s, int owner, CardDefinition card)
+        {
+            Log(s, "กับดักของ " + s.Players[owner].Name + " เปิดออก: " + card.cardName + " (ไม่มีผล)", LogKind.Keyword, owner);
+        }
+
+        /// <summary>
+        /// Trap: something has just happened in the turn of the other player. The first trap this
+        /// player put down that waits for it (the Trap Condition of its card) takes effect and goes
+        /// to the Actived zone; the card's Auto Target says on whom. The other traps stay face down.
+        /// Nothing, when the event has had its trap already.
         /// </summary>
         /// <param name="when">what happened</param>
         /// <param name="triggerUid">the unit that did it: the one summoned, attacking or moved; for the rest the Soul of the player whose turn it is</param>
         private static void SpringTraps(GameState s, int owner, TrapCondition when, int triggerUid)
         {
             RunKilledQueue(s);   // what has just happened is settled first: the Killed effects of what it destroyed
+            var inst = SpringFirst(s, owner, c => c.trapCondition == when);
+            if (inst != null) TrapEffect(s, owner, inst, triggerUid);
+        }
+
+        // the effect of a trap that took effect after what it waited for: its Effect Kind on its Auto Target
+        private static void TrapEffect(GameState s, int owner, CardInstance inst, int triggerUid)
+        {
             var pl = s.Players[owner];
-            if (pl.Traps.Count == 0) return;
-            // the traps that wait for this, as they lie now
-            var waiting = pl.Traps.FindAll(t => s.Cards[t.Cid].trapCondition == when);
-            foreach (var inst in waiting)
+            var card = s.Cards[inst.Cid];
+            if (card.EffectInterrupts) { TrapDoesNothing(s, owner, card); return; }   // nothing is left to change after the fact
+            var targets = AutoTargets(s, owner, card, triggerUid);
+            if (!card.HasEffect || (card.EffectNeedsTarget && targets.Count == 0))
             {
-                if (s.Winner.HasValue) break;
-                if (!pl.Traps.Remove(inst)) continue;
-                var card = s.Cards[inst.Cid];
-                pl.Actived.Add(inst);
-                Emit(s, new GameEvent { Type = GameEventType.TrapSprung, Player = owner, Iid = inst.Iid, Cid = inst.Cid });
-                var targets = AutoTargets(s, owner, card, triggerUid);
-                if (!card.HasEffect || (card.EffectNeedsTarget && targets.Count == 0))
-                {
-                    Log(s, "กับดักของ " + pl.Name + " เปิดออก: " + card.cardName + (card.HasEffect ? " (ไม่มีเป้าหมาย)" : ""), LogKind.Keyword, owner);
-                    continue;
-                }
-                Log(s, "กับดักของ " + pl.Name + " ทำงาน: " + card.cardName, LogKind.Keyword, owner);
-                ApplyAutoEffect(s, owner, card, targets);
-                RunKilledQueue(s);   // and so is each trap, before the next one
+                Log(s, "กับดักของ " + pl.Name + " เปิดออก: " + card.cardName + (card.HasEffect ? " (ไม่มีเป้าหมาย)" : ""), LogKind.Keyword, owner);
+                return;
+            }
+            Log(s, TrapWorks(s, owner, card), LogKind.Keyword, owner);
+            ApplyAutoEffect(s, owner, card, targets);
+            RunKilledQueue(s);   // and so is the trap, before what it came before goes on
+        }
+
+        /// <summary>
+        /// Targeted: the unit targetUid has been picked as the target of what the player whose turn it
+        /// is does (a card effect, the yellow Soul's shot, the purple Soul's ban; an attack goes through
+        /// AttackTraps). A trap of the unit's owner that waits for that may send it elsewhere. Returns
+        /// the unit it lands on: targetUid, or the one Retarget Random picked.
+        /// </summary>
+        /// <param name="sourceUid">the unit that does it (the Soul that uses its skill, the unit whose Show off it is); 0 = a card</param>
+        private static int TargetedTraps(GameState s, int targetUid, int sourceUid)
+        {
+            var target = s.GetUnit(targetUid);
+            if (target == null) return targetUid;
+            int owner = target.Owner;
+            var inst = SpringFirst(s, owner, c => TargetedFits(s, c, owner, target, sourceUid));
+            return inst == null ? targetUid : Retarget(s, owner, s.Cards[inst.Cid], target, sourceUid).Uid;
+        }
+
+        /// <summary>
+        /// The moment an attack has found its target, before the damage: a trap of the other side
+        /// that waits for an attack (it acts after the fact on its Auto Target, Trigger Unit the
+        /// attacker) or for a unit of its own to be targeted (Retarget Random), the first of them in
+        /// the order they were put down. Returns the unit the attack goes on at.
+        /// </summary>
+        private static Unit AttackTraps(GameState s, Unit attacker, Unit target)
+        {
+            RunKilledQueue(s);   // as SpringTraps: what has just happened is settled first
+            int owner = 1 - attacker.Owner;
+            var inst = SpringFirst(s, owner, c => c.trapCondition == TrapCondition.Attack || TargetedFits(s, c, owner, target, attacker.Uid));
+            if (inst == null) return target;
+            var card = s.Cards[inst.Cid];
+            if (card.trapCondition == TrapCondition.Targeted) return Retarget(s, owner, card, target, attacker.Uid);
+            TrapEffect(s, owner, inst, attacker.Uid);
+            return target;
+        }
+
+        // Targeted: a unit of the trap's owner is the target. Retarget Random needs another unit to send it to; without one the trap waits
+        private static bool TargetedFits(GameState s, CardDefinition card, int owner, Unit target, int sourceUid)
+        {
+            if (card.trapCondition != TrapCondition.Targeted || target == null || target.Owner != owner) return false;
+            return card.effectKind != EffectKind.RetargetRandom || RetargetPool(s, target.Uid, sourceUid).Count > 0;
+        }
+
+        /// <summary>
+        /// The units Retarget Random picks from (TRAPS.md part 4.3): every unit on the board, both
+        /// sides, both Souls, by uid; never the unit it was aimed at, and not the unit that does it
+        /// (Rules.RetargetExcludesSource). Famous does not count, nor Fear unless Rules.RetargetSkipsFear:
+        /// nobody picks.
+        /// </summary>
+        public static List<int> RetargetPool(GameState s, int fromUid, int sourceUid)
+        {
+            var pool = new List<int>();
+            foreach (var u in s.Units.Values)
+            {
+                if (u.Uid == fromUid) continue;
+                if (s.Rules.RetargetExcludesSource && u.Uid == sourceUid) continue;
+                if (s.Rules.RetargetSkipsFear && HasKeyword(s, u, CardKeyword.Fear)) continue;
+                pool.Add(u.Uid);
+            }
+            pool.Sort();   // by uid, whatever order the units were stored in: one seed picks the same unit
+            return pool;
+        }
+
+        // Targeted has turned up the trap card of owner: Retarget Random picks the unit it goes to instead
+        // (one number of the game's own random numbers, so a seed replays the same); any other effect does nothing
+        private static Unit Retarget(GameState s, int owner, CardDefinition card, Unit from, int sourceUid)
+        {
+            var pool = card.effectKind == EffectKind.RetargetRandom ? RetargetPool(s, from.Uid, sourceUid) : null;
+            if (pool == null || pool.Count == 0) { TrapDoesNothing(s, owner, card); return from; }
+            var to = s.Units[pool[s.Rng.NextInt(pool.Count)]];
+            Log(s, TrapWorks(s, owner, card) + " · เป้าหมายเปลี่ยนจาก " + UnitLabel(s, from) + " เป็น " + UnitLabel(s, to), LogKind.Keyword, owner);
+            Emit(s, new GameEvent { Type = GameEventType.Retarget, Player = owner, Uid = to.Uid, R = to.Row, C = to.Col, FromUid = from.Uid,
+                FromR = from.Row, FromC = from.Col, ToR = to.Row, ToC = to.Col });
+            return to;
+        }
+
+        /// <summary>"Soul ของ บอท", "Froggit (คุณ)": a unit and its side, for a line of the log.</summary>
+        public static string UnitLabel(GameState s, Unit u) => u.IsSoul ? "Soul ของ " + s.Players[u.Owner].Name : u.Name + " (" + s.Players[u.Owner].Name + ")";
+
+        // Damage, Lethal Damage: a hit of total on u, a monster or boss of the trap's owner. A lethal one saves a boss only with Rules.TrapSavesBoss
+        private static bool HitFits(GameState s, CardDefinition card, Unit u, int total)
+        {
+            if (card.trapCondition == TrapCondition.Damage) return true;
+            return card.trapCondition == TrapCondition.LethalDamage && u.Hp - total <= 0 && (u.Kind != UnitKind.Boss || s.Rules.TrapSavesBoss);
+        }
+
+        // Cancel Damage Heal Full: the hit does nothing, and the unit gets all its HP back (max HP with what a Show off gave it)
+        private static void CancelHit(GameState s, Unit u, CardDefinition card, int total)
+        {
+            int before = u.Hp;
+            u.Hp = u.MaxHp;
+            Log(s, TrapWorks(s, u.Owner, card) + " · ยกเลิกความเสียหาย " + total + " และ " + u.Name + " ฟื้นฟูเต็ม (" + u.Hp + "/" + u.MaxHp + ")", LogKind.Keyword, u.Owner);
+            Emit(s, new GameEvent { Type = GameEventType.DamageCancelled, Player = u.Owner, R = u.Row, C = u.Col, Uid = u.Uid, Amount = total });
+            if (u.Hp > before)
+            {
+                Emit(s, new GameEvent { Type = GameEventType.Heal, R = u.Row, C = u.Col, Amount = u.Hp - before, Uid = u.Uid });
+                NoteHpChange(s);
             }
         }
 
@@ -845,6 +1272,9 @@ namespace UTCG.Core
         public static int ApplyDamage(GameState s, int uid, int amount, string sourceName, int sourceUid = 0)
         {
             var u = s.GetUnit(uid); if (u == null) return 0;
+            if (s.ActionDepth == 0) s.TrapFired = false;   // a hit dealt outside an action (a test, a tool) is an event of its own
+            var source = s.GetUnit(sourceUid);
+            int killer = source != null ? source.Owner : -1;   // read before the hit: the unit hit may be the source itself
             int bonus = FieldBonus(s);
             int total = amount + bonus;
             int absorbed = 0;
@@ -853,6 +1283,23 @@ namespace UTCG.Core
                 absorbed = Math.Min(u.Shield, total);
                 total -= absorbed;
                 if (s.Rules.ShieldMode == ShieldMode.Pool) u.Shield -= absorbed;
+            }
+            // keywords: Trap (TRAPS.md 4.1, 4.2). A hit on a monster or boss of the player whose turn it is
+            // not: the first trap of its owner that waits for a hit (Damage) or a lethal one (Lethal Damage)
+            // comes now, the damage known (the field bonus in it) and the HP not down yet. Never a Soul
+            if (!u.IsSoul && total > 0)
+            {
+                var inst = SpringFirst(s, u.Owner, c => HitFits(s, c, u, total));
+                var guard = inst != null ? s.Cards[inst.Cid] : null;
+                if (guard != null && guard.effectKind == EffectKind.CancelDamageHealFull) { CancelHit(s, u, guard, total); return 0; }
+                if (guard != null && guard.effectKind == EffectKind.SurviveAt && u.Hp - total <= 0)
+                {
+                    // the unit lives on with Effect Amount HP (at least 1): no Killed zone, no Killed effect, no G for the hit
+                    int keep = Math.Min(u.MaxHp, Math.Max(1, guard.effectAmount));
+                    Log(s, TrapWorks(s, u.Owner, guard) + " · " + u.Name + " เหลือ HP " + keep, LogKind.Keyword, u.Owner);
+                    return HitAndKeep(s, u, total, keep, amount, bonus, sourceName);
+                }
+                if (guard != null) TrapDoesNothing(s, u.Owner, guard);
             }
             u.Hp = Math.Max(0, u.Hp - total);
             var owner = s.Players[u.Owner];
@@ -889,12 +1336,27 @@ namespace UTCG.Core
                     if (u.Kind == UnitKind.Boss) owner.Boss.Dead = true;
                     Log(s, u.Name + " ของ " + owner.Name + " ถูกทำลาย → Killed zone", LogKind.Kill, u.Owner);
                     Emit(s, new GameEvent { Type = GameEventType.Kill, R = u.Row, C = u.Col, Uid = u.Uid });
+                    GiveKillGold(s, killer, u);
                     QueueKilled(s, u, sourceUid);
                 }
             }
             if (total > 0) NoteHpChange(s);   // after the lines of the hit and of the kill
             if (s.ActionDepth == 0) RunKilledQueue(s);   // damage dealt outside an action (a test, a tool): nothing else follows
             return total;
+        }
+
+        // Survive At (keywords: Trap): the hit as it was dealt, its line in the log and its number over the
+        // cell, and the unit left with keep HP instead of dying. Returns the HP it lost
+        private static int HitAndKeep(GameState s, Unit u, int total, int keep, int amount, int bonus, string sourceName)
+        {
+            int before = u.Hp;
+            u.Hp = keep;
+            string detail = bonus != 0 ? " [" + amount + "+" + bonus + " Field]" : "";
+            Log(s, u.Name + " (" + s.Players[u.Owner].Name + ") รับความเสียหาย " + total + detail + " จาก " + sourceName + " → HP " + u.Hp, LogKind.Damage, u.Owner);
+            Emit(s, new GameEvent { Type = GameEventType.Damage, R = u.Row, C = u.Col, Amount = total, Uid = u.Uid });
+            if (u.Hp != before) NoteHpChange(s);
+            if (s.ActionDepth == 0) RunKilledQueue(s);
+            return Math.Max(0, before - u.Hp);
         }
 
         // ---------- fight phase ----------
@@ -938,6 +1400,7 @@ namespace UTCG.Core
 
         public static ActionResult Move(GameState s, int uid, int r, int c)
         {
+            s.TrapFired = false;   // one move is one event (keywords: Trap)
             s.ActionDepth++;
             try { return MoveNow(s, uid, r, c); }
             finally { EndAction(s); }
@@ -1008,6 +1471,7 @@ namespace UTCG.Core
 
         public static ActionResult Attack(GameState s, int uid)
         {
+            s.TrapFired = false;   // one attack is one event, from its target to its damage (keywords: Trap)
             s.ActionDepth++;
             try { return AttackNow(s, uid); }
             finally { EndAction(s); }
@@ -1025,9 +1489,10 @@ namespace UTCG.Core
             u.Acted = true;
             Log(s, u.Name + " ของ " + Cur(s).Name + " โจมตี " + t.Name + " (" + s.Players[t.Owner].Name + ")", LogKind.Attack, u.Owner);
             Emit(s, new GameEvent { Type = GameEventType.Attack, FromR = u.Row, FromC = u.Col, ToR = t.Row, ToC = t.Col });
-            // keywords: Trap. A trap that waits for an attack comes before the damage: the attack goes
-            // on only while the attacker and what it attacks are both still there
-            SpringTraps(s, 1 - u.Owner, TrapCondition.Attack, uid);
+            // keywords: Trap. A trap that waits for an attack, or for a unit of its owner to be targeted,
+            // comes before the damage: the attack goes on only while the attacker and what it attacks are
+            // both still there, at another unit when Retarget Random sent it there
+            t = AttackTraps(s, u, t);
             if (s.Winner.HasValue) return ActionResult.Success(target: t.Uid);
             if (s.GetUnit(uid) == null || s.GetUnit(t.Uid) == null)
             {
@@ -1311,7 +1776,7 @@ namespace UTCG.Core
                                 : "ไม่มีเป้าหมายในแนวยิง และ Soul " + WhyCannotChangePosition(s, soul.Uid);
                         break;
                     case SoulColor.Cyan:
-                        if (pl.Deck.Count == 0 && pl.ItemDeck.Count == 0) info.Reason = "ไม่มีการ์ดเหลือให้จั่ว";
+                        if (!HasCardToDraw(s, p)) info.Reason = "ไม่มีการ์ดเหลือให้จั่ว";   // with the shop: the main deck only
                         break;
                 }
             }
@@ -1328,6 +1793,7 @@ namespace UTCG.Core
         /// </summary>
         public static ActionResult SoulSkill(GameState s, GameAction a)
         {
+            s.TrapFired = false;   // one Soul skill is one event (keywords: Trap)
             s.ActionDepth++;
             try { return SoulSkillNow(s, a); }
             finally { EndAction(s); }
@@ -1387,8 +1853,9 @@ namespace UTCG.Core
             soul.SkillUsed = true;
             Log(s, def.Name + "ของ " + p.Name + " ยิง " + t.Name + " (" + s.Players[t.Owner].Name + ")" + CostNote(def), LogKind.Attack, p.Idx);
             Emit(s, new GameEvent { Type = GameEventType.SoulShoot, Uid = soul.Uid, FromR = soul.Row, FromC = soul.Col, ToR = t.Row, ToC = t.Col });
-            ApplyDamage(s, t.Uid, def.Damage, def.Name, soul.Uid);
-            return ActionResult.Success(target: t.Uid);
+            int hit = TargetedTraps(s, t.Uid, soul.Uid);   // keywords: Trap (Targeted): the shot may be sent elsewhere
+            ApplyDamage(s, hit, def.Damage, def.Name, soul.Uid);
+            return ActionResult.Success(target: hit);
         }
 
         /// <summary>
@@ -1436,6 +1903,8 @@ namespace UTCG.Core
             }
             if (denied != null)
             {
+                // keywords: Trap (Targeted): the ban may be sent to another unit, whatever Fear and Famous say
+                denied = s.GetUnit(TargetedTraps(s, denied.Uid, soul.Uid)) ?? denied;
                 denied.RootedUntil = UntilEndOfNextTurn(s);
                 msg += (a.HasWalk ? " และ" : "") + "ห้าม " + denied.Name + " ของ " + s.Players[denied.Owner].Name + " เคลื่อนที่จนจบเทิร์นหน้า";
                 Emit(s, new GameEvent { Type = GameEventType.Rooted, R = denied.Row, C = denied.Col, Uid = denied.Uid, Until = denied.RootedUntil });
@@ -1467,6 +1936,7 @@ namespace UTCG.Core
         private static ActionResult SoulCyan(GameState s, PlayerState p, Unit soul, SoulDefinition def, DrawSource source)
         {
             if (source != DrawSource.Deck && source != DrawSource.Item) return Fail("แหล่งจั่วไม่ถูกต้อง");
+            if (source == DrawSource.Item && s.Rules.ItemShop) return Fail(ItemNoDrawReason);   // items come from the shop
             var pile = source == DrawSource.Deck ? p.Deck : p.ItemDeck;
             if (pile.Count == 0) return Fail(source == DrawSource.Deck ? "เด็คหลักหมดแล้ว" : "Item deck หมดแล้ว");
 
@@ -1565,12 +2035,15 @@ namespace UTCG.Core
                 case ActionType.Draw: return Draw(s, a.Source);
                 case ActionType.Summon:
                 case ActionType.SummonBoss:
-                case ActionType.Play: return UseCard(s, a);
+                case ActionType.Play:
+                case ActionType.UseItem: return UseCard(s, a);
                 case ActionType.EndAct: return EndAct(s);
                 case ActionType.Move: return Move(s, a.Uid, a.R, a.C);
                 case ActionType.Attack: return Attack(s, a.Uid);
                 case ActionType.SoulSkill: return SoulSkill(s, a);
                 case ActionType.EndTurn: return EndTurn(s);
+                case ActionType.Buy: return Buy(s, a.Slot);
+                case ActionType.DropItem: return DropItem(s, a.Iid);
                 default: return Fail("action ไม่รู้จัก: " + a.Type);
             }
         }

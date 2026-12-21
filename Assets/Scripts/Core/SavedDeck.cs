@@ -1,9 +1,11 @@
 // SavedDeck.cs — a deck the player puts together in the deck builder and keeps (one JSON
-// file each, see DeckStore). It holds the four parts of a player's deck:
+// file each, see DeckStore). It holds the three parts of a player's deck:
 //   main  : Monster and Action cards, DeckList.MainSize (30)
-//   item  : Item cards, DeckList.ItemSize (10)
 //   field : Field cards, DeckList.FieldSize (3)
 //   boss  : the Boss card, DeckList.BossSize (1)
+// Items are no part of a deck: they are bought in the shop during the game (Rules.ItemShop, the
+// owner's ruling of 2026-12-21). The item list stays so that a file from before that still
+// reads; the items it held are dropped as it is read, and the deck is saved again without them.
 // Any card may be put in any number of times as long as its part has room: there is no
 // limit per card yet. ToDeckList() turns a complete deck into what the engine plays with.
 // A deck also names the Soul it is played with (chosen before the deck is put together): a
@@ -13,13 +15,20 @@ using System.Collections.Generic;
 
 namespace UTCG.Core
 {
-    /// <summary>The part of a deck a card goes into, decided by its Card Type.</summary>
+    /// <summary>
+    /// The part of a deck a card goes into, decided by its Card Type. The numbers are what the views
+    /// of the deck builder index their parts by. Item is no longer a part a deck has (SavedDeck.Sections).
+    /// </summary>
     public enum DeckSection { Main = 0, Item = 1, Field = 2, Boss = 3 }
 
     [Serializable]
     public sealed class SavedDeck
     {
-        public static readonly DeckSection[] Sections = { DeckSection.Main, DeckSection.Item, DeckSection.Field, DeckSection.Boss };
+        /// <summary>The parts a deck has, in the order they are shown. No Item part: items come from the shop.</summary>
+        public static readonly DeckSection[] Sections = { DeckSection.Main, DeckSection.Field, DeckSection.Boss };
+
+        /// <summary>Is this one of the parts a deck has (Sections)?</summary>
+        public static bool HasSection(DeckSection section) => Array.IndexOf(Sections, section) >= 0;
 
         /// <summary>Stays the same for the life of the deck; the file is named after it.</summary>
         public string id = "";
@@ -59,14 +68,14 @@ namespace UTCG.Core
             return n;
         }
 
-        /// <summary>Which part of a deck a card of this type goes into; false for a card with no type.</summary>
+        /// <summary>Which part of a deck a card of this type goes into; false for an Item (bought in the shop, never in a deck) and a card with no type.</summary>
         public static bool TrySectionOf(CardType type, out DeckSection section)
         {
             switch (type)
             {
                 case CardType.Monster:
                 case CardType.Action: section = DeckSection.Main; return true;
-                case CardType.Item: section = DeckSection.Item; return true;
+                case CardType.Item: section = DeckSection.Item; return false;
                 case CardType.Field: section = DeckSection.Field; return true;
                 case CardType.Boss: section = DeckSection.Boss; return true;
                 default: section = DeckSection.Main; return false;
@@ -78,7 +87,7 @@ namespace UTCG.Core
             switch (section)
             {
                 case DeckSection.Main: return DeckList.MainSize;
-                case DeckSection.Item: return DeckList.ItemSize;
+                case DeckSection.Item: return 0;   // no part of a deck
                 case DeckSection.Field: return DeckList.FieldSize;
                 default: return DeckList.BossSize;
             }
@@ -172,7 +181,6 @@ namespace UTCG.Core
         {
             var d = new DeckList();
             foreach (var e in Entries(DeckSection.Main)) if (e.count > 0) d.main.Add(e);
-            foreach (var e in Entries(DeckSection.Item)) if (e.count > 0) d.item.Add(e);
             foreach (var e in Entries(DeckSection.Field))
                 for (int i = 0; i < e.count; i++) { d.fieldPlayer0.Add(e.cid); d.fieldPlayer1.Add(e.cid); }
             foreach (var e in Entries(DeckSection.Boss))
@@ -206,6 +214,7 @@ namespace UTCG.Core
         {
             if (main == null) main = new List<DeckEntry>();
             if (item == null) item = new List<DeckEntry>();
+            else if (item.Count > 0) item.Clear();   // the items of a file from before the shop: no deck holds items now
             if (field == null) field = new List<DeckEntry>();
             if (boss == null) boss = new List<DeckEntry>();
             if (id == null) id = "";

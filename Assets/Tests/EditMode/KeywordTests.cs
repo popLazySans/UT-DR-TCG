@@ -143,6 +143,7 @@ namespace UTCG.Tests.EditMode
             Assert.AreEqual(0, st.Current);
             Assert.AreEqual(3, st.TurnNumber);
             Assert.AreEqual(2, st.Units.Count);
+            st.Shop.Clear();   // nothing on sale: the bot would buy the Item Trap (it has no price, so it is free) before anything else
             st.Events.Clear();
             return st;
         }
@@ -175,6 +176,14 @@ namespace UTCG.Tests.EditMode
         {
             var inst = new CardInstance(st.NextIid++, cid);
             st.Players[player].Hand.Add(inst);
+            return inst.Iid;
+        }
+
+        /// <summary>A card of this kind in the player's bag, where the item menu takes it from; its instance id.</summary>
+        private static int GiveItem(GameState st, int player, float cid)
+        {
+            var inst = new CardInstance(st.NextIid++, cid);
+            st.Players[player].Bag.Add(inst);
             return inst.Iid;
         }
 
@@ -242,6 +251,7 @@ namespace UTCG.Tests.EditMode
         {
             Assert.AreEqual(0, (int)TrapCondition.TurnStart); Assert.AreEqual(1, (int)TrapCondition.Summon); Assert.AreEqual(2, (int)TrapCondition.PlayCard);
             Assert.AreEqual(3, (int)TrapCondition.Attack); Assert.AreEqual(4, (int)TrapCondition.Move); Assert.AreEqual(5, (int)TrapCondition.SoulSkill);
+            Assert.AreEqual(6, (int)TrapCondition.LethalDamage); Assert.AreEqual(7, (int)TrapCondition.Damage); Assert.AreEqual(8, (int)TrapCondition.Targeted);
             Assert.AreEqual(0, (int)AutoTarget.Random); Assert.AreEqual(1, (int)AutoTarget.TriggerUnit); Assert.AreEqual(2, (int)AutoTarget.EnemySoul);
             Assert.AreEqual(3, (int)AutoTarget.OwnSoul); Assert.AreEqual(4, (int)AutoTarget.All);
             CollectionAssert.AreEqual(System.Enum.GetValues(typeof(TrapCondition)), KeywordDefinition.TrapConditions, "the list names every condition");
@@ -292,9 +302,14 @@ namespace UTCG.Tests.EditMode
             Assert.AreEqual(CardKeyword.None, action.Keywords, "a Field card has none");
             Assert.AreEqual(CardKeyword.Trap | CardKeyword.Fast, cards[ItemTrap].keywords, "what is ticked on an Item stays stored");
             Assert.IsFalse(cards[ItemTrap].Has(CardKeyword.Trap | CardKeyword.Fast));
-            // the mock cards as they are written in code carry no keyword (set 1 does: CardSet1Tests)
+            // the mock cards as they are written in code carry no keyword (set 1 does: CardSet1Tests; the
+            // three heart traps of TRAPS.md are traps: TrapsTests)
             foreach (var card in CardDatabase.CreateDefault().All)
-                if (System.Array.IndexOf(CardDatabase.Set1, card.cardId) < 0) Assert.AreEqual(CardKeyword.None, card.Keywords, card.cardName);
+            {
+                if (System.Array.IndexOf(CardDatabase.Set1, card.cardId) >= 0) continue;
+                var expected = System.Array.IndexOf(CardDatabase.HeartTraps, card.cardId) >= 0 ? CardKeyword.Trap : CardKeyword.None;
+                Assert.AreEqual(expected, card.Keywords, card.cardName);
+            }
             // a unit keeps the keywords of its card
             var st = Act(cards);
             Do(st, GameAction.Summon(Give(st, 0, ShyStar), 3, 0));
@@ -309,6 +324,8 @@ namespace UTCG.Tests.EditMode
             Assert.AreEqual(0, (int)EffectKind.None); Assert.AreEqual(1, (int)EffectKind.Damage); Assert.AreEqual(2, (int)EffectKind.Heal);
             Assert.AreEqual(3, (int)EffectKind.HealFull); Assert.AreEqual(4, (int)EffectKind.Root); Assert.AreEqual(5, (int)EffectKind.Silence);
             Assert.AreEqual(6, (int)EffectKind.Stun);
+            // TRAPS.md: the effects of the traps that change what the opponent is doing
+            Assert.AreEqual(7, (int)EffectKind.SurviveAt); Assert.AreEqual(8, (int)EffectKind.CancelDamageHealFull); Assert.AreEqual(9, (int)EffectKind.RetargetRandom);
         }
 
         // ---------- Show off ----------
@@ -409,9 +426,10 @@ namespace UTCG.Tests.EditMode
             Assert.IsNull(st.GetUnit(bomb.Uid));
             Assert.AreEqual(KilledDog, st.Players[1].Killed.Last().Cid, "its card lies in the Killed zone of its owner");
             Assert.AreEqual(17, st.SoulOf(0).Hp, "the only unit of the other side is my Soul");
-            CollectionAssert.AreEqual(new[] { GameEventType.Damage, GameEventType.Kill, GameEventType.KeywordTrigger, GameEventType.Damage }, EventTypes(st));
-            Assert.AreEqual(CardKeyword.Killed, st.Events[2].Keyword);
-            Assert.AreEqual((2, 0), (st.Events[2].R, st.Events[2].C), "where it died");
+            // the G of the kill (the item shop) comes with the death, before the Killed effect
+            CollectionAssert.AreEqual(new[] { GameEventType.Damage, GameEventType.Kill, GameEventType.Gold, GameEventType.KeywordTrigger, GameEventType.Damage }, EventTypes(st));
+            Assert.AreEqual(CardKeyword.Killed, st.Events[3].Keyword);
+            Assert.AreEqual((2, 0), (st.Events[3].R, st.Events[3].C), "where it died");
             Assert.IsTrue(st.Log.Any(l => l.Kind == LogKind.Keyword && l.Msg == "Killed ของ Killed Dog ทำงาน"));
 
             // killed by an attack: the same
@@ -971,8 +989,13 @@ namespace UTCG.Tests.EditMode
             Assert.AreEqual(5, st.SoulOf(0).Hp);
             Do(st, GameAction.EndAct()); Do(st, GameAction.EndTurn());
             Assert.AreEqual(20, st.SoulOf(0).Hp, "the oldest trap first: the Soul is healed");
+            // one event turns up one trap (TRAPS.md part 2, for every trap): the other waits for the next turn start
+            Assert.AreEqual(1, st.Events.Count(e => e.Type == GameEventType.TrapSprung));
+            Assert.AreEqual(1, p0.Traps.Count);
+            Assert.AreEqual(TrapBone, p0.Traps[0].Cid);
+            Do(st, GameAction.Draw(DrawSource.Deck)); Do(st, GameAction.EndAct()); Do(st, GameAction.EndTurn());   // the other side's turn
+            Do(st, GameAction.Draw(DrawSource.Deck)); Do(st, GameAction.EndAct()); Do(st, GameAction.EndTurn());   // mine: it waits
             Assert.AreEqual(0, p0.Traps.Count);
-            Assert.AreEqual(2, st.Events.Count(e => e.Type == GameEventType.TrapSprung));
             Assert.IsTrue(st.Log.Any(l => l.Msg == "กับดักของ Player เปิดออก: Trap Bone (ไม่มีเป้าหมาย)"), "nobody was wounded any more");
             Assert.AreEqual(TrapBone, p0.Actived.Last().Cid, "a trap that finds nothing goes to the Actived zone too");
 
@@ -1069,7 +1092,7 @@ namespace UTCG.Tests.EditMode
             Assert.IsNull(st.GetUnit(weak.Uid));
             Assert.AreEqual(hp, mine.Hp, "the attack never landed");
             Assert.AreEqual("การโจมตีของ Annoying Dog ไม่เกิดขึ้น", LastLog(st));
-            CollectionAssert.AreEqual(new[] { GameEventType.Attack, GameEventType.TrapSprung, GameEventType.Damage, GameEventType.Kill }, EventTypes(st));
+            CollectionAssert.AreEqual(new[] { GameEventType.Attack, GameEventType.TrapSprung, GameEventType.Damage, GameEventType.Kill, GameEventType.Gold }, EventTypes(st));   // the trap's player gets the G
             Assert.AreEqual(0, p0.Traps.Count);
 
             // the attacker lives through it: hit first, then its attack lands
@@ -1120,7 +1143,8 @@ namespace UTCG.Tests.EditMode
             // a card: the Soul of the player who used it. An Item counts, and so does a trap that is put down
             foreach (float used in new[] { CardDatabase.JustActing, CardDatabase.Pie, TrapShot })
             {
-                st = Act();
+                // items played from the hand (the item shop off); an item of the bag: ItemMenuTests
+                st = Act(rules: new Rules { ItemShop = false });
                 p0 = st.Players[0];
                 Do(st, GameAction.Play(Give(st, 0, PlayTrap)));   // Trap, PlayCard, Trigger Unit: 3 damage to an enemy unit
                 Do(st, GameAction.Play(Give(st, 0, CardDatabase.Pie)));
@@ -1215,13 +1239,17 @@ namespace UTCG.Tests.EditMode
             Do(st, GameAction.EndAct()); Do(st, GameAction.EndTurn());
             Assert.AreEqual(18, st.SoulOf(1).Hp);
 
-            // an Item with Trap ticked is no trap: it is used, and takes effect, at once
-            st = Act();
-            st.SoulOf(0).Hp = 5;
-            Do(st, GameAction.Play(Give(st, 0, ItemTrap)));
-            Assert.AreEqual(20, st.SoulOf(0).Hp);
-            Assert.AreEqual(0, st.Players[0].Traps.Count);
-            Assert.AreEqual(ItemTrap, st.Players[0].Actived.Last().Cid);
+            // an Item with Trap ticked is no trap: it is used, and takes effect, at once. From the item
+            // menu (the bag, the default), and from the hand (the item shop off)
+            foreach (bool menu in new[] { true, false })
+            {
+                st = Act(rules: new Rules { ItemShop = menu });
+                st.SoulOf(0).Hp = 5;
+                Do(st, menu ? GameAction.UseItem(GiveItem(st, 0, ItemTrap)) : GameAction.Play(Give(st, 0, ItemTrap)));
+                Assert.AreEqual(20, st.SoulOf(0).Hp);
+                Assert.AreEqual(0, st.Players[0].Traps.Count);
+                Assert.AreEqual(ItemTrap, st.Players[0].Actived.Last().Cid);
+            }
         }
 
         // ---------- the bot ----------

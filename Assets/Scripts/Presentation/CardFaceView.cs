@@ -4,6 +4,8 @@
 // keyword means is not said on the card. The Game scene has two of them:
 // the one of the card preview (CardPreviewView) and the one of the card that is being
 // used (PlayedCardView).
+// The name of a card only one Soul can use (a heart card) is in that Soul's colour, that of
+// every other card white (UiTheme.NameOf).
 // Everything shown comes from the card's asset (CardDefinition); a Soul is not a card:
 // its picture comes from the Soul Library (passed in by the caller), its name, its frame
 // colour and the text of its skill from its colour (SoulDefinition, SoulText).
@@ -45,6 +47,16 @@ namespace UTCG.Presentation
             Show(card, card.Keywords, card.atk, card.hp, card.hp, note, null);
         }
 
+        /// <summary>
+        /// An item of the bag (Rules.ItemShop): the card as printed but without its picture.
+        /// Items are words, a name and what it does, as in the menus of the games this is a fan work of.
+        /// </summary>
+        public void ShowItem(CardDefinition card, string note = null)
+        {
+            ShowCard(card, note);
+            SetArt(null);
+        }
+
         /// <summary>A unit on the board: its card with the unit's current ATK and HP.</summary>
         /// <param name="status">the temporary states of the unit in words (SoulText.StatusLine), or null</param>
         /// <param name="atk">the ATK the unit attacks with right now (GameEngine.EffectiveAtk); null = the ATK of its card</param>
@@ -66,6 +78,7 @@ namespace UTCG.Presentation
             Border.color = UiTheme.LineStrong;
             CostRoot.SetActive(false);
             NameText.text = name;
+            NameText.color = UiTheme.Text;   // white: the colour of a heart card's name would tell what the card is
             SetArt(null);
             TypeText.text = type;
             RulesText.text = text; RulesText.color = UiTheme.Muted;
@@ -83,6 +96,7 @@ namespace UTCG.Presentation
             Border.color = UiTheme.OfSoul(soul.SoulColor);
             CostRoot.SetActive(false);
             NameText.text = SoulDefinition.Get(soul.SoulColor).Name;
+            NameText.color = UiTheme.Text;   // its frame has its colour already
             SetArt(art);
             TypeText.text = WithNote("Soul", note);
             RulesText.text = WithStatus(SoulText.CardText(soul.SoulColor), status); RulesText.color = UiTheme.Text;
@@ -119,6 +133,7 @@ namespace UTCG.Presentation
             CostRoot.SetActive(card.HasCost);
             CostText.text = "D " + card.Cost;
             NameText.text = card.cardName;
+            NameText.color = UiTheme.NameOf(card);   // a card of one Soul only: its name in that Soul's colour
             CardArt.Show(ArtImage, card);   // a card without art leaves the frame empty
             TypeText.text = WithNote(card.cardType.ToString(), note);
             // the keywords by name in front of the effect; a card that has some is not "without effect", whatever its text

@@ -1,5 +1,6 @@
 // GameFeelConfig.cs — the timings and looks of the game's feedback, in one place for the
-// Inspector: how long a used card stays on show before it takes effect, how a target blinks
+// Inspector: how long a used card, or a trap that has just taken effect, stays on show (and whether the
+// player's moves meanwhile go into a queue, Queue During Show), how a target blinks
 // while the pointer is on it, and the frames that tell what can be chosen. (The pictures of
 // the Souls are not here any more: there are five of them now and the deck builder shows them
 // too, so they are in the Soul Library asset, GameController.Souls.)
@@ -16,8 +17,12 @@ namespace UTCG.Presentation
         [Header("Card on show (before it takes effect)")]
         [Tooltip("Seconds a card the bot uses stays on show before it takes effect (0 = it takes effect at once)")]
         [Min(0f)] public float BotCardShowTime = 2f;
-        [Tooltip("Seconds a card the player uses stays on show before it takes effect; the player's next click ends the wait (0 = it takes effect at once)")]
+        [Tooltip("Seconds a card the player uses stays on show before it takes effect (0 = it takes effect at once)")]
         [Min(0f)] public float MyCardShowTime = 1.2f;
+        [Tooltip("Seconds a trap that has just taken effect stays on show face up, the player's and the bot's alike (0 = it is not shown). Putting a trap down is a card like any other: Bot / My Card Show Time")]
+        [Min(0f)] public float TrapShowTime = 2f;
+        [Tooltip("On: while a card of the player's is on show, or a trap of either side that has just taken effect, the player goes on playing and each move goes into a queue; once the show ends the moves are done in order, each card after its own whole show (the phase button too: the bot's turn begins once the queue is empty). The bot waits for a trap on show before its next move. Off: the player's next move ends the show at once (the card takes effect first), and the game goes on under a trap on show.")]
+        public bool QueueDuringShow = true;
 
         [Header("Target blink (only the target under the pointer)")]
         [Tooltip("Seconds the target takes to turn white")]

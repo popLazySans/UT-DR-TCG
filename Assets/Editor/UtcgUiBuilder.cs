@@ -16,6 +16,9 @@
 //
 //   Unity.exe -batchmode -projectPath <project> -executeMethod UTCG.EditorTools.UtcgUiBuilder.Rebuild -quit
 //
+// Menu: UTCG > Add Item Menu To Scene puts only the item menu (ItemMenuView) into the scene,
+// or makes it again, and leaves the rest of the scene as it is (batch mode: ...UtcgUiBuilder.AddItemMenu).
+//
 // The look is a pixel UI: one pixel font (UtcgPixelFontBuilder) in two sizes, square
 // frames two font pixels thick, pixel drawings for the cards. Everything sits on even
 // canvas units, so at 1600x900 every font pixel is exactly 2x2 screen pixels.
@@ -27,7 +30,8 @@
 //   centre  the board, as large as fits between the top bar and the hand, and the hand;
 //           beside the board the Killed zone (left) and the Actived zone (right) of each
 //           side, the bot's level with the top row and the player's with the bottom row.
-//           The zone viewer has the rectangle of the board and lies in front of it
+//           The zone viewer has the rectangle of the board and lies in front of it; the item
+//           menu is a smaller box in the middle of the board, also in front of it
 //   right   the LOG button, the card preview under it (the open log drawer lies in front
 //           of the preview, and the card that is being used in front of both), the hint,
 //           the Soul bar (the player's Soul and the buttons of its skill), D and the phase
@@ -633,7 +637,12 @@ namespace UTCG.EditorTools
             ctrl.ActivedBot = PlaceZonePile(canvas, zonePrefab, "ActivedBot", ZoneKind.Actived, GameController.BOT_IDX);
             ctrl.KilledMe = PlaceZonePile(canvas, zonePrefab, "KilledMe", ZoneKind.Killed, GameController.ME);
             ctrl.ActivedMe = PlaceZonePile(canvas, zonePrefab, "ActivedMe", ZoneKind.Actived, GameController.ME);
+            ctrl.TrapBot = PlaceZonePile(canvas, zonePrefab, "TrapBot", ZoneKind.Trap, GameController.BOT_IDX);   // between the two Killed piles
+            ctrl.TrapMe = PlaceZonePile(canvas, zonePrefab, "TrapMe", ZoneKind.Trap, GameController.ME);
+            ctrl.ShopPile = BuildShopPile(canvas);                   // between the two Actived piles
             ctrl.ZoneViewer = BuildZoneViewer(canvas, cardPrefab);   // after the board: open, it lies in front of it
+            ctrl.ItemMenu = BuildItemMenu(canvas);                   // the same, in the middle of the board
+            ctrl.Shop = BuildShop(canvas);                           // the same
             ctrl.Preview = BuildPreview(canvas);
             ctrl.HintText = BuildHint(canvas);
             ctrl.Hand = BuildHand(canvas, cardPrefab);
@@ -757,10 +766,10 @@ namespace UTCG.EditorTools
             UiFactory.VStack(root, DeckGap, 0, true, false, true, true);
 
             Color owner = mine ? UiTheme.Me : UiTheme.Bot;
-            // the bot's piles run deck, item deck, boss from the top; the player's mirror that
+            // the bot's piles run deck, bag (item deck without the shop), boss from the top; the player's mirror that
             if (mine) v.Boss = PlaceDeckBlock(prefab, root.transform, "Boss", "❓", "BOSS", owner, false);
             v.Deck = PlaceDeckBlock(prefab, root.transform, "Deck", "🃏", "เด็คหลัก", owner, true);
-            v.ItemDeck = PlaceDeckBlock(prefab, root.transform, "ItemDeck", "🎒", "ไอเทมเด็ค", owner, true);
+            v.ItemDeck = PlaceDeckBlock(prefab, root.transform, "ItemDeck", "🎒", PlayerDecksView.BagTitle, owner, true);
             if (mine) v.Deck.transform.SetAsLastSibling();
             else v.Boss = PlaceDeckBlock(prefab, root.transform, "Boss", "❓", "BOSS", owner, false);
             return v;
@@ -895,9 +904,11 @@ namespace UTCG.EditorTools
             pile.Player = player;
             // hung on the same point as the board, so a pile keeps its distance to it on every screen:
             // Killed left of the board and Actived right of it, the bot's level with the top row and
-            // the player's with the bottom row
-            float x = kind == ZoneKind.Killed ? BoardLeft - ZoneGap - ZoneWidth : BoardLeft + BoardWidth + ZoneGap;
+            // the player's with the bottom row; Trap under the bot's Killed pile and over the player's
+            bool left = kind == ZoneKind.Killed || kind == ZoneKind.Trap;
+            float x = left ? BoardLeft - ZoneGap - ZoneWidth : BoardLeft + BoardWidth + ZoneGap;
             float y = mine ? ContentTop + BoardHeight - ZoneHeight : ContentTop;
+            if (kind == ZoneKind.Trap) y += mine ? -(ZoneHeight + ZoneGap) : ZoneHeight + ZoneGap;
             var rt = (RectTransform)pile.transform;
             UiFactory.Place(rt, TopCentre, TopLeftCorner, new Vector2(x, -y), new Vector2(ZoneWidth, ZoneHeight));
             var label = pile.transform.Find("Card/Fill/Label").GetComponent<TextMeshProUGUI>();
@@ -958,6 +969,389 @@ namespace UTCG.EditorTools
 
             v.Panel.SetActive(false);
             return v;
+        }
+
+        // ---------- item menu: the items of the player's bag, words only, in the middle of the board ----------
+        private const float ItemMenuWidth = 468f;
+        private const float ItemMenuPadding = 16f;
+        private static int ItemMenuRows => Rules.Default.BagSize;   // one row per item: a full bag fits
+        private const float ItemMenuNoteHeight = 2 * Line;
+        private const float ItemMenuOptionHeight = 40f;
+        private const float ItemMenuHeartWidth = 32f;         // the heart and the space after it
+        private static float ItemMenuHeight => 2 * Frame + 2 * ItemMenuPadding + 40 + ItemMenuRows * Line + ItemMenuNoteHeight + ItemMenuOptionHeight + 3 * 8;
+
+        /// <summary>
+        /// The item menu (ItemMenuView), in the style of the menus of the games this is a fan work
+        /// of: a black box with a thick white frame, the items of the bag as a list of words with a
+        /// red heart in front of the line the cursor is on, and ใช้ / ข้อมูล / ทิ้ง at the bottom. No pictures.
+        /// </summary>
+        private static ItemMenuView BuildItemMenu(Transform parent)
+        {
+            var root = MenuBox("ItemMenu", parent, ItemMenuHeight, out var border, out var content);
+            var v = root.AddComponent<ItemMenuView>();
+            v.Border = border;
+            v.Panel = border.gameObject;
+            v.TitleText = MenuHeader(content, ItemText.Title + " 0/" + ItemMenuRows, out v.CloseButton);
+
+            // the list, and in its place the words of the picked item (ข้อมูล) or the line of an empty bag
+            var body = MenuBody(content, ItemMenuRows, out v.List, out v.EmptyText, ItemText.Empty, out v.InfoButton, out v.InfoText);
+            v.RowTemplate = BuildItemMenuLine("Row", v.List, "Pie", "", UiTheme.Text, 0f);   // nothing on the right: the name has the whole line
+            v.RowTemplate.gameObject.SetActive(false);   // the view makes a copy of it for each item
+
+            v.NoteText = MenuNote(content, ItemText.Rule);
+
+            // ใช้, ข้อมูล and ทิ้ง, side by side in the middle under the list
+            var options = MenuOptions(content);
+            v.UseOption = BuildItemMenuLine("Use", options, ItemText.UseLabel, null, UiTheme.Button);
+            v.InfoOption = BuildItemMenuLine("InfoOption", options, ItemText.InfoLabel, null, UiTheme.Button);
+            v.DropOption = BuildItemMenuLine("Drop", options, ItemText.DropLabel, null, UiTheme.Button);
+            v.UseOption.Heart.enabled = true;   // the sample: the cursor on ใช้
+
+            v.Panel.SetActive(false);
+            return v;
+        }
+
+        // ---------- shop: what the shop of the current Field card sells, words only, in the middle of the board ----------
+        private static int ShopRows => Rules.Default.ShopSize;
+        private const float ShopPriceWidth = 96f;   // "4 G", and บอทซื้อ / คุณซื้อ once sold
+        private static float ShopHeight => 2 * Frame + 2 * ItemMenuPadding + 40 + Line + ShopRows * Line + ItemMenuNoteHeight + ItemMenuOptionHeight + 4 * 8;
+
+        /// <summary>
+        /// The shop (ShopView), in the style of the item menu: a black box with a thick white frame,
+        /// the player's G and room in the bag under the title, the items on sale as a list of words
+        /// with their price on the right and a red heart in front of the line the cursor is on, and
+        /// ซื้อ / ข้อมูล at the bottom. No pictures.
+        /// </summary>
+        private static ShopView BuildShop(Transform parent)
+        {
+            var root = MenuBox("Shop", parent, ShopHeight, out var border, out var content);
+            var v = root.AddComponent<ShopView>();
+            v.Border = border;
+            v.Panel = border.gameObject;
+            v.TitleText = MenuHeader(content, ItemText.ShopTitle, out v.CloseButton);
+            v.GoldText = UiFactory.Text("Gold", content, "มี " + ColorTag(UiTheme.Gold) + "0 G</color> · กระเป๋า 0/" + ItemMenuRows, F1, UiTheme.Text,
+                TextAlignmentOptions.Left, FontStyles.Normal, false);
+            UiFactory.Size(v.GoldText.gameObject, prefH: Line, minH: Line, flexH: 0);
+
+            var body = MenuBody(content, ShopRows, out v.List, out v.EmptyText, ItemText.ShopEmpty, out v.InfoButton, out v.InfoText);
+            v.RowTemplate = BuildItemMenuLine("Row", v.List, "Dog Bone", "1 G", UiTheme.Text, ShopPriceWidth);
+            v.RowTemplate.gameObject.SetActive(false);   // the view makes a copy of it for each item on sale
+
+            v.NoteText = MenuNote(content, ItemText.ShopRule);
+
+            var options = MenuOptions(content);
+            v.BuyOption = BuildItemMenuLine("Buy", options, ItemText.BuyLabel, null, UiTheme.Button);
+            v.InfoOption = BuildItemMenuLine("InfoOption", options, ItemText.InfoLabel, null, UiTheme.Button);
+            v.BuyOption.Heart.enabled = true;   // the sample: the cursor on ซื้อ
+
+            v.Panel.SetActive(false);
+            return v;
+        }
+
+        /// <summary>
+        /// The root of a box in front of the board (the item menu, the shop): centred on the board,
+        /// and after it in the canvas, so that open it lies in front. The root stays active; the box
+        /// with the white frame is what the view shows and hides. Content is a column with the padding.
+        /// </summary>
+        private static GameObject MenuBox(string name, Transform parent, float height, out Image border, out Transform content)
+        {
+            var root = UiFactory.Node(name, parent);
+            float x = BoardLeft + Mathf.Floor((BoardWidth - ItemMenuWidth) * 0.25f) * 2f;
+            float y = ContentTop + Mathf.Floor((BoardHeight - height) * 0.25f) * 2f;
+            UiFactory.Place(UiFactory.Rect(root), TopCentre, TopLeftCorner, new Vector2(x, -y), new Vector2(ItemMenuWidth, height));
+            content = UiFactory.Framed("Panel", root.transform, UiTheme.Text, UiTheme.Bg, Frame, out border, out var fill);
+            UiFactory.Stretch(border.rectTransform);
+            fill.raycastTarget = true;   // a click on the box must not reach the board under it
+            UiFactory.VStack(content.gameObject, 8, (int)ItemMenuPadding, true, false, true, true);
+            return root;
+        }
+
+        /// <summary>The title of a box and its close button (ปิด).</summary>
+        private static TextMeshProUGUI MenuHeader(Transform content, string title, out Button close)
+        {
+            var head = UiFactory.Node("Header", content);
+            UiFactory.HStack(head, 8, 0, false, false, true, true, TextAnchor.MiddleLeft);
+            UiFactory.Size(head, prefH: 40, minH: 40, flexH: 0);
+            var t = UiFactory.Text("Title", head.transform, title, F1, UiTheme.Text, TextAlignmentOptions.Left, FontStyles.Normal, false);
+            UiFactory.Size(t.gameObject, flexW: 1, minW: 0, prefH: 40);
+            close = UiFactory.Button("CloseButton", head.transform, "ปิด").Button;
+            return t;
+        }
+
+        /// <summary>
+        /// The part of a box that holds the list (rows lines high) and, in its place, the line of an
+        /// empty list or the words of the picked item (ข้อมูล; a click on them brings the list back).
+        /// Returns the body; the caller puts the row template into the list.
+        /// </summary>
+        private static Transform MenuBody(Transform content, int rows, out RectTransform list, out TextMeshProUGUI empty, string emptyText,
+            out Button infoButton, out TextMeshProUGUI infoText)
+        {
+            var body = UiFactory.Node("Body", content);
+            UiFactory.Size(body, prefH: rows * Line, minH: rows * Line, flexH: 0);
+            var listGo = UiFactory.Node("List", body.transform);
+            UiFactory.Stretch(UiFactory.Rect(listGo));
+            UiFactory.VStack(listGo, 0, 0, true, false, true, true);
+            list = UiFactory.Rect(listGo);
+            empty = UiFactory.Text("Empty", body.transform, emptyText, F1, UiTheme.Muted, TextAlignmentOptions.Center, FontStyles.Normal, true);
+            UiFactory.Stretch(empty.rectTransform);
+            empty.gameObject.SetActive(false);
+            var info = UiFactory.Panel("Info", body.transform, new Color(0, 0, 0, 0), true);
+            UiFactory.Stretch(info.rectTransform);
+            infoButton = info.gameObject.AddComponent<Button>();
+            infoButton.targetGraphic = info;
+            infoButton.transition = Selectable.Transition.None;
+            infoText = UiFactory.Text("Text", info.transform, "* \"Pie\" - ฟื้นฟู HP ของ Soul จนเต็ม", F1, UiTheme.Text, TextAlignmentOptions.TopLeft, FontStyles.Normal, true);
+            UiFactory.Stretch(infoText.rectTransform);
+            info.gameObject.SetActive(false);
+            return body.transform;
+        }
+
+        /// <summary>The line under the list of a box: two lines high, wrapped.</summary>
+        private static TextMeshProUGUI MenuNote(Transform content, string sample)
+        {
+            var t = UiFactory.Text("Note", content, sample, F1, UiTheme.Muted, TextAlignmentOptions.TopLeft, FontStyles.Normal, true);
+            UiFactory.Size(t.gameObject, prefH: ItemMenuNoteHeight, minH: ItemMenuNoteHeight, flexH: 0);
+            return t;
+        }
+
+        /// <summary>The row of words at the bottom of a box, side by side in the middle.</summary>
+        private static Transform MenuOptions(Transform content)
+        {
+            var options = UiFactory.Node("Options", content);
+            UiFactory.HStack(options, 48, 0, false, false, true, true, TextAnchor.MiddleCenter);
+            UiFactory.Size(options, prefH: ItemMenuOptionHeight, minH: ItemMenuOptionHeight, flexH: 0);
+            return options.transform;
+        }
+
+        // ---------- the SHOP block beside the board, between the two Actived piles ----------
+        private const float ShopPileHeight = 192f;   // the bot's G 32, SHOP 28, the number 44, ชิ้น 32, your G 32, 2 between them, 4 around them and the frame (4)
+
+        /// <summary>
+        /// The SHOP block (ShopPileView): a pile-like button as wide as the zone piles, halfway
+        /// between the two Actived piles on the right of the board. The G of the bot on top, SHOP and
+        /// the number of items still on sale in the middle, the player's G at the bottom.
+        /// </summary>
+        private static ShopPileView BuildShopPile(Transform parent)
+        {
+            var root = UiFactory.Node("ShopPile", parent);
+            float x = BoardLeft + BoardWidth + ZoneGap;
+            float y = ContentTop + Mathf.Floor((BoardHeight - ShopPileHeight) * 0.25f) * 2f;
+            UiFactory.Place(UiFactory.Rect(root), TopCentre, TopLeftCorner, new Vector2(x, -y), new Vector2(ZoneWidth, ShopPileHeight));
+            var v = root.AddComponent<ShopPileView>();
+            v.Tooltip = root.AddComponent<TooltipTrigger>();
+
+            var content = UiFactory.Framed("Card", root.transform, UiTheme.LineStrong, UiTheme.Panel2, Frame, out var border, out var fill);
+            UiFactory.Stretch(border.rectTransform);
+            fill.raycastTarget = true;
+            v.Button = root.AddComponent<Button>();
+            v.Button.targetGraphic = fill;
+            v.Button.transition = Selectable.Transition.None;
+            v.Skin = UiFactory.Skin(v.Button, UiTheme.LineStrong, UiTheme.ButtonLit, border);
+
+            UiFactory.VStack(content.gameObject, 2, 4, true, false, true, true, TextAnchor.MiddleCenter);
+            v.BotGoldText = UiFactory.Text("BotGold", content, ItemText.GoldLine(GameController.Names[GameController.BOT_IDX], 0), F1, UiTheme.Bot,
+                TextAlignmentOptions.Center, FontStyles.Normal, false);
+            UiFactory.Size(v.BotGoldText.gameObject, prefH: Line);
+            var label = UiFactory.Text("Label", content, "SHOP", F1, UiTheme.Gold, TextAlignmentOptions.Capline, FontStyles.Normal, false);
+            UiFactory.Size(label.gameObject, prefH: 28);
+            v.CountText = UiFactory.Text("Count", content, "5", F2, UiTheme.Text, TextAlignmentOptions.Capline, FontStyles.Normal, false);
+            UiFactory.Size(v.CountText.gameObject, prefH: 44);
+            var unit = UiFactory.Text("Unit", content, "ชิ้น", F1, UiTheme.Muted, TextAlignmentOptions.Center, FontStyles.Normal, false);
+            UiFactory.Size(unit.gameObject, prefH: Line);
+            v.MyGoldText = UiFactory.Text("MyGold", content, ItemText.GoldLine(GameController.Names[GameController.ME], 0), F1, UiTheme.Me,
+                TextAlignmentOptions.Center, FontStyles.Normal, false);
+            UiFactory.Size(v.MyGoldText.gameObject, prefH: Line);
+
+            // what is bought floats up in the gaps beside the block: the bot's between its Actived pile
+            // and the block, the player's between the block and theirs. Two lines high, for a long name;
+            // it starts low enough to rise BoughtRise and still end inside its gap
+            float above = y - (ContentTop + ZoneHeight);
+            float below = (ContentTop + BoardHeight - ZoneHeight) - (y + ShopPileHeight);
+            float start = Mathf.Max(0f, Mathf.Floor((Mathf.Min(above, below) - BoughtHeight - v.BoughtRise) * 0.5f) * 2f);
+            v.BotBoughtText = BuildBoughtText("BotBought", root.transform, new Vector2(0.5f, 1f), start, UiTheme.Bot);
+            v.MyBoughtText = BuildBoughtText("MyBought", root.transform, new Vector2(0.5f, 0f), start - below, UiTheme.Me);
+            return v;
+        }
+
+        private const float BoughtHeight = 2 * Line;   // "+Pie" on one line; a long name breaks into two
+
+        /// <summary>
+        /// One of the two "+Pie" texts of the SHOP block: hidden, at the bottom of its gap, as wide as
+        /// the column between the board and the card preview. y: from the edge of the block it hangs on
+        /// (anchor) to the bottom of the text.
+        /// </summary>
+        private static TextMeshProUGUI BuildBoughtText(string name, Transform block, Vector2 anchor, float y, Color colour)
+        {
+            var t = UiFactory.Text(name, block, ItemText.BoughtFloat("Dog Bone"), F1, colour, TextAlignmentOptions.Center, FontStyles.Normal, false);
+            t.textWrappingMode = TextWrappingModes.Normal;
+            t.overflowMode = TextOverflowModes.Overflow;
+            t.raycastTarget = false;
+            UiFactory.Place(t.rectTransform, anchor, new Vector2(0.5f, 0f), new Vector2(0f, y), new Vector2(ZoneWidth + 2 * ZoneGap - 4f, BoughtHeight));
+            t.enabled = false;
+            return t;
+        }
+
+        /// <summary>
+        /// One line of the item menu or the shop (ItemMenuLine): the heart, the words and, for an
+        /// item, what stands on its right (the price in the shop; nothing in the item menu, count "").
+        /// Without a count (null) the line is as wide as its words (an option).
+        /// </summary>
+        private static ItemMenuLine BuildItemMenuLine(string name, Transform parent, string label, string count, Color colour, float countWidth = 64f)
+        {
+            // a clear image takes the clicks: the line has no frame or fill of its own
+            var hit = UiFactory.Panel(name, parent, new Color(0, 0, 0, 0), true);
+            var line = hit.gameObject.AddComponent<ItemMenuLine>();
+            line.Button = hit.gameObject.AddComponent<Button>();
+            line.Button.targetGraphic = hit;
+            line.Button.transition = Selectable.Transition.None;
+            line.Hover = hit.gameObject.AddComponent<HoverArea>();
+            UiFactory.HStack(hit.gameObject, 0, 0, false, true, true, true, TextAnchor.MiddleLeft);
+
+            line.Heart = UiFactory.Text("Heart", hit.transform, ItemText.Heart, F1, UiTheme.Soul, TextAlignmentOptions.Left, FontStyles.Normal, false);
+            UiFactory.Size(line.Heart.gameObject, prefW: ItemMenuHeartWidth, minW: ItemMenuHeartWidth);
+            line.Heart.enabled = false;
+            line.Label = UiFactory.Text("Label", hit.transform, label, F1, colour, TextAlignmentOptions.Left, FontStyles.Normal, false);
+            if (count != null)
+            {
+                line.Label.overflowMode = TextOverflowModes.Ellipsis;
+                UiFactory.Size(line.Label.gameObject, flexW: 1, minW: 0);
+                line.Count = UiFactory.Text("Count", hit.transform, count, F1, colour, TextAlignmentOptions.Right, FontStyles.Normal, false);
+                UiFactory.Size(line.Count.gameObject, prefW: countWidth, minW: countWidth);
+                UiFactory.Size(hit.gameObject, prefH: Line, minH: Line, flexH: 0);
+            }
+            else
+            {
+                float width = ItemMenuHeartWidth + UiFactory.Even(line.Label.GetPreferredValues(label).x) + 8;
+                UiFactory.Size(line.Label.gameObject, prefW: width - ItemMenuHeartWidth, minW: width - ItemMenuHeartWidth);
+                UiFactory.Size(hit.gameObject, prefW: width, minW: width, prefH: ItemMenuOptionHeight, minH: ItemMenuOptionHeight);
+            }
+            return line;
+        }
+
+        /// <summary>
+        /// Puts the item shop into the Game scene as it is, without rebuilding the rest of its UI:
+        /// the item menu (the bag), the shop window and the SHOP block beside the board are made
+        /// again (old ones are replaced) and given to the controller, and the item deck blocks of
+        /// both players are named กระเป๋า. Everything else in the scene stays as it was.
+        /// </summary>
+        [MenuItem("UTCG/Add Item Shop To Scene")]
+        public static void AddItemShopMenu()
+        {
+            if (EditorApplication.isPlayingOrWillChangePlaymode)
+            {
+                EditorUtility.DisplayDialog("UTCG", "Leave Play mode first.", "OK");
+                return;
+            }
+            if (!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;
+            AddItemShop();
+        }
+
+        /// <summary>The batch-mode form of the menu item: -executeMethod UTCG.EditorTools.UtcgUiBuilder.AddItemShop</summary>
+        public static void AddItemShop()
+        {
+            var scene = EditorSceneManager.OpenScene(ScenePath, OpenSceneMode.Single);
+            UiFactory.Font = EnsureFont();
+            var ctrl = Object.FindFirstObjectByType<GameController>(FindObjectsInactive.Include);
+            Transform canvas = null;
+            foreach (var root in scene.GetRootGameObjects())
+                if (root.GetComponent<Canvas>() != null) { canvas = root.transform; break; }
+            if (ctrl == null || canvas == null)
+            {
+                Debug.LogError("UTCG: " + ScenePath + " has no GameController or no Canvas. Use UTCG > Rebuild UI In Scene instead.");
+                return;
+            }
+            foreach (var name in new[] { "ItemMenu", "Shop", "ShopPile" })
+            {
+                var old = canvas.Find(name);
+                if (old != null) Object.DestroyImmediate(old.gameObject);
+            }
+
+            // the SHOP block with the piles beside the board, the two boxes in front of the board after the zone viewer
+            var pile = BuildShopPile(canvas);
+            var actived = canvas.Find("ActivedMe");
+            if (actived != null) pile.transform.SetSiblingIndex(actived.GetSiblingIndex() + 1);
+            var menu = BuildItemMenu(canvas);
+            var viewer = canvas.Find("ZoneViewer");
+            if (viewer != null) menu.transform.SetSiblingIndex(viewer.GetSiblingIndex() + 1);
+            var shop = BuildShop(canvas);
+            shop.transform.SetSiblingIndex(menu.transform.GetSiblingIndex() + 1);
+            foreach (var go in new[] { pile.gameObject, menu.gameObject, shop.gameObject }) UiFactory.SetLayerRecursively(go, UiLayer);
+
+            foreach (var decks in new[] { ctrl.DecksMe, ctrl.DecksBot })
+            {
+                if (decks == null || decks.ItemDeck == null || decks.ItemDeck.TitleText == null) continue;
+                decks.ItemDeck.TitleText.text = PlayerDecksView.BagTitle;
+                EditorUtility.SetDirty(decks.ItemDeck.TitleText);
+                PrefabUtility.RecordPrefabInstancePropertyModifications(decks.ItemDeck.TitleText);
+            }
+
+            ctrl.ItemMenu = menu;
+            ctrl.Shop = shop;
+            ctrl.ShopPile = pile;
+            EditorUtility.SetDirty(ctrl);
+            EditorSceneManager.MarkSceneDirty(scene);
+            EditorSceneManager.SaveScene(scene, ScenePath);
+            AssetDatabase.SaveAssets();
+            Debug.Log("UTCG: item shop added to " + ScenePath);
+        }
+
+        /// <summary>
+        /// Puts the two TRAP piles (TRAPS.md: how many traps each side has face down) into the Game
+        /// scene as it is, without rebuilding the rest of its UI: zone pile prefab instances between
+        /// the two Killed piles, left of the board (old ones are replaced), given to the controller.
+        /// Everything else in the scene stays as it was.
+        /// </summary>
+        [MenuItem("UTCG/Add Trap Piles To Scene")]
+        public static void AddTrapPilesMenu()
+        {
+            if (EditorApplication.isPlayingOrWillChangePlaymode)
+            {
+                EditorUtility.DisplayDialog("UTCG", "Leave Play mode first.", "OK");
+                return;
+            }
+            if (!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;
+            AddTrapPiles();
+        }
+
+        /// <summary>The batch-mode form of the menu item: -executeMethod UTCG.EditorTools.UtcgUiBuilder.AddTrapPiles</summary>
+        public static void AddTrapPiles()
+        {
+            var scene = EditorSceneManager.OpenScene(ScenePath, OpenSceneMode.Single);
+            UiFactory.Font = EnsureFont();
+            var ctrl = Object.FindFirstObjectByType<GameController>(FindObjectsInactive.Include);
+            Transform canvas = null;
+            foreach (var root in scene.GetRootGameObjects())
+                if (root.GetComponent<Canvas>() != null) { canvas = root.transform; break; }
+            var prefab = AssetDatabase.LoadAssetAtPath<ZonePileView>(PrefabDir + "/ZonePile.prefab");
+            if (ctrl == null || canvas == null || prefab == null)
+            {
+                Debug.LogError("UTCG: " + ScenePath + " has no GameController or no Canvas, or there is no ZonePile prefab. Use UTCG > Rebuild UI In Scene instead.");
+                return;
+            }
+            foreach (var name in new[] { "TrapBot", "TrapMe" })
+            {
+                var old = canvas.Find(name);
+                if (old != null) Object.DestroyImmediate(old.gameObject);
+            }
+
+            // with the other piles beside the board: after the player's Actived pile, so the zone viewer stays in front of them
+            var bot = PlaceZonePile(canvas, prefab, "TrapBot", ZoneKind.Trap, GameController.BOT_IDX);
+            var me = PlaceZonePile(canvas, prefab, "TrapMe", ZoneKind.Trap, GameController.ME);
+            var actived = canvas.Find("ActivedMe");
+            if (actived != null)
+            {
+                bot.transform.SetSiblingIndex(actived.GetSiblingIndex() + 1);
+                me.transform.SetSiblingIndex(bot.transform.GetSiblingIndex() + 1);
+            }
+            foreach (var pile in new[] { bot, me }) UiFactory.SetLayerRecursively(pile.gameObject, UiLayer);
+
+            ctrl.TrapBot = bot;
+            ctrl.TrapMe = me;
+            EditorUtility.SetDirty(ctrl);
+            EditorSceneManager.MarkSceneDirty(scene);
+            EditorSceneManager.SaveScene(scene, ScenePath);
+            AssetDatabase.SaveAssets();
+            Debug.Log("UTCG: trap piles added to " + ScenePath);
         }
 
         // ---------- card preview: the selected / pointed-at card in full, on the right edge under the LOG button ----------

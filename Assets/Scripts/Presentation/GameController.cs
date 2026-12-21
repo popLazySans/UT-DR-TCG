@@ -29,7 +29,11 @@
 // out of the hand, cost paid), stays on show in the PlayedCard view with its target or cell
 // marked on the board, and only then resolves (GameEngine.Resolve). How long a card stays on
 // show is set in the GameFeelConfig next to this component (Bot Card Show Time / My Card Show
-// Time); the player's own card also ends its show with the player's next click.
+// Time). A show is never cut short: while the player's own card is on show, or a trap that has
+// just taken effect, the player goes on playing and each move goes into a queue that is done in
+// order once the show ends (a card of the queue is put on show in its turn), the end of the turn
+// included, and the bot waits for the trap (Queue During Show, on by default: ShowHoldsGame);
+// with it off, the player's next click ends the show of a card.
 //
 // Keywords (CardKeyword.cs) the player meets here: a card with Fast can be used in the Fight
 // phase as well; a monster or boss with Show off whose effect needs a target takes two clicks,
@@ -40,6 +44,16 @@
 // to take in a box, after the cell is picked and before the card is used; the box can be
 // cancelled. A unit shows the ATK it has right now, and one that may not attack right now
 // (Migospel alone) can still be moved: the hint says why it does not attack.
+//
+// Items (Rules.ItemShop, on by default): no deck holds items. Killing an enemy monster gives G;
+// the SHOP block beside the board (ShopPileView) opens the shop (ShopView) of the current Field
+// card in front of the board, where the player buys in their own turn into their bag. A click on
+// the bag (the pile where the item deck was) opens the item menu (ItemMenuView): the items of the
+// bag by name, without pictures, and ใช้ / ข้อมูล / ทิ้ง at the bottom. One item a turn can be
+// used, in the Act phase, free of D; an item that needs a target closes the menu and waits for
+// the target on the board (SelectionKind.Item). The turn an item is used in has no Fight phase:
+// the phase button ends the turn. Like the zone viewer, both boxes can be opened at any time to
+// look; one box at a time lies in front of the board.
 using System.Collections;
 using TMPro;
 using UnityEngine;
@@ -99,8 +113,21 @@ namespace UTCG.Presentation
         public ZonePileView ActivedBot;
         public ZonePileView KilledMe;
         public ZonePileView ActivedMe;
+        [Tooltip("The Trap zone of each side (TRAPS.md), the TRAP piles between the two Killed piles: how many traps lie face down. " +
+                 "The player's own: the pointer names them, a click shows them. The bot's: only how many. Empty in a scene from before " +
+                 "(UTCG > Add Trap Piles To Scene): the Actived pile names the traps then")]
+        [OptionalReference] public ZonePileView TrapBot;
+        [OptionalReference] public ZonePileView TrapMe;
         [Tooltip("Every card of the zone that was clicked, in front of the board")]
         public ZoneViewerView ZoneViewer;
+        [Tooltip("The item menu: the items of the player's bag, words only, picked and used or dropped from it (Rules.ItemShop). " +
+                 "Opened by a click on the player's bag")]
+        public ItemMenuView ItemMenu;
+        [Tooltip("The shop: what the shop of the current Field card sells, words only, bought from it (Rules.ItemShop). " +
+                 "Opened by a click on the SHOP block")]
+        public ShopView Shop;
+        [Tooltip("The SHOP block beside the board: the items still on sale and the G of both players; a click opens the shop")]
+        public ShopPileView ShopPile;
         public CardPreviewView Preview;
         [Tooltip("The card that is being used, on show until it takes effect")]
         public PlayedCardView PlayedCard;
@@ -130,6 +157,11 @@ namespace UTCG.Presentation
         /// <summary>The player that zone belongs to (ZoneText.NoPlayer for the Field zone).</summary>
         public int OpenZonePlayer => _zonePlayer;
 
+        /// <summary>Is the item menu open?</summary>
+        public bool IsItemMenuOpen => _itemMenu;
+        /// <summary>Is the shop open?</summary>
+        public bool IsShopOpen => _shop;
+
         private SoulStep _soulStep;
         private int _soulDiscard;            // iid of the hand card to throw away
         private (int r, int c)? _soulWalk;   // the cell picked to walk to
@@ -140,6 +172,7 @@ namespace UTCG.Presentation
         private bool _hintErr;
         private Coroutine _botTimer;
         private Coroutine _myShow;   // runs while a card of the player's is on show
+        private bool _myShowing;     // the same, set before the show draws the game for the first time (inside StartCoroutine)
         private bool _botBusy;
         private int _botSteps;
         private bool _rulesOpen;
@@ -148,11 +181,18 @@ namespace UTCG.Presentation
         private ZoneKind _zone;           // the zone the viewer shows; None = closed
         private int _zonePlayer;          // whose it is (ZoneText.NoPlayer for the Field zone)
         private bool _zoneRewind;         // another zone than before: the viewer starts at its top
+        private bool _itemMenu;           // the item menu is open
+        private bool _itemMenuReset;      // opened just now: the first item is picked
+        private bool _shop;               // the shop is open
+        private bool _shopReset;          // opened just now: the first item that can be bought is picked
         private ZonePileView[] _piles;
         // traps that have just taken effect (TrapSprung events): on show face up, one after the other
         private readonly System.Collections.Generic.List<GameEvent> _sprung = new System.Collections.Generic.List<GameEvent>();
         private GameEvent _shownTrap;     // the one on show right now
         private Coroutine _trapShow;
+        private bool _trapShowing;        // ShowSprungTraps is running (its Coroutine may be set after it has ended already)
+        // what the bot has just bought from the shop, while its name floats up and the bot waits (null: nothing)
+        private ShopSlot _shownBuy;
 
         // ---------- setup ----------
         private void Start()
@@ -194,13 +234,20 @@ namespace UTCG.Presentation
             Field.ZoneClicked += () => ToggleZone(ZoneKind.Field, ZoneText.NoPlayer);
             ZoneViewer.CloseClicked += CloseZone;
             ZoneViewer.HoverChanged += RenderPreview;
+            ItemMenu.CloseClicked += CloseItemMenu;
+            ItemMenu.UseClicked += OnItemUse;
+            ItemMenu.DropClicked += OnItemDrop;
+            Shop.CloseClicked += CloseShop;
+            Shop.BuyClicked += OnBuy;
+            ShopPile.Clicked += ToggleShop;
             NewGame();
         }
 
         private bool HasAllViews()
         {
             return TopBar != null && DecksBot != null && DecksMe != null && Field != null && Board != null && Preview != null && PlayedCard != null
-                && KilledBot != null && ActivedBot != null && KilledMe != null && ActivedMe != null && ZoneViewer != null
+                && KilledBot != null && ActivedBot != null && KilledMe != null && ActivedMe != null && ZoneViewer != null && ItemMenu != null
+                && Shop != null && ShopPile != null
                 && HintText != null && Hand != null && SoulBar != null && TurnPanel != null && Log != null && Overlay != null;
         }
 
@@ -257,7 +304,9 @@ namespace UTCG.Presentation
             if (_botTimer != null) { StopCoroutine(_botTimer); _botTimer = null; }
             if (_myShow != null) { StopCoroutine(_myShow); _myShow = null; }
             if (_trapShow != null) { StopCoroutine(_trapShow); _trapShow = null; }
-            _sprung.Clear(); _shownTrap = null;
+            _myShowing = false; _trapShowing = false; _queue.Clear();
+            _sprung.Clear(); _shownTrap = null; _shownBuy = null;
+            if (ShopPile != null) ShopPile.HideBought();
             _botBusy = false; _botSteps = 0;
             var options = new GameOptions { Names = Names, Seed = Seed == 0 ? (uint?)null : Seed, Cards = Cards.CreateDatabase(), Decks = DeckList.Create(StarterDeckNow) };
             string deckNote = MyDeck(out var myDeck, out var mySoul);
@@ -275,6 +324,7 @@ namespace UTCG.Presentation
             _bot = new BotPlayer(State.Seed);
             _sel = Selection.None; ClearSoulStep(); SetHint("");
             _zone = ZoneKind.None;
+            _itemMenu = false;
             _rulesOpen = false; _choiceOpen = false;
             Overlay.Hide();
             Render();
@@ -361,18 +411,158 @@ namespace UTCG.Presentation
         /// <summary>
         /// One action of the player. A card (summon, boss summon, play) is announced and stays on
         /// show for Feel.MyCardShowTime before it takes effect; everything else happens at once.
+        /// While a show holds the game (ShowHoldsGame, Feel.QueueDuringShow) the action goes into the
+        /// queue instead and is done in its turn once the show ends (true: it is in the queue; false:
+        /// it may not be queued, the hint says why).
         /// </summary>
         public bool DoAction(GameAction a)
         {
+            if (Feel.QueueDuringShow && (ShowHoldsGame || _queue.Count > 0)) return Enqueue(a);
+            _queue.Clear();   // Queue During Show turned off during a game: what waited is dropped
             FinishShow();
+            return Execute(a, false);
+        }
+
+        // the action itself; fromQueue: it was waiting in the queue, and what the player is picking
+        // right now (the selection, its hint) is theirs, not this action's
+        private bool Execute(GameAction a, bool fromQueue)
+        {
             bool show = Feel.MyCardShowTime > 0f && GameEngine.UsesCard(a);
             var res = show ? GameEngine.Announce(State, a) : GameEngine.Apply(State, a);
-            if (!res.Ok) { SetHint(res.Reason, true); Render(); return false; }
-            SetHint(""); _sel = Selection.None; ClearSoulStep();
-            if (show) { _myShow = StartCoroutine(ShowMyCard()); return true; }
+            if (!res.Ok) { SetHint(fromQueue ? QueueDroppedPrefix + res.Reason : res.Reason, true); Render(); return false; }
+            // what the player picks meanwhile is kept, unless the move of the queue changed the phase or ended the turn
+            if (!fromQueue || ChangesPhase(a)) { SetHint(""); _sel = Selection.None; ClearSoulStep(); }
+            if (show) { _myShowing = true; _myShow = StartCoroutine(ShowMyCard()); return true; }
             Render();
             ScheduleBot();
             return true;
+        }
+
+        // ---------- the queue: what the player does while a show holds the game ----------
+        // (Feel.QueueDuringShow) The player goes on playing while a card is on show; each move goes into
+        // the queue and is done in order once the show ends: a card is put on show in its turn and takes
+        // effect after its whole show, then the next one. What the player sees while picking is the
+        // board as it is, without the effects of the cards still waiting: what can no longer be done
+        // when its turn comes is dropped, and the hint says why (QueueDroppedPrefix). A card in the
+        // queue has left the hand on screen and its D is counted as spent (QueuedCost); a cell a monster
+        // waits to land on cannot be picked again (IsReserved). After a move that changes the phase or
+        // ends the turn nothing more is queued: the next turn begins once the queue is empty.
+        private readonly System.Collections.Generic.List<GameAction> _queue = new System.Collections.Generic.List<GameAction>();
+
+        /// <summary>The actions waiting in the queue, in order.</summary>
+        public System.Collections.Generic.IReadOnlyList<GameAction> Queued => _queue;
+
+        /// <summary>
+        /// A show holds the game (Feel.QueueDuringShow): a card of the player's is on show before it takes
+        /// effect, or a trap of either side that has just taken effect is on show face up. Until it ends the
+        /// player's moves go into the queue and the bot waits for the trap.
+        /// </summary>
+        public bool ShowHoldsGame => Feel != null && Feel.QueueDuringShow && (_myShowing || _trapShowing);
+
+        /// <summary>The hint when the player tries to queue something after the queue has changed the phase or ended the turn.</summary>
+        public const string ShowWaitReason = "รอให้การ์ดที่กำลังแสดงจบก่อน";
+        /// <summary>The hint when the same move is in the queue already.</summary>
+        public const string AlreadyQueuedReason = "อยู่ในคิวแล้ว";
+        /// <summary>In front of the reason when a move of the queue cannot be done any more once its turn comes.</summary>
+        public const string QueueDroppedPrefix = "ยกเลิกจากคิว: ";
+
+        private bool Enqueue(GameAction a)
+        {
+            string why = WhyCannotQueue(a);
+            if (why != null) { SetHint(why, true); Render(); return false; }
+            _queue.Add(a);
+            SetHint(QueuedHint(a)); _sel = Selection.None; ClearSoulStep();
+            Render();
+            return true;
+        }
+
+        // nothing after a move that changes the phase or ends the turn (it would be refused in the next phase
+        // or turn), and the same move only once
+        private string WhyCannotQueue(GameAction a)
+        {
+            foreach (var q in _queue)
+            {
+                if (ChangesPhase(q)) return ShowWaitReason;
+                if (q.Type == a.Type && q.Iid == a.Iid && q.Uid == a.Uid && q.Slot == a.Slot) return AlreadyQueuedReason;
+            }
+            return null;
+        }
+
+        private static bool ChangesPhase(GameAction a) => a.Type == ActionType.Draw || a.Type == ActionType.EndAct || a.Type == ActionType.EndTurn;
+
+        // the hint once a move is queued: said for what changes the phase (a card leaves the hand, a unit... is seen anyway)
+        private string QueuedHint(GameAction a)
+        {
+            switch (a.Type)
+            {
+                case ActionType.EndTurn: return "จบเทิร์นแล้ว: จะเป็นเทิร์นของ" + State.Players[BOT_IDX].Name + "\nเมื่อการ์ดที่กำลังแสดงจบ";
+                case ActionType.EndAct: return "จะเข้า Fight phase เมื่อการ์ดที่กำลังแสดงจบ";
+                case ActionType.Draw: return "จะจั่วเมื่อการ์ดที่กำลังแสดงจบ";
+                default: return "";
+            }
+        }
+
+        // the moves of the queue, in order, until one of them puts a card (or a trap) on show
+        private void RunQueue()
+        {
+            while (_queue.Count > 0 && !ShowHoldsGame)
+            {
+                if (!IsMyTurn) { _queue.Clear(); Render(); return; }
+                var a = _queue[0]; _queue.RemoveAt(0);
+                Execute(a, true);
+            }
+        }
+
+        /// <summary>D the cards of the queue will cost: spent already, as far as what the player sees is concerned.</summary>
+        private int QueuedCost()
+        {
+            int cost = 0;
+            var pl = State.Players[ME];
+            foreach (var q in _queue)
+            {
+                if (q.Type == ActionType.Summon || q.Type == ActionType.Play)
+                {
+                    var inst = pl.FindInHand(q.Iid);
+                    if (inst != null) cost += State.Cards[inst.Cid].Cost;
+                }
+                else if (q.Type == ActionType.SummonBoss) cost += State.Cards[pl.Boss.Inst.Cid].Cost;
+            }
+            return cost;
+        }
+
+        /// <summary>The player's D less what the cards of the queue will cost.</summary>
+        private int DLeft => State.Players[ME].D - QueuedCost();
+
+        // a card of the hand in the queue: it has left the hand on screen
+        private bool IsQueuedCard(CardInstance inst)
+        {
+            foreach (var q in _queue)
+                if ((q.Type == ActionType.Summon || q.Type == ActionType.Play) && q.Iid == inst.Iid) return true;
+            return false;
+        }
+
+        private bool BossQueued()
+        {
+            foreach (var q in _queue) if (q.Type == ActionType.SummonBoss) return true;
+            return false;
+        }
+
+        // a cell a monster of the player's waits to land on: the card on show, or one in the queue
+        private bool IsReserved(int r, int c)
+        {
+            var pc = State.Pending;
+            if (pc != null && pc.Player == ME && !pc.Action.IsUse && pc.Action.R == r && pc.Action.C == c) return true;
+            foreach (var q in _queue)
+                if ((q.Type == ActionType.Summon || q.Type == ActionType.SummonBoss) && q.R == r && q.C == c) return true;
+            return false;
+        }
+
+        // the cells a monster of the hand or the boss can be summoned on, as the player sees it
+        private System.Collections.Generic.List<(int r, int c)> FreePlaceCells()
+        {
+            var cells = GameEngine.PlaceCells(State, ME);
+            cells.RemoveAll(cell => IsReserved(cell.r, cell.c));
+            return cells;
         }
 
         // ---------- a used card: on show, then its effect ----------
@@ -391,8 +581,9 @@ namespace UTCG.Presentation
         private IEnumerator ShowMyCard()
         {
             yield return ShowPending(Feel.MyCardShowTime);
-            _myShow = null;
+            _myShow = null; _myShowing = false;
             ResolvePending();
+            RunQueue();   // what the player did meanwhile, in order
         }
 
         private void ResolvePending()
@@ -404,33 +595,40 @@ namespace UTCG.Presentation
         }
 
         /// <summary>
-        /// A card of the player's that is still on show takes effect now. Every input of the player
-        /// starts with this, so the show never makes the player wait. True when there was one.
+        /// With Feel.QueueDuringShow off: a card of the player's that is still on show takes effect
+        /// now. Every input of the player starts with this, so the show never makes the player wait.
+        /// True when there was one. With it on (the default) the show is never cut short: it does nothing.
         /// </summary>
         private bool FinishShow()
         {
-            if (_myShow == null) return false;
-            StopCoroutine(_myShow); _myShow = null;
+            if (_myShow == null || Feel.QueueDuringShow) return false;
+            StopCoroutine(_myShow); _myShow = null; _myShowing = false;
             ResolvePending();
             return true;
         }
 
         // ---------- a trap that takes effect: face up for a moment ----------
-        // Called while the events of the last action are still there. The show keeps nobody waiting:
-        // the game goes on under it, and a card that is used meanwhile takes its place.
+        // Called while the events of the last action are still there. With Feel.QueueDuringShow the
+        // show holds the game until it ends (ShowHoldsGame: the player's moves queue, the bot waits);
+        // without it, the show keeps nobody waiting: the game goes on under it, and a card that is
+        // used meanwhile takes its place.
         private void QueueSprungTraps()
         {
             foreach (var ev in State.Events)
                 if (ev.Type == GameEventType.TrapSprung) _sprung.Add(ev);
-            if (_sprung.Count > 0 && _trapShow == null && isActiveAndEnabled) _trapShow = StartCoroutine(ShowSprungTraps());
+            if (_sprung.Count == 0 || _trapShowing || !isActiveAndEnabled) return;
+            _trapShowing = true;
+            var run = StartCoroutine(ShowSprungTraps());
+            if (_trapShowing) _trapShow = run;   // a show that had nothing to show is over already
         }
 
         private IEnumerator ShowSprungTraps()
         {
+            bool waited = false;   // a trap was on show for a while
             while (_sprung.Count > 0)
             {
                 var ev = _sprung[0]; _sprung.RemoveAt(0);
-                float seconds = ev.Player == ME ? Feel.MyCardShowTime : Feel.BotCardShowTime;
+                float seconds = Feel.TrapShowTime;   // either side's trap: its own time (Game Feel Config)
                 if (seconds <= 0f || State.Pending != null) continue;
                 _shownTrap = ev;
                 PlayedCard.SetTimeLeft(1f);
@@ -438,22 +636,48 @@ namespace UTCG.Presentation
                 for (float left = seconds; left > 0f && State.Pending == null; left -= Time.deltaTime)
                 {
                     PlayedCard.SetTimeLeft(left / seconds);
+                    waited = true;
                     yield return null;
                 }
                 _shownTrap = null;
             }
             _trapShow = null;
-            if (State.Pending == null) RenderPlayedCard();
+            _trapShowing = false;
+            if (!waited) yield break;   // over at once, inside the Render that queued it: nothing to draw again
+            if (Feel.QueueDuringShow) { Render(); RunQueue(); }   // what the player did meanwhile, in order
+            else if (State.Pending == null) RenderPlayedCard();
         }
 
         /// <summary>The trap that is on show because it has just taken effect, or null. Card ID in Cid, its owner in Player.</summary>
         public GameEvent ShownTrap => _shownTrap;
 
+        // ---------- what the bot buys: floats up beside the SHOP block ----------
+        // The bot has bought the item in this place of the shop. Its name floats up above the SHOP
+        // block (ShopPileView, from the Bought event in Render) and the hint says it; the bot waits
+        // while it floats, so the player sees each thing bought before the bot moves on. The card
+        // preview is not used for it: that is where a card or item that is used comes up.
+        private IEnumerator ShowBought(ShopSlot slot, float seconds)
+        {
+            _shownBuy = slot;
+            Render();
+            for (float left = seconds; left > 0f; left -= Time.deltaTime) yield return null;
+            _shownBuy = null;
+        }
+
+        /// <summary>The place of the shop whose item the bot has just bought, while the bot waits for its name to float up; null otherwise.</summary>
+        public ShopSlot ShownBuy => _shownBuy;
+
+        /// <summary>The hint while the bot's purchase floats up: "บอทซื้อ Pie (4 G)", and the G it has left.</summary>
+        public static string ShownBuyHint(string who, string item, int price, int goldLeft) =>
+            who + "ซื้อ " + item + " (" + ItemText.Gold(price) + ")\n" + who + "เหลือ " + ItemText.Gold(goldLeft);
+
         private bool TakesInput()
         {
             FinishShow();
             if (!IsMyTurn) return false;
-            CloseZone();   // the player moves on: the board under the zone viewer is needed again
+            CloseZone();     // the player moves on: the board under the zone viewer is needed again
+            CloseItemMenu();   // and under the item menu
+            CloseShop();       // and under the shop
             return true;
         }
 
@@ -472,6 +696,7 @@ namespace UTCG.Presentation
             while (true)
             {
                 if (State.Winner.HasValue || State.Current != BOT_IDX) { _botBusy = false; _botTimer = null; Render(); yield break; }
+                while (ShowHoldsGame) yield return null;   // a trap on show (Feel.QueueDuringShow) is seen whole before the bot moves on
                 var a = ++_botSteps > BotStepCap ? null : _bot.Step(State);
                 ActionResult res;
                 if (a != null && Feel.BotCardShowTime > 0f && GameEngine.UsesCard(a))
@@ -490,6 +715,8 @@ namespace UTCG.Presentation
                     Debug.LogWarning("bot action failed, advancing phase: " + a + " — " + res.Reason);
                     GameEngine.Apply(State, BotPlayer.FallbackAction(State));
                 }
+                else if (a.Type == ActionType.Buy && Feel.BotCardShowTime > 0f && a.Slot >= 0 && a.Slot < State.Shop.Count)
+                    yield return ShowBought(State.Shop[a.Slot], ShopPile.BoughtTime);   // what it bought, before it goes on
                 Render();
                 if (State.Current == BOT_IDX && !State.Winner.HasValue) yield return new WaitForSeconds(BotDelay);
                 else { _botBusy = false; _botTimer = null; Render(); yield break; }
@@ -516,6 +743,12 @@ namespace UTCG.Presentation
             else if (_sel.Kind == SelectionKind.Boss)
             {
                 if (TrySummonClick(State.Cards[pl.Boss.Inst.Cid], r, c, u, (sr, sc, target, choice) => GameAction.SummonBoss(sr, sc, target, choice))) return;
+            }
+            else if (_sel.Kind == SelectionKind.Item)
+            {
+                // an item of the bag that waits for its target; any other click lets go of it
+                var item = MyItem(_sel.Iid);
+                if (item != null && u != null && GameEngine.ValidTargets(State, ME, item.Cid).Contains(u.Uid)) { DoAction(GameAction.UseItem(_sel.Iid, u.Uid)); return; }
             }
             else if (_sel.Kind == SelectionKind.Unit)
             {
@@ -582,7 +815,7 @@ namespace UTCG.Presentation
                 SummonOrAsk(card, _sel.Row, _sel.Col, u.Uid, summon);
                 return true;
             }
-            if (!GameEngine.CanPlace(State, ME, r, c)) return false;
+            if (!GameEngine.CanPlace(State, ME, r, c) || IsReserved(r, c)) return false;   // a monster on show or in the queue lands there
             if (GameEngine.SummonNeedsTarget(State, ME, card.cardId))
             {
                 _sel = _sel.AtCell(r, c);
@@ -831,11 +1064,13 @@ namespace UTCG.Presentation
         /// <param name="playable">as the hand drew the card: dimmed or not</param>
         public void OnHandCard(CardInstance inst, CardDefinition card, bool playable)
         {
-            bool resolved = FinishShow();
+            FinishShow();
             if (!IsMyTurn) return;
             CloseZone();
+            CloseItemMenu();
+            CloseShop();
             if (_soulStep != SoulStep.None) { OnSoulDiscard(inst); return; }
-            if (resolved) playable = IsPlayable(inst, card);   // the hand was drawn before the card on show took effect
+            playable = IsPlayable(inst, card);   // as it is now: the hand may have been drawn before a show ended or the queue moved on
             // the Fight phase takes the cards with Fast only (keywords: Fast)
             if (!GameEngine.PhaseAllows(State, card)) { SetHint(GameEngine.ActPhaseOnlyReason, true); Render(); return; }
             if (!playable) { SetHint(ReasonNotPlayable(card), true); Render(); return; }
@@ -854,18 +1089,174 @@ namespace UTCG.Presentation
         {
             var pl = State.Players[ME];
             int cost = card.Cost;
+            if (card.cardType == CardType.Item && State.Rules.ItemShop) return GameEngine.ItemFromMenuReason;
             if (!SoulDefinition.Allows(card.tribe, pl.Soul)) return SoulDefinition.TribeReason(card.tribe);
-            if (pl.D < cost) return "D ไม่พอ (มี " + pl.D + " ต้องใช้ " + card.Cost + ")";
+            if (DLeft < cost) return "D ไม่พอ (มี " + DLeft + " ต้องใช้ " + card.Cost + ")";
             if (card.cardType == CardType.Monster) return "ไม่มีช่องว่างในฝั่งของคุณ";
             if (GameEngine.NeedsTarget(State, card.cardId)) return "ไม่มีเป้าหมายที่ใช้การ์ดนี้ได้";
             return "ใช้ไม่ได้ตอนนี้";
         }
 
-        /// <summary>One of the player's own decks was clicked: draw from it in the Draw phase.</summary>
+        /// <summary>
+        /// One of the player's own decks was clicked: draw from it in the Draw phase. With the shop
+        /// (Rules.ItemShop) the pile where the item deck was is the bag: it opens or closes the item menu.
+        /// </summary>
         public void OnDeck(DrawSource source)
         {
+            if (source == DrawSource.Item && State != null && State.Rules.ItemShop) { ToggleItemMenu(); return; }
             if (!TakesInput() || State.Phase != Phase.Draw) return;
             DoAction(GameAction.Draw(source));
+        }
+
+        // ---------- the item menu and the shop (Rules.ItemShop) ----------
+        /// <summary>
+        /// Opens the item menu, or closes it when it is open. Looking is not a move: it can be done at
+        /// any time, also during the bot's turn (ใช้ and ทิ้ง are grey then). Opened on the player's
+        /// turn, it drops whatever was picked before (a hand card, a unit, the purple Soul's skill).
+        /// </summary>
+        public void ToggleItemMenu()
+        {
+            if (State == null || !State.Rules.ItemShop) return;
+            FinishShow();
+            if (_itemMenu) { CloseItemMenu(); return; }
+            CloseZone();   // one box in front of the board at a time
+            CloseShop();
+            if (IsMyTurn)
+            {
+                _sel = Selection.None; ClearSoulStep();
+                SetHint(ItemMenuHint);
+            }
+            _itemMenu = true; _itemMenuReset = true;
+            Render();
+        }
+
+        public const string ItemMenuHint = "เมนูไอเทม: กดชื่อไอเทม แล้วกด ใช้/ทิ้ง\nกด ข้อมูล เพื่อดูว่าไอเทมทำอะไร";
+
+        /// <summary>
+        /// Opens the shop, or closes it when it is open. Looking is not a move: it can be done at any
+        /// time, also during the bot's turn (ซื้อ is grey then). Opened on the player's turn, it drops
+        /// whatever was picked before.
+        /// </summary>
+        public void ToggleShop()
+        {
+            if (State == null || !State.Rules.ItemShop) return;
+            FinishShow();
+            if (_shop) { CloseShop(); return; }
+            CloseZone();   // one box in front of the board at a time
+            CloseItemMenu();
+            if (IsMyTurn)
+            {
+                _sel = Selection.None; ClearSoulStep();
+                SetHint(ShopHint);
+            }
+            _shop = true; _shopReset = true;
+            Render();
+        }
+
+        public const string ShopHint = "ร้านค้า: กดชื่อไอเทม แล้วกด ซื้อ\nซื้อได้ในเทิร์นของคุณ\nG ได้จากการฆ่ามอนสเตอร์ฝ่ายตรงข้าม";
+
+        /// <summary>The line of the Act phase hint while the player can buy something.</summary>
+        public const string ShopCanBuyLine = "มี G พอซื้อไอเทม: กด SHOP";
+
+        /// <summary>Puts the shop away.</summary>
+        public void CloseShop()
+        {
+            if (!_shop) return;
+            _shop = false;
+            if (_hint == ShopHint) SetHint("");
+            Render();
+        }
+
+        /// <summary>ซื้อ in the shop: the item goes into the bag at once; the shop stays open to buy more.</summary>
+        public void OnBuy(int slot)
+        {
+            FinishShow();
+            if (!IsMyTurn) return;
+            string why = GameEngine.WhyCannotBuy(State, ME, slot);
+            if (why != null) { SetHint(why, true); Render(); return; }
+            var name = State.Cards[State.Shop[slot].Item.Cid].cardName;
+            if (!DoAction(GameAction.Buy(slot)) || _queue.Count > 0) return;   // queued: bought once the show ends
+            SetHint(BoughtHint(name));
+            Render();
+            Shop.PickAfterBuy();
+        }
+
+        /// <summary>The hint after an item is bought: where it is now and how it is used.</summary>
+        public static string BoughtHint(string name) => "ซื้อ " + name + " แล้ว: อยู่ในกระเป๋า\nใช้ได้จากเมนูไอเทมใน Act phase";
+
+        /// <summary>ทิ้ง in the item menu: the item is thrown away at once; the menu stays open.</summary>
+        public void OnItemDrop(CardInstance inst)
+        {
+            FinishShow();
+            if (!IsMyTurn || inst == null) return;
+            string why = GameEngine.WhyCannotShop(State, ME);
+            if (why != null) { SetHint(why, true); Render(); return; }
+            var name = State.Cards[inst.Cid].cardName;
+            if (!DoAction(GameAction.DropItem(inst.Iid)) || _queue.Count > 0) return;   // queued: thrown away once the show ends
+            SetHint("ทิ้ง " + name + " แล้ว");
+            Render();
+        }
+
+        private void RenderShop()
+        {
+            if (_shop && (!State.Rules.ItemShop || State.Winner.HasValue)) _shop = false;
+            if (!_shop) { if (Shop.IsOpen) Shop.Hide(); return; }
+            Shop.Show(State, ME, _shopReset);
+            _shopReset = false;
+        }
+
+        /// <summary>The line of a hint that warns what an item costs.</summary>
+        public const string ItemNoFightLine = "(ใช้แล้วเทิร์นนี้ไม่มี Fight phase)";
+
+        /// <summary>Puts the item menu away.</summary>
+        public void CloseItemMenu()
+        {
+            if (!_itemMenu) return;
+            _itemMenu = false;
+            if (_hint == ItemMenuHint) SetHint("");
+            Render();
+        }
+
+        /// <summary>The item of the player's bag with this iid, or null.</summary>
+        private CardInstance MyItem(int iid)
+        {
+            foreach (var inst in State.Players[ME].Bag) if (inst.Iid == iid) return inst;
+            return null;
+        }
+
+        /// <summary>
+        /// ใช้ in the item menu: the item is used at once, or, when it needs a target, the menu
+        /// closes and the item waits for its target on the board. The menu stays open when the
+        /// item cannot be used (its line says why).
+        /// </summary>
+        public void OnItemUse(CardInstance inst)
+        {
+            FinishShow();
+            if (!IsMyTurn || inst == null) return;
+            string why = GameEngine.WhyCannotUseItem(State, ME, inst.Cid);
+            if (why != null) { SetHint(why, true); Render(); return; }
+            _itemMenu = false;
+            CloseZone();
+            _sel = Selection.None; ClearSoulStep();
+            var card = State.Cards[inst.Cid];
+            if (GameEngine.NeedsTarget(State, card.cardId))
+            {
+                _sel = Selection.Item(inst.Iid);
+                SetHint("เลือกเป้าหมายของ " + card.cardName + " (กรอบสีเหลือง) บนกระดาน" +
+                    (GameEngine.TargetsNarrowedByFamous(State, ME, card.cardId) ? "\n" + KeywordText.FamousOnlyHint : "") +
+                    "\n" + ItemNoFightLine);
+                Render();
+                return;
+            }
+            DoAction(GameAction.UseItem(inst.Iid));
+        }
+
+        private void RenderItemMenu()
+        {
+            if (_itemMenu && (!State.Rules.ItemShop || State.Winner.HasValue)) _itemMenu = false;
+            if (!_itemMenu) { if (ItemMenu.IsOpen) ItemMenu.Hide(); return; }
+            ItemMenu.Show(State, ME, _itemMenuReset);
+            _itemMenuReset = false;
         }
 
         public void OnBossZone()
@@ -873,9 +1264,10 @@ namespace UTCG.Presentation
             if (!TakesInput() || State.Phase != Phase.Act) return;
             var pl = State.Players[ME];
             if (!pl.Boss.Revealed || pl.Boss.Summoned) return;
+            if (BossQueued()) { SetHint(AlreadyQueuedReason, true); Render(); return; }
             var card = State.Cards[pl.Boss.Inst.Cid];
             if (!SoulDefinition.Allows(card.tribe, pl.Soul)) { SetHint(SoulDefinition.TribeReason(card.tribe), true); Render(); return; }
-            if (pl.D < card.Cost) { SetHint("D ไม่พอสำหรับ Boss (ต้องใช้ " + card.Cost + ")", true); Render(); return; }
+            if (DLeft < card.Cost) { SetHint("D ไม่พอสำหรับ Boss (ต้องใช้ " + card.Cost + ")", true); Render(); return; }
             if (_sel.Kind == SelectionKind.Boss) { _sel = Selection.None; SetHint(""); }
             else { _sel = Selection.Boss(); SetHint(SummonHint(card)); }
             Render();
@@ -889,7 +1281,7 @@ namespace UTCG.Presentation
             switch (State.Phase)
             {
                 case Phase.Draw:
-                    if (pl.Deck.Count == 0 && pl.ItemDeck.Count == 0) DoAction(GameAction.Draw(DrawSource.None));
+                    if (!GameEngine.HasCardToDraw(State, ME)) DoAction(GameAction.Draw(DrawSource.None));
                     break;
                 case Phase.Act: DoAction(GameAction.EndAct()); break;
                 case Phase.Fight: DoAction(GameAction.EndTurn()); break;
@@ -902,10 +1294,14 @@ namespace UTCG.Presentation
             Overlay.ShowRules(() => { _rulesOpen = false; RenderOverlay(); });
         }
 
-        // ---------- the zones: Killed, Actived, Field ----------
-        private ZonePileView[] Piles => _piles ?? (_piles = new[] { KilledBot, ActivedBot, KilledMe, ActivedMe });
+        // ---------- the zones: Killed, Actived, Trap, Field ----------
+        private ZonePileView[] Piles => _piles ?? (_piles = System.Array.FindAll(new[] { KilledBot, ActivedBot, KilledMe, ActivedMe, TrapBot, TrapMe }, p => p != null));
 
-        /// <summary>A Killed / Actived pile was clicked: its cards are shown, or put away again if they were on show.</summary>
+        /// <summary>The scene has TRAP piles; without them the Actived pile names the traps (a scene from before them).</summary>
+        private bool HasTrapPiles => TrapBot != null && TrapMe != null;
+
+        /// <summary>A Killed / Actived / Trap pile was clicked: its cards are shown, or put away again if they were on show
+        /// (the bot's Trap pile does not open: its cards lie face down).</summary>
         public void OnZonePile(ZonePileView pile) => ToggleZone(pile.Kind, pile.Player);
 
         /// <summary>
@@ -918,7 +1314,9 @@ namespace UTCG.Presentation
             if (State == null || kind == ZoneKind.None) return;
             if (kind == ZoneKind.Field) player = ZoneText.NoPlayer;
             if (_zone == kind && _zonePlayer == player) { CloseZone(); return; }
-            if (ZoneText.Count(State, kind, player) == 0) return;
+            if (ZoneText.Count(State, kind, player) == 0 || !ZoneText.CanOpen(kind, player, ME)) return;   // the bot's traps lie face down
+            CloseItemMenu();   // one box in front of the board at a time
+            CloseShop();
             _zone = kind; _zonePlayer = player; _zoneRewind = true;
             RenderZones();
             RenderPreview();
@@ -941,7 +1339,8 @@ namespace UTCG.Presentation
             foreach (var pile in Piles)
             {
                 bool open = IsZoneOpen(pile.Kind, pile.Player);
-                pile.Render(ZoneText.Count(State, pile.Kind, pile.Player), open, ZoneText.PileTooltip(State, pile.Kind, pile.Player, open, ME));
+                pile.Render(ZoneText.Count(State, pile.Kind, pile.Player), open, ZoneText.PileTooltip(State, pile.Kind, pile.Player, open, ME, !HasTrapPiles),
+                    ZoneText.CanOpen(pile.Kind, pile.Player, ME));
             }
             Field.Render(State, _zone == ZoneKind.Field);
             if (_zone == ZoneKind.None) { if (ZoneViewer.IsOpen) ZoneViewer.Hide(); return; }
@@ -955,17 +1354,22 @@ namespace UTCG.Presentation
         public void Render()
         {
             if (State == null) return;
+            QueueSprungTraps();   // first: a trap that goes on show now holds the game (ShowHoldsGame) for all that is drawn below
             TopBar.Render(State, BOT_IDX);
             DecksBot.Render(State, _sel, IsMyTurn, ME);
-            DecksMe.Render(State, _sel, IsMyTurn, ME);
+            DecksMe.Render(State, _sel, IsMyTurn, ME, _itemMenu);
             RenderZones();
+            RenderItemMenu();
+            RenderShop();
+            ShopPile.gameObject.SetActive(State.Rules.ItemShop);
+            if (State.Rules.ItemShop) ShopPile.Render(State, ME, IsMyTurn && GameEngine.CanBuyAny(State, ME), _shop);
             var h = ComputeHighlights();
             var mySoul = State.SoulOf(ME);
             bool threatened = !State.Winner.HasValue && GameEngine.IsCellThreatened(State, ME, mySoul.Row, mySoul.Col);
             Board.Render(State, h, ME, threatened, Feel, Souls);
             // while the purple Soul's skill is put together, the card to throw away is the one lifted
             var handSel = _soulStep == SoulStep.PickAim ? Selection.Hand(_soulDiscard) : _sel;
-            Hand.Render(State, ME, handSel, IsPlayable, OnHandCard);
+            Hand.Render(State, ME, handSel, IsPlayable, OnHandCard, IsQueuedCard);   // a card in the queue has left the hand on screen
             bool more = CanStillAct();
             RenderHint(threatened, more);
             RenderSoulBar();
@@ -974,19 +1378,21 @@ namespace UTCG.Presentation
             RenderPlayedCard();
             Log.Render(State);
             RenderOverlay();
-            QueueSprungTraps();
             Board.PlayEvents(State.Events);
+            if (State.Rules.ItemShop) ShopPile.PlayEvents(State.Events, State, ME);   // what is bought floats up beside the SHOP block
             State.Events.Clear();
         }
 
+        // a card of the hand can be played now: with the D the cards of the queue leave (DLeft), on a cell no monster of the queue waits for
         private bool IsPlayable(CardInstance inst, CardDefinition card)
         {
             var pl = State.Players[ME];
             int cost = card.Cost;
             if (IsMyTurn && _soulStep != SoulStep.None) return true;   // any card can be the one the purple Soul throws away
-            if (!IsMyTurn || !GameEngine.PhaseAllows(State, card) || pl.D < cost) return false;   // Act phase; Fight phase with Fast
+            if (!IsMyTurn || !GameEngine.PhaseAllows(State, card) || DLeft < cost) return false;   // Act phase; Fight phase with Fast
+            if (card.cardType == CardType.Item && State.Rules.ItemShop) return false;   // items are used from the bag, through the item menu
             if (!SoulDefinition.Allows(card.tribe, pl.Soul)) return false;   // a card of another Soul
-            if (card.cardType == CardType.Monster) return GameEngine.PlaceCells(State, ME).Count > 0;
+            if (card.cardType == CardType.Monster) return FreePlaceCells().Count > 0;
             return !GameEngine.NeedsTarget(State, card.cardId) || GameEngine.ValidTargets(State, ME, card.cardId).Count > 0;
         }
 
@@ -995,13 +1401,15 @@ namespace UTCG.Presentation
         {
             var h = new Highlights();
             if (State.Winner.HasValue) return h;
-            if (State.Pending != null)
+            // the player picks the next move while their card is on show (QueueDuringShow): what they pick
+            bool picking = Feel.QueueDuringShow && (!_sel.IsNone || _soulStep != SoulStep.None);
+            if (State.Pending != null && !(State.Pending.Player == ME && picking))
             {
                 // a card is on show: only what it is aimed at, or the cell it lands on (nothing to choose)
                 // a summon with a Show off that is aimed at a unit: both
                 var aim = PendingTarget();
                 if (aim != null) h.Aim = Highlights.Key(aim.Row, aim.Col);
-                if (State.Pending.Action.Type != ActionType.Play) h.Place.Add(Highlights.Key(State.Pending.Action.R, State.Pending.Action.C));
+                if (!State.Pending.Action.IsUse) h.Place.Add(Highlights.Key(State.Pending.Action.R, State.Pending.Action.C));
                 return h;
             }
             bool myTurn = IsMyTurn;
@@ -1039,6 +1447,14 @@ namespace UTCG.Presentation
             else if (_sel.Kind == SelectionKind.Boss && myTurn)
             {
                 SummonHighlights(h, State.Cards[State.Players[ME].Boss.Inst.Cid]);
+            }
+            else if (_sel.Kind == SelectionKind.Item && myTurn)
+            {
+                // an item of the item menu that waits for its target
+                var item = MyItem(_sel.Iid);
+                if (item == null) return h;
+                h.Choosing = true;
+                foreach (var uid in GameEngine.ValidTargets(State, ME, item.Cid)) { var u = State.Units[uid]; h.Target.Add(Highlights.Key(u.Row, u.Col)); }
             }
             else if (_sel.Kind == SelectionKind.Unit)
             {
@@ -1093,7 +1509,7 @@ namespace UTCG.Presentation
         // picked as that target as well.
         private void SummonHighlights(Highlights h, CardDefinition card)
         {
-            foreach (var cell in GameEngine.PlaceCells(State, ME)) h.Place.Add(Highlights.Key(cell.r, cell.c));
+            foreach (var cell in FreePlaceCells()) h.Place.Add(Highlights.Key(cell.r, cell.c));   // not a cell a monster of the queue waits for
             if (!_sel.HasCell) return;
             h.Choosing = true;
             h.Picked.Add(Highlights.Key(_sel.Row, _sel.Col));
@@ -1109,7 +1525,17 @@ namespace UTCG.Presentation
             string msg;
             Color color = UiTheme.Muted;
             if (State.Winner.HasValue) msg = "เกมจบแล้ว";
-            else if (State.Pending != null) { msg = PendingHint(); color = UiTheme.Text; }
+            // a card on show says what it does; one of the player's own, while they go on playing into the queue
+            // (QueueDuringShow), gives way to the hint of what they are picking or of what was just queued
+            else if (State.Pending != null && (State.Pending.Player != ME || !Feel.QueueDuringShow || string.IsNullOrEmpty(_hint)))
+            { msg = PendingHint(); color = UiTheme.Text; }
+            else if (State.Pending != null) { msg = _hint; color = _hintErr ? UiTheme.Soul : UiTheme.Muted; }
+            else if (_shownBuy != null && _shownBuy.SoldTo >= 0)
+            {
+                var buyer = State.Players[_shownBuy.SoldTo];
+                msg = ShownBuyHint(buyer.Name, State.Cards[_shownBuy.Item.Cid].cardName, _shownBuy.Price, buyer.Gold);
+                color = UiTheme.Text;
+            }
             else if (State.Current == BOT_IDX) msg = "บอทกำลังเล่น…";
             else
             {
@@ -1121,10 +1547,29 @@ namespace UTCG.Presentation
                 }
                 else if (State.Phase == Phase.Draw)
                 {
-                    msg = pl.Deck.Count + pl.ItemDeck.Count > 0
-                        ? "เริ่มเทิร์นของคุณ: กดเด็คหลักหรือไอเทมเด็คของคุณ (มุมล่างซ้าย) เพื่อจั่วการ์ด 1 ใบ"
-                        : "ไม่มีการ์ดเหลือให้จั่ว กดปุ่มมุมล่างขวาเพื่อข้าม";
+                    msg = !GameEngine.HasCardToDraw(State, ME) ? "ไม่มีการ์ดเหลือให้จั่ว กดปุ่มมุมล่างขวาเพื่อข้าม"
+                        : State.Rules.ItemShop ? "เริ่มเทิร์นของคุณ: กดเด็คหลักของคุณ (มุมล่างซ้าย) เพื่อจั่วการ์ด 1 ใบ"
+                        : "เริ่มเทิร์นของคุณ: กดเด็คหลักหรือไอเทมเด็คของคุณ (มุมล่างซ้าย) เพื่อจั่วการ์ด 1 ใบ";
                 }
+                else if (State.Phase == Phase.Act && GameEngine.UsedItemThisTurn(State, ME))
+                    // the item of the turn is used: no Fight phase, the phase button ends the turn
+                    msg = "ใช้ไอเทมแล้ว: ไม่มี Fight phase\n" + (more ? "ใช้การ์ดในมือต่อได้\nแล้วกดปุ่มมุมล่างขวาเพื่อจบเทิร์น"
+                        : "กดปุ่มสีชมพูมุมล่างขวาเพื่อจบเทิร์น");
+                else if (State.Phase == Phase.Act && GameEngine.CanUseAnyItem(State, ME))
+                {
+                    // broken by hand into four lines, the most the hint box holds
+                    bool hand = CanPlayInAct();
+                    msg = (hand ? "Act phase: ใช้การ์ดในมือ (ใช้ D)\nหรือกดกระเป๋าเพื่อใช้ไอเทม 1 ชิ้น\n"
+                            : "ไม่มีการ์ดในมือที่ใช้ได้แล้ว\nกดกระเป๋าเพื่อใช้ไอเทม 1 ชิ้น\n")
+                        + ItemNoFightLine + "\n"
+                        + (hand ? "เสร็จแล้วกดปุ่มมุมล่างขวา" : "หรือกดปุ่มมุมล่างขวาเพื่อไปต่อ");
+                }
+                else if (State.Phase == Phase.Act && GameEngine.CanBuyAny(State, ME))
+                    // buying is no move of the phase (the phase button keeps its colour): one line says it can
+                    // be done, under a shorter hint broken by hand so that the three lines fit the hint box
+                    msg = (more ? "Act phase: ใช้การ์ดในมือ (ใช้ D)\nเสร็จแล้วกดปุ่มมุมล่างขวา"
+                        : "ไม่มีการ์ดที่ใช้ได้แล้ว\nกดปุ่มสีชมพูมุมล่างขวาเพื่อไปต่อ")
+                        + "\n" + ShopCanBuyLine;
                 else if (State.Phase == Phase.Act)
                     msg = more ? "Act phase: กดการ์ดในมือเพื่ออัญเชิญ/ใช้ (ใช้ D) ทำได้จนกว่าจะพอใจ แล้วกดปุ่มมุมล่างขวา"
                         : "ไม่มีการ์ดที่ใช้ได้แล้ว กดปุ่มสีชมพูมุมล่างขวาเพื่อไปต่อ";
@@ -1142,22 +1587,17 @@ namespace UTCG.Presentation
 
         /// <summary>
         /// Whether the player can do anything in this phase besides pressing the phase button:
-        /// play a card or summon the boss (Act phase), move or attack with a monster, use the
-        /// Soul skill or a card with Fast (Fight phase).
+        /// play a card, use an item of the item menu or summon the boss (Act phase), move or
+        /// attack with a monster, use the Soul skill or a card with Fast (Fight phase).
         /// </summary>
         public bool CanStillAct()
         {
             if (!IsMyTurn) return false;
             var pl = State.Players[ME];
             if (State.Phase == Phase.Act)
-            {
-                foreach (var inst in pl.Hand)
-                    if (IsPlayable(inst, State.Cards[inst.Cid])) return true;
-                var boss = pl.Boss;
-                var bossCard = State.Cards[boss.Inst.Cid];
-                return boss.Revealed && !boss.Summoned && pl.D >= bossCard.Cost && SoulDefinition.Allows(bossCard.tribe, pl.Soul)
-                    && GameEngine.PlaceCells(State, ME).Count > 0;
-            }
+                // CanUseAnyItem is false without the shop. Buying is not counted: like looking into a zone it is no
+                // move of the phase, and the SHOP block is orange while it can be done
+                return GameEngine.CanUseAnyItem(State, ME) || CanPlayInAct();
             if (State.Phase == Phase.Fight)
             {
                 if (GameEngine.SoulActionInfo(State, ME).CanUse) return true;   // the Soul's skill, in any of its forms
@@ -1167,9 +1607,22 @@ namespace UTCG.Presentation
                         && (GameEngine.MoveCells(State, u.Uid).Count > 0 || AttackTargetOf(u) != null)) return true;
                 }
                 foreach (var inst in pl.Hand)
-                    if (IsPlayable(inst, State.Cards[inst.Cid])) return true;   // a card with Fast
+                    if (!IsQueuedCard(inst) && IsPlayable(inst, State.Cards[inst.Cid])) return true;   // a card with Fast
             }
             return false;
+        }
+
+        // The Act phase without the items of the bag: a card of the hand can be played or the boss summoned
+        // (what is in the queue already does not count).
+        private bool CanPlayInAct()
+        {
+            var pl = State.Players[ME];
+            foreach (var inst in pl.Hand)
+                if (!IsQueuedCard(inst) && IsPlayable(inst, State.Cards[inst.Cid])) return true;
+            var boss = pl.Boss;
+            var bossCard = State.Cards[boss.Inst.Cid];
+            return boss.Revealed && !boss.Summoned && !BossQueued() && DLeft >= bossCard.Cost && SoulDefinition.Allows(bossCard.tribe, pl.Soul)
+                && FreePlaceCells().Count > 0;
         }
 
         /// <summary>
@@ -1227,7 +1680,9 @@ namespace UTCG.Presentation
                 case SoulColor.Cyan:
                     SoulBar.RenderButton(0, "จั่วเด็ค", can && pl.Deck.Count > 0, Tip("จั่วเด็ค" + cost,
                         why ?? (pl.Deck.Count > 0 ? "จั่วจากเด็คหลัก 1 ใบ แล้ววาร์ปไปช่องว่างสุ่ม" : "เด็คหลักหมดแล้ว")));
-                    SoulBar.RenderButton(1, "จั่วไอเทม", can && pl.ItemDeck.Count > 0, Tip("จั่วไอเทม" + cost,
+                    // with the shop there is no item deck to draw from
+                    if (State.Rules.ItemShop) SoulBar.RenderButton(1, null, false);
+                    else SoulBar.RenderButton(1, "จั่วไอเทม", can && pl.ItemDeck.Count > 0, Tip("จั่วไอเทม" + cost,
                         why ?? (pl.ItemDeck.Count > 0 ? "จั่วจากไอเทมเด็ค 1 ใบ แล้ววาร์ปไปช่องว่างสุ่ม" : "ไอเทมเด็คหมดแล้ว")));
                     break;
                 default:
@@ -1248,18 +1703,20 @@ namespace UTCG.Presentation
         private void RenderTurnPanel(bool more)
         {
             var pl = State.Players[ME];
-            TurnPanel.RenderD(pl.D, pl.MaxD);
+            TurnPanel.RenderD(DLeft, pl.MaxD);   // the D of the cards in the queue counts as spent
             if (State.Winner.HasValue) { TurnPanel.RenderPhase("เกมจบแล้ว", "", false); return; }
             if (!IsMyTurn) { TurnPanel.RenderPhase("เทิร์นของบอท", "รอบอทเล่นให้จบ", false); return; }
             Urge done = more ? Urge.None : Urge.Forced;
             switch (State.Phase)
             {
                 case Phase.Draw:
-                    if (pl.Deck.Count == 0 && pl.ItemDeck.Count == 0) TurnPanel.RenderPhase("ข้ามการจั่ว", "ไม่มีการ์ดเหลือให้จั่ว", true, Urge.Forced);
+                    if (!GameEngine.HasCardToDraw(State, ME)) TurnPanel.RenderPhase("ข้ามการจั่ว", "ไม่มีการ์ดเหลือให้จั่ว", true, Urge.Forced);
                     else TurnPanel.RenderPhase("Draw Phase", "จั่วการ์ดจากเด็คของคุณก่อน", false);
                     break;
                 case Phase.Act:
-                    if (State.TurnNumber == 1) TurnPanel.RenderPhase("End Phase", "เทิร์นแรกไม่มี Fight · กดจบเทิร์น", true, done);   // has to fit one line of the button
+                    // the sub lines have to fit one line of the button
+                    if (State.TurnNumber == 1) TurnPanel.RenderPhase("End Phase", "เทิร์นแรกไม่มี Fight · กดจบเทิร์น", true, done);
+                    else if (GameEngine.UsedItemThisTurn(State, ME)) TurnPanel.RenderPhase("End Phase", "ใช้ไอเทมแล้ว · กดจบเทิร์น", true, done);
                     else TurnPanel.RenderPhase("Fight Phase", "กดเพื่อเข้าสู่ Fight Phase", true, done);
                     break;
                 case Phase.Fight:
@@ -1329,7 +1786,16 @@ namespace UTCG.Presentation
         }
 
         // ---------- the card on show (State.Pending) ----------
+        /// <summary>Put behind the title of the card on show while the player has moves in the queue: how many wait.</summary>
+        public static string QueueNoteOf(int count) => count > 0 ? " · คิว " + count : "";
+
         private void RenderPlayedCard()
+        {
+            RenderPlayedCardItself();
+            if (PlayedCard.IsShowing && _queue.Count > 0) PlayedCard.TitleText.text += QueueNoteOf(_queue.Count);
+        }
+
+        private void RenderPlayedCardItself()
         {
             var pc = State.Pending;
             if (pc == null)
@@ -1343,14 +1809,17 @@ namespace UTCG.Presentation
             var card = State.Cards[pc.Inst.Cid];
             string who = State.Players[pc.Player].Name;
             Color side = pc.Player == ME ? UiTheme.Me : UiTheme.Bot;
-            if (pc.Action.Type == ActionType.Play && card.Has(CardKeyword.Trap))
+            bool item = pc.Action.Type == ActionType.UseItem;   // from the item menu: shown without its picture
+            if (pc.Action.IsUse && card.Has(CardKeyword.Trap))
             {
                 // a trap is put down face down: the player sees their own, of the bot's only that there is one
-                if (pc.Player == ME) PlayedCard.Show(card, who + KeywordText.TrapSetTitle, side);
+                if (pc.Player == ME && item) PlayedCard.ShowItem(card, who + KeywordText.TrapSetTitle, side);
+                else if (pc.Player == ME) PlayedCard.Show(card, who + KeywordText.TrapSetTitle, side);
                 else PlayedCard.ShowHidden(who + KeywordText.TrapSetTitle, side, KeywordText.HiddenTrapName, "Trap · คว่ำอยู่",
                     KeywordText.HiddenTrapText(State.Players[1 - pc.Player].Name));
                 return;
             }
+            if (item) { PlayedCard.ShowItem(card, who + "ใช้ไอเทม", side); return; }
             string how = pc.Action.Type == ActionType.Play ? "ใช้การ์ด" : pc.Action.Type == ActionType.SummonBoss ? "อัญเชิญ BOSS" : "อัญเชิญ";
             PlayedCard.Show(card, who + how, side);
         }
@@ -1365,7 +1834,7 @@ namespace UTCG.Presentation
             var pc = State.Pending;
             if (pc == null) return null;
             var card = State.Cards[pc.Inst.Cid];
-            if (pc.Action.Type != ActionType.Play)
+            if (!pc.Action.IsUse)
                 return card.SingleEffectOn(CardKeyword.ShowOff) && card.EffectNeedsTarget ? State.GetUnit(pc.Action.Target) : null;
             if (card.Has(CardKeyword.Trap)) return null;
             if (pc.Action.Target != GameAction.NoTarget) return State.GetUnit(pc.Action.Target);
@@ -1380,7 +1849,7 @@ namespace UTCG.Presentation
             var definition = State.Cards[pc.Inst.Cid];
             string card = definition.cardName;
             var aim = PendingTarget();
-            if (pc.Action.Type != ActionType.Play)
+            if (!pc.Action.IsUse)
             {
                 string at = who + "อัญเชิญ " + card + "\nลงที่ช่อง " + GameEngine.CellName(pc.Action.R, pc.Action.C);
                 // what was picked for its Choose one, on a line of its own after the target
@@ -1399,8 +1868,11 @@ namespace UTCG.Presentation
                 return pc.Player == ME ? who + "วางกับดัก " + card + "\n" + KeywordText.TrapWaits(definition, other)
                     : who + "วางกับดัก 1 ใบ (คว่ำอยู่)\n" + KeywordText.HiddenTrapWaits(other);
             }
-            if (aim == null) return who + "ใช้ " + card;
-            return who + "ใช้ " + card + "\nเป้าหมาย: " + aim.Name + " ของ" + State.Players[aim.Owner].Name + " (" + GameEngine.CellName(aim.Row, aim.Col) + ")";
+            // an item of the item menu: and the price of it, the turn's Fight phase
+            string used = pc.Action.Type == ActionType.UseItem ? who + "ใช้ไอเทม " + card : who + "ใช้ " + card;
+            string after = pc.Action.Type == ActionType.UseItem ? "\nเทิร์นนี้" + who + "ไม่มี Fight phase" : "";
+            if (aim == null) return used + after;
+            return used + "\nเป้าหมาย: " + aim.Name + " ของ" + State.Players[aim.Owner].Name + " (" + GameEngine.CellName(aim.Row, aim.Col) + ")" + after;
         }
 
         private void RenderOverlay()

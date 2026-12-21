@@ -16,8 +16,12 @@
 //             saved at the bottom
 //   SoulPage  the five Souls side by side: picture, cost, what the skill does, a button
 //   EditPage  left: the summary (main deck x/30, Monster/Action, the D gauge, the other parts)
-//             centre: search, type buttons and the card pool
+//             centre: search, type buttons and the card pool (the Item button lists the items,
+//                     words only, in place of the cards: no deck holds one)
 //             right: the card preview over the deck's contents
+//
+// Menu: UTCG > Add Item List To Deck Builder puts only that item list into the scene as it is
+// (AddItemListToDeckBuilder), for a scene made before it existed.
 using System.IO;
 using TMPro;
 using UnityEditor;
@@ -183,7 +187,10 @@ namespace UTCG.EditorTools
             UiFactory.Size(parts, prefH: 2 * Line, minH: 2 * Line);
             string[] sample = { "เด็คหลัก 0/30", "ไอเทม 0/10", "Field 0/3", "Boss 0/1" };
             for (int i = 0; i < 4; i++)
+            {
                 v.PartTexts[i] = UiFactory.Text("Part" + i, parts.transform, sample[i], F1, UiTheme.Text, TextAlignmentOptions.Left, FontStyles.Normal, false);
+                if (!SavedDeck.HasSection((DeckSection)i)) v.PartTexts[i].gameObject.SetActive(false);   // items: bought in the shop, no part of a deck
+            }
 
             var buttons = UiFactory.Node("Buttons", content);
             UiFactory.HStack(buttons, 8, 0, false, false, true, true, TextAnchor.MiddleLeft);
@@ -590,6 +597,7 @@ namespace UTCG.EditorTools
             Divider(content);
             v.ItemText = UiFactory.Text("Item", content, "ไอเทม 0/10", F1, UiTheme.Text, TextAlignmentOptions.Left, FontStyles.Normal, false);
             UiFactory.Size(v.ItemText.gameObject, prefH: Line);
+            v.ItemText.gameObject.SetActive(false);   // items: bought in the shop, no part of a deck
             v.FieldText = UiFactory.Text("Field", content, "Field 0/3", F1, UiTheme.Text, TextAlignmentOptions.Left, FontStyles.Normal, false);
             UiFactory.Size(v.FieldText.gameObject, prefH: Line);
             v.BossText = UiFactory.Text("Boss", content, "Boss 0/1", F1, UiTheme.Text, TextAlignmentOptions.Left, FontStyles.Normal, false);
@@ -669,10 +677,93 @@ namespace UTCG.EditorTools
             grid.childAlignment = TextAnchor.UpperLeft;
             v.Content = cards;
             v.CardPrefab = poolCard;
+            v.CardsRoot = sr.gameObject;
             v.EmptyText = UiFactory.Text("Empty", sr.transform, "ไม่มีการ์ดที่ตรงกับการค้นหา", F1, UiTheme.Muted, TextAlignmentOptions.Center, FontStyles.Normal, true);
             UiFactory.Stretch(v.EmptyText.rectTransform, 40, 40, 40, 40);
             v.EmptyText.gameObject.SetActive(false);
+            BuildPoolItems(content, v);
             return v;
+        }
+
+        // the lines of the pool's item list are as wide as those of the game's shop: heart, name, price
+        private static float PoolItemWidth => ItemMenuWidth - 2 * Frame - 2 * ItemMenuPadding;
+
+        /// <summary>
+        /// What the pool shows in place of its cards while the Item button is chosen: every item as a
+        /// line of words in the style of the game's shop (a red heart in front of the item it is on,
+        /// the name, the price on the right), no pictures, and under the list where items come from.
+        /// It comes after the card grid in the pool's column; saved hidden, as the cards are shown first.
+        /// </summary>
+        private static void BuildPoolItems(Transform content, CardPoolView v)
+        {
+            var root = UiFactory.Node("Items", content);
+            UiFactory.Size(root, flexH: 1, minH: PoolCardHeight);
+            UiFactory.VStack(root, 8, 0, true, false, true, true);
+            v.ItemsRoot = root;
+
+            var sr = ListScroll("List", root.transform, out var list);
+            UiFactory.Size(sr.gameObject, flexH: 1, minH: 2 * Line);
+            var layout = UiFactory.VStack(list.gameObject, 0, 0, false, false, true, true);
+            layout.padding = new RectOffset(0, (int)ScrollbarWidth + 4, 0, 0);
+            v.ItemList = list;
+            v.ItemRowTemplate = BuildItemMenuLine("Row", list, "Dog Bone", "1 G", UiTheme.Text, ShopPriceWidth);
+            UiFactory.Size(v.ItemRowTemplate.gameObject, prefW: PoolItemWidth, minW: PoolItemWidth, flexW: 0);   // not across the whole column: the price stays near the name
+            v.ItemRowTemplate.gameObject.SetActive(false);   // the view makes a copy of it for each item
+            v.ItemEmptyText = UiFactory.Text("Empty", sr.transform, ItemText.PoolEmpty, F1, UiTheme.Muted, TextAlignmentOptions.Center, FontStyles.Normal, true);
+            UiFactory.Stretch(v.ItemEmptyText.rectTransform, 40, 40, 40, 40);
+            v.ItemEmptyText.gameObject.SetActive(false);
+
+            Divider(root.transform);
+            v.ItemNoteText = UiFactory.Text("Note", root.transform, ItemText.PoolNote, F1, UiTheme.Muted, TextAlignmentOptions.TopLeft, FontStyles.Normal, true);
+            UiFactory.Size(v.ItemNoteText.gameObject, flexH: 0);
+            root.SetActive(false);
+        }
+
+        /// <summary>
+        /// Puts the item list into the deck builder's card pool as it is, without rebuilding the rest
+        /// of its UI: the Item button is shown, and the list it opens (Pool/.../Items, after the card
+        /// grid) is made again (an old one is replaced) and given to the pool. Everything else in the
+        /// scene stays as it was.
+        /// </summary>
+        [MenuItem("UTCG/Add Item List To Deck Builder")]
+        public static void AddItemListToDeckBuilderMenu()
+        {
+            if (EditorApplication.isPlayingOrWillChangePlaymode)
+            {
+                EditorUtility.DisplayDialog("UTCG", "Leave Play mode first.", "OK");
+                return;
+            }
+            if (!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;
+            AddItemListToDeckBuilder();
+        }
+
+        /// <summary>The batch-mode form of the menu item: -executeMethod UTCG.EditorTools.UtcgUiBuilder.AddItemListToDeckBuilder</summary>
+        public static void AddItemListToDeckBuilder()
+        {
+            var scene = EditorSceneManager.OpenScene(DeckBuilderScenePath, OpenSceneMode.Single);
+            UiFactory.Font = EnsureFont();
+            var pool = Object.FindFirstObjectByType<CardPoolView>(FindObjectsInactive.Include);
+            var cards = pool != null && pool.Content != null ? pool.Content.GetComponentInParent<ScrollRect>(true) : null;
+            if (cards == null)
+            {
+                Debug.LogError("UTCG: " + DeckBuilderScenePath + " has no card pool. Use UTCG > Rebuild Deck Builder UI instead.");
+                return;
+            }
+            var content = cards.transform.parent;
+            var old = content.Find("Items");
+            if (old != null) Object.DestroyImmediate(old.gameObject);
+
+            pool.CardsRoot = cards.gameObject;
+            BuildPoolItems(content, pool);
+            UiFactory.SetLayerRecursively(pool.ItemsRoot, UiLayer);
+            var itemButton = pool.FilterButtons[(int)CardPoolView.Filter.Item];
+            if (itemButton != null) itemButton.gameObject.SetActive(true);
+
+            EditorUtility.SetDirty(pool);
+            EditorSceneManager.MarkSceneDirty(scene);
+            EditorSceneManager.SaveScene(scene, DeckBuilderScenePath);
+            AssetDatabase.SaveAssets();
+            Debug.Log("UTCG: item list added to the card pool of " + DeckBuilderScenePath);
         }
 
         // ---------- right, top: the card under the pointer ----------
@@ -714,6 +805,10 @@ namespace UTCG.EditorTools
                 var none = UiFactory.Text("Empty" + i, list, "  ยังไม่มีการ์ด", F1, UiTheme.LineStrong, TextAlignmentOptions.Left, FontStyles.Normal, false);
                 UiFactory.Size(none.gameObject, prefH: Line);
                 v.Empties[i] = none.gameObject;
+                if (SavedDeck.HasSection((DeckSection)i)) continue;
+                v.Headers[i].gameObject.SetActive(false);   // items: bought in the shop, no part of a deck
+                rows.SetActive(false);
+                none.gameObject.SetActive(false);
             }
             v.RowPrefab = rowPrefab;
             return v;

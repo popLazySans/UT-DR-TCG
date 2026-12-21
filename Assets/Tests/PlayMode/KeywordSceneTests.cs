@@ -45,7 +45,7 @@ namespace UTCG.Tests.PlayMode
             Assert.IsNotNull(ctrl, "scene must contain a GameController");
             Assert.IsTrue(ctrl.enabled);
             // these tests act and look in the same frame: a used card takes effect at once, unless a test turns the show on
-            ctrl.Feel.BotCardShowTime = 0f; ctrl.Feel.MyCardShowTime = 0f;
+            ctrl.Feel.BotCardShowTime = 0f; ctrl.Feel.MyCardShowTime = 0f; ctrl.Feel.TrapShowTime = 0f;
             ctrl.BotDelay = 0.01f;
         }
 
@@ -385,6 +385,7 @@ namespace UTCG.Tests.PlayMode
             StringAssert.Contains(GameEngine.CellName(free[0].r, free[0].c), ctrl.HintText.text);
             AssertHintFits(ctrl, "a summon with a Show off target on show");
             hp = botSoul.Hp;
+            ctrl.Feel.QueueDuringShow = false;   // so that the next input ends the show (on, it would go into the queue)
             ctrl.OnPhaseButton();   // the next input ends the show: the card takes effect
             Assert.IsNull(st.Pending);
             Assert.IsNotNull(st.UnitAt(free[0].r, free[0].c));
@@ -548,7 +549,8 @@ namespace UTCG.Tests.PlayMode
             ctrl.Render();
             Assert.AreEqual("Trap Shot", show.ShownName);
 
-            // the next input ends the show: the trap lies there now
+            // the next input ends the show (with Queue During Show off; on, it would go into the queue): the trap lies there now
+            ctrl.Feel.QueueDuringShow = false;
             var mySoul = st.SoulOf(ME);
             ctrl.OnCell(mySoul.Row, mySoul.Col);
             Assert.IsNull(st.Pending);
@@ -556,21 +558,25 @@ namespace UTCG.Tests.PlayMode
             Assert.AreEqual(0, me.Actived.Count);
             Assert.IsFalse(show.IsShowing);
 
-            // its pile says so: mine by name, of the bot's only that it lies there
-            StringAssert.Contains("กับดักที่วางไว้ 1 ใบ", ctrl.ActivedMe.Tooltip.Text);
-            StringAssert.Contains("Trap Shot", ctrl.ActivedMe.Tooltip.Text);
-            StringAssert.Contains("เมื่อเริ่มเทิร์นของ" + botName, ctrl.ActivedMe.Tooltip.Text, "and what it waits for");
+            // its pile says so (the TRAP pile, TRAPS.md): mine by name, of the bot's only how many lie there
+            Assert.AreEqual("1", ctrl.TrapMe.CountText.text);
+            StringAssert.Contains("กับดักที่วางไว้ 1 ใบ", ctrl.TrapMe.Tooltip.Text);
+            StringAssert.Contains("Trap Shot", ctrl.TrapMe.Tooltip.Text);
+            StringAssert.Contains("เมื่อเริ่มเทิร์นของ" + botName, ctrl.TrapMe.Tooltip.Text, "and what it waits for");
+            Assert.IsFalse(ctrl.ActivedMe.Tooltip.Text.Contains("กับดัก"), "the Actived zone holds the traps that took effect, not these");
             Assert.IsFalse(ctrl.ActivedBot.Tooltip.Text.Contains("กับดัก"));
             Assert.IsFalse(ctrl.KilledMe.Tooltip.Text.Contains("กับดัก"), "the Killed zone has nothing to do with traps");
             st.Players[BOT].Traps.Add(new CardInstance(st.NextIid++, trapCard.cardId));
             ctrl.Render();
-            StringAssert.Contains("กับดักที่วางไว้ 1 ใบ (คว่ำอยู่)", ctrl.ActivedBot.Tooltip.Text);
-            Assert.IsFalse(ctrl.ActivedBot.Tooltip.Text.Contains("Trap Shot"));
+            Assert.AreEqual("1", ctrl.TrapBot.CountText.text);
+            StringAssert.Contains("คว่ำอยู่ 1 ใบ ไม่รู้ว่าเป็นใบไหน", ctrl.TrapBot.Tooltip.Text);
+            Assert.IsFalse(ctrl.TrapBot.Tooltip.Text.Contains("Trap Shot"));
             st.Players[BOT].Traps.Clear();
             ctrl.Render();
 
             // my turn ends: the trap takes effect as the bot's turn begins, face up on show for a moment
-            ctrl.Feel.MyCardShowTime = 0.4f;
+            ctrl.Feel.QueueDuringShow = true;
+            ctrl.Feel.TrapShowTime = 0.4f;   // its show has its own time (Trap Show Time), whatever the cards' times are
             ctrl.BotDelay = 2f;   // the bot's first move comes after the show
             Assert.IsTrue(ctrl.DoAction(GameAction.EndAct()));
             int botUnitsHp = 0;
@@ -634,10 +640,12 @@ namespace UTCG.Tests.PlayMode
             st.Pending = mine;
             ctrl.Render();
             var mySoul = st.SoulOf(ME);
+            ctrl.Feel.QueueDuringShow = false;   // so that the next input ends the show (on, it would go into the queue)
             ctrl.OnCell(mySoul.Row, mySoul.Col);   // the next input ends the show
+            ctrl.Feel.QueueDuringShow = true;
             Assert.IsNull(st.Pending);
             Assert.AreEqual(1, me.Traps.Count);
-            StringAssert.Contains(waits, ctrl.ActivedMe.Tooltip.Text, "its pile says what it waits for");
+            StringAssert.Contains(waits, ctrl.TrapMe.Tooltip.Text, "its pile says what it waits for");
             // whatever a trap waits for, its line in the tooltip is not too wide for the box (a name as long as "Just Acting")
             var tip = Object.FindFirstObjectByType<TooltipView>(FindObjectsInactive.Include);
             Assert.IsNotNull(tip);
@@ -657,7 +665,7 @@ namespace UTCG.Tests.PlayMode
             // my turn ends and the bot's begins: this trap stays where it lies
             Give(ctrl, Make(CardType.Monster, "Bot Dog", CardKeyword.None), BOT);
             bot.MaxD = 8;   // enough D for whatever monster comes first in its hand
-            ctrl.Feel.MyCardShowTime = 1f;
+            ctrl.Feel.TrapShowTime = 1f;
             ctrl.BotDelay = 0.3f;
             Assert.IsTrue(ctrl.DoAction(GameAction.EndAct()));
             int killed = bot.Killed.Count;
@@ -686,6 +694,177 @@ namespace UTCG.Tests.PlayMode
             timeout = 3f;
             while (ctrl.ShownTrap != null && timeout > 0f) { timeout -= Time.unscaledDeltaTime; yield return null; }
             Assert.IsNull(ctrl.ShownTrap, "the show of a trap ends by itself");
+        }
+
+        [UnityTest]
+        public IEnumerator QueueDuringShow_MovesMadeWhileACardIsOnShow_AreDoneInOrder_EachCardShownWhole_AndTheBotWaits()
+        {
+            yield return LoadGameScene();
+            var ctrl = Controller();
+            yield return StartMyTurn(ctrl);
+            var st = ctrl.State;
+            var me = st.Players[ME];
+            var show = ctrl.PlayedCard;
+            Assert.IsTrue(ctrl.Feel.QueueDuringShow, "on in the scene");
+            var trapCard = Make(CardType.Action, "Wait Trap", CardKeyword.Trap, EffectKind.Damage, 1, EffectTarget.Enemy);
+            var dogCard = Make(CardType.Monster, "Queue Dog", CardKeyword.None);
+            var first = Give(ctrl, trapCard);
+            var second = Give(ctrl, trapCard);
+            var dog1 = Give(ctrl, dogCard);
+            var dog2 = Give(ctrl, dogCard);
+            var mySoul = st.SoulOf(ME);
+            var free = GameEngine.PlaceCells(st, ME);
+            Assert.Greater(free.Count, 1);
+            var cell = free[0];
+            const float time = 0.6f;
+            ctrl.Feel.MyCardShowTime = time;
+            ctrl.Feel.TrapShowTime = time;
+
+            // my card on show: the hand stays lit, and what I play meanwhile goes into the queue
+            ctrl.OnHandCard(first, trapCard, true);
+            float start = Time.time;
+            Assert.IsNotNull(st.Pending);
+            Assert.IsTrue(ctrl.ShowHoldsGame);
+            CardView last = null;
+            foreach (var view in ctrl.Hand.Content.GetComponentsInChildren<CardView>(false)) last = view;
+            Assert.IsNotNull(last);
+            Assert.AreEqual(1f, last.Group.alpha, "the hand is not dimmed while a card is on show");
+            Assert.IsTrue(ctrl.CanStillAct(), "the phase button does not turn pink");
+            ctrl.OnHandCard(second, trapCard, true);
+            Assert.AreEqual(first.Iid, st.Pending.Inst.Iid, "the card on show is still the first one");
+            Assert.AreEqual(1, ctrl.Queued.Count, "the second card is in the queue");
+            Assert.AreEqual(second.Iid, ctrl.Queued[0].Iid);
+            Assert.IsNotNull(me.FindInHand(second.Iid), "in the game it is still in the hand until its turn comes");
+            Assert.IsFalse(ctrl.DoAction(GameAction.Play(second.Iid)), "the same card only once");
+            Assert.AreEqual(GameController.AlreadyQueuedReason, ctrl.HintText.text);
+            ctrl.OnHandCard(dog1, dogCard, true);
+            ctrl.OnCell(cell.r, cell.c);
+            Assert.AreEqual(2, ctrl.Queued.Count, "a monster too, on its cell");
+            Assert.AreEqual(ActionType.Summon, ctrl.Queued[1].Type);
+            Assert.IsNull(st.UnitAt(cell.r, cell.c), "not on the board yet");
+            int views = ctrl.Hand.Content.GetComponentsInChildren<CardView>(false).Length;
+            Assert.AreEqual(me.Hand.Count - 2, views, "the cards of the queue have left the hand on screen");
+            Assert.AreEqual("D " + (me.D - 2) + "/" + me.MaxD, ctrl.TurnPanel.DText.text, "and their D counts as spent");
+            StringAssert.EndsWith(GameController.QueueNoteOf(2), show.TitleText.text, "the card on show says how many wait");
+
+            // another monster cannot be put on the cell the first one waits for
+            ctrl.OnHandCard(dog2, dogCard, true);
+            var marks = ctrl.ComputeHighlights();
+            Assert.Greater(marks.Place.Count, 0, "the cells to pick are shown while the card is on show");
+            Assert.IsFalse(marks.Place.Contains(Highlights.Key(cell.r, cell.c)), "not the cell of the monster in the queue");
+            Assert.AreEqual(free.Count - 1, marks.Place.Count);
+            ctrl.OnCell(cell.r, cell.c);
+            Assert.AreEqual(2, ctrl.Queued.Count, "a click on that cell queues nothing");
+            Assert.IsTrue(ctrl.Sel.IsNone);
+
+            // looking does not end the show
+            ctrl.ToggleItemMenu();
+            Assert.IsTrue(ctrl.ItemMenu.IsOpen, "the bag opens to be looked at");
+            ctrl.ToggleItemMenu();
+            Assert.IsFalse(ctrl.ItemMenu.IsOpen);
+            Assert.AreEqual(first.Iid, st.Pending.Inst.Iid, "looking did not end the show");
+
+            // the phase button goes into the queue too; after it nothing more can be queued
+            ctrl.OnPhaseButton();
+            Assert.AreEqual(Phase.Act, st.Phase, "not yet");
+            Assert.AreEqual(3, ctrl.Queued.Count);
+            Assert.AreEqual(ActionType.EndAct, ctrl.Queued[2].Type);
+            StringAssert.Contains("Fight phase", ctrl.HintText.text);
+            AssertHintFits(ctrl, "the phase button in the queue");
+            Assert.IsFalse(ctrl.DoAction(GameAction.Play(dog2.Iid)));
+            Assert.AreEqual(GameController.ShowWaitReason, ctrl.HintText.text);
+            Assert.AreEqual(3, ctrl.Queued.Count);
+
+            // each card of the queue is shown for its whole time, one after the other, and then the phase changes
+            float timeout = 3f;
+            while (st.Pending != null && st.Pending.Inst.Iid == first.Iid && timeout > 0f) { timeout -= Time.unscaledDeltaTime; yield return null; }
+            Assert.GreaterOrEqual(Time.time - start, time - 0.05f, "the first card was shown whole");
+            Assert.AreEqual(1, me.Traps.Count, "and took effect");
+            Assert.IsNotNull(st.Pending, "then the next card of the queue is on show");
+            Assert.AreEqual(second.Iid, st.Pending.Inst.Iid);
+            Assert.AreEqual(2, ctrl.Queued.Count);
+            StringAssert.EndsWith(GameController.QueueNoteOf(2), show.TitleText.text);
+            start = Time.time;
+            timeout = 3f;
+            while (st.Pending != null && st.Pending.Inst.Iid == second.Iid && timeout > 0f) { timeout -= Time.unscaledDeltaTime; yield return null; }
+            Assert.GreaterOrEqual(Time.time - start, time - 0.05f, "the second card was shown whole");
+            Assert.AreEqual(2, me.Traps.Count);
+            Assert.IsNotNull(st.Pending);
+            Assert.AreEqual(dog1.Iid, st.Pending.Inst.Iid, "then the monster");
+            Assert.AreEqual(Phase.Act, st.Phase, "the phase button waits for its turn");
+            start = Time.time;
+            timeout = 3f;
+            while (st.Pending != null && timeout > 0f) { timeout -= Time.unscaledDeltaTime; yield return null; }
+            Assert.GreaterOrEqual(Time.time - start, time - 0.05f, "the monster was shown whole");
+            Assert.IsNotNull(st.UnitAt(cell.r, cell.c), "the monster is on its cell");
+            Assert.AreEqual(Phase.Fight, st.Phase, "and then the phase button was carried out");
+            Assert.AreEqual(0, ctrl.Queued.Count);
+            Assert.IsFalse(ctrl.ShowHoldsGame);
+            Assert.IsFalse(show.IsShowing);
+            Assert.AreEqual("D " + me.D + "/" + me.MaxD, ctrl.TurnPanel.DText.text);
+
+            // a trap of the bot's on show in my turn holds my moves as well; a move that cannot be done
+            // any more when its turn comes is dropped, and the hint says why
+            Assert.AreEqual(0f, ctrl.Feel.BotCardShowTime, "the bot's cards are not shown here: a trap has its own time (Trap Show Time)");
+            st.Events.Add(new GameEvent { Type = GameEventType.TrapSprung, Player = BOT, Cid = trapCard.cardId, Uid = mySoul.Uid, R = mySoul.Row, C = mySoul.Col });
+            ctrl.Render();
+            Assert.IsNotNull(ctrl.ShownTrap);
+            Assert.IsTrue(ctrl.ShowHoldsGame);
+            Assert.IsTrue(ctrl.DoAction(GameAction.Draw(DrawSource.Deck)), "into the queue");
+            timeout = 3f;
+            while (ctrl.ShownTrap != null && timeout > 0f) { timeout -= Time.unscaledDeltaTime; yield return null; }
+            Assert.IsNull(ctrl.ShownTrap);
+            Assert.AreEqual(0, ctrl.Queued.Count);
+            StringAssert.StartsWith(GameController.QueueDroppedPrefix, ctrl.HintText.text, "a draw in the Fight phase is dropped");
+            Assert.AreEqual(UiTheme.Soul, ctrl.HintText.color, "in red");
+            AssertHintFits(ctrl, "a move dropped from the queue");
+
+            // the turn is ended during a show: the bot's turn begins once the show is over
+            st.Events.Add(new GameEvent { Type = GameEventType.TrapSprung, Player = BOT, Cid = trapCard.cardId, Uid = mySoul.Uid, R = mySoul.Row, C = mySoul.Col });
+            ctrl.Render();
+            start = Time.time;
+            ctrl.BotDelay = 0.01f;
+            ctrl.OnPhaseButton();
+            Assert.AreEqual(1, ctrl.Queued.Count);
+            Assert.AreEqual(ActionType.EndTurn, ctrl.Queued[0].Type);
+            StringAssert.Contains("จบเทิร์นแล้ว", ctrl.HintText.text);
+            AssertHintFits(ctrl, "the turn ended into the queue");
+            int frames = 0;
+            timeout = 3f;
+            while (ctrl.ShownTrap != null && ctrl.ShownTrap.Player == BOT && timeout > 0f)
+            {
+                Assert.AreEqual(ME, st.Current, "still my turn while the show is on");
+                frames++;
+                timeout -= Time.unscaledDeltaTime;
+                yield return null;
+            }
+            Assert.Greater(frames, 1);
+            Assert.GreaterOrEqual(Time.time - start, time - 0.05f, "after the whole show");
+            Assert.AreEqual(BOT, st.Current, "then my turn ended");
+            Assert.AreEqual(0, ctrl.Queued.Count);
+
+            // my traps take effect as the bot's turn begins: the bot waits for their whole show before its first move
+            Assert.IsNotNull(ctrl.ShownTrap, "one of my traps is on show");
+            Assert.AreEqual(ME, ctrl.ShownTrap.Player);
+            start = Time.time;
+            var phase = st.Phase;
+            int log = st.Log.Count;
+            frames = 0;
+            timeout = 4f;
+            while (ctrl.ShownTrap != null && timeout > 0f)
+            {
+                Assert.AreEqual(phase, st.Phase, "the bot has not moved yet");
+                Assert.AreEqual(log, st.Log.Count, "nothing new in the log");
+                frames++;
+                timeout -= Time.unscaledDeltaTime;
+                yield return null;
+            }
+            Assert.IsNull(ctrl.ShownTrap);
+            Assert.Greater(frames, 1);
+            Assert.GreaterOrEqual(Time.time - start, time - 0.05f);
+            timeout = 3f;
+            while (st.Log.Count == log && timeout > 0f) { timeout -= Time.unscaledDeltaTime; yield return null; }
+            Assert.Greater(st.Log.Count, log, "then the bot plays on");
         }
 
         [UnityTest]

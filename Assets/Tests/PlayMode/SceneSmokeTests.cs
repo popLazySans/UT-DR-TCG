@@ -36,7 +36,7 @@ namespace UTCG.Tests.PlayMode
             // These tests act and look in the same frame, so a used card takes effect at once;
             // the test about the card show turns the show on again.
             var ctrl = Object.FindFirstObjectByType<GameController>();
-            if (ctrl != null && ctrl.Feel != null) { ctrl.Feel.BotCardShowTime = 0f; ctrl.Feel.MyCardShowTime = 0f; }
+            if (ctrl != null && ctrl.Feel != null) { ctrl.Feel.BotCardShowTime = 0f; ctrl.Feel.MyCardShowTime = 0f; ctrl.Feel.TrapShowTime = 0f; }
         }
 
         [UnityTearDown]
@@ -92,6 +92,7 @@ namespace UTCG.Tests.PlayMode
             Assert.IsNotNull(ctrl.SoulBar, "the bar of the Soul's skill");
             Assert.IsNotNull(ctrl.KilledBot, "the bot's Killed zone"); Assert.IsNotNull(ctrl.ActivedBot, "the bot's Actived zone");
             Assert.IsNotNull(ctrl.KilledMe, "my Killed zone"); Assert.IsNotNull(ctrl.ActivedMe, "my Actived zone");
+            Assert.IsNotNull(ctrl.TrapBot, "the bot's Trap zone (TRAPS.md)"); Assert.IsNotNull(ctrl.TrapMe, "my Trap zone");
             Assert.IsNotNull(ctrl.ZoneViewer, "the viewer that shows the cards of a zone");
             Assert.IsNotNull(ctrl.ZoneViewer.CardPrefab);
             Assert.IsNotNull(ctrl.Souls, "the controller has the Soul Library asset");
@@ -103,7 +104,7 @@ namespace UTCG.Tests.PlayMode
             Assert.IsNotNull(TooltipView.Current, "the scene has a tooltip");
             Assert.AreEqual(_scene, TooltipView.Current.gameObject.scene);
 
-            // the piles: the bot's run deck, item deck, boss from the top; the player's are the mirror image
+            // the piles: the bot's run deck, bag (where the item deck was), boss from the top; the player's are the mirror image
             Assert.AreEqual(GameController.BOT_IDX, ctrl.DecksBot.Player);
             Assert.AreEqual(GameController.ME, ctrl.DecksMe.Player);
             Canvas.ForceUpdateCanvases();
@@ -112,7 +113,17 @@ namespace UTCG.Tests.PlayMode
             AssertTopToBottom("my piles", ctrl.DecksMe.Boss, ctrl.DecksMe.ItemDeck, ctrl.DecksMe.Deck);
             var st = ctrl.State;
             Assert.AreEqual(st.Players[GameController.ME].Deck.Count.ToString(), ctrl.DecksMe.Deck.CountText.text);
-            Assert.AreEqual(st.Players[GameController.ME].ItemDeck.Count.ToString(), ctrl.DecksMe.ItemDeck.CountText.text);
+            Assert.AreEqual(st.Players[GameController.ME].Bag.Count.ToString(), ctrl.DecksMe.ItemDeck.CountText.text, "the bag: how many items it holds");
+            Assert.AreEqual(PlayerDecksView.BagTitle, ctrl.DecksMe.ItemDeck.TitleText.text, "with the item shop the item deck is the bag");
+            Assert.AreEqual(PlayerDecksView.BagTitle, ctrl.DecksBot.ItemDeck.TitleText.text);
+            Assert.IsNotNull(ctrl.Shop, "the shop window");
+            Assert.IsNotNull(ctrl.ShopPile, "the SHOP block beside the board");
+            Assert.IsTrue(ctrl.ShopPile.gameObject.activeInHierarchy, "the shop is on (Rules.ItemShop)");
+            Assert.AreEqual(st.Shop.Count.ToString(), ctrl.ShopPile.CountText.text, "a whole shop on sale");
+            Assert.IsNotNull(ctrl.ShopPile.BotBoughtText, "what the bot buys floats up above the SHOP block");
+            Assert.IsNotNull(ctrl.ShopPile.MyBoughtText, "what the player buys floats up under it");
+            Assert.IsFalse(ctrl.ShopPile.BotBoughtText.enabled || ctrl.ShopPile.MyBoughtText.enabled, "nothing has been bought yet");
+            Assert.IsFalse(ctrl.ShopPile.BotBoughtText.raycastTarget || ctrl.ShopPile.MyBoughtText.raycastTarget, "the floating names take no clicks");
             Assert.AreEqual(st.Players[GameController.BOT_IDX].Deck.Count.ToString(), ctrl.DecksBot.Deck.CountText.text);
             Assert.AreEqual(st.FieldDeck.Count.ToString(), ctrl.Field.DeckCountText.text);
             Assert.AreEqual(st.Cards[st.FieldCard.Cid].cardName, ctrl.Field.NameText.text);
@@ -126,6 +137,8 @@ namespace UTCG.Tests.PlayMode
             Assert.IsFalse(ctrl.Preview.IsShowing, "nothing is selected yet");
             Assert.IsFalse(ctrl.PlayedCard.IsShowing, "no card has been used yet");
             Assert.IsFalse(ctrl.ZoneViewer.IsOpen, "no zone is being looked into");
+            Assert.IsFalse(ctrl.ItemMenu.IsOpen, "the item menu starts closed");
+            Assert.IsFalse(ctrl.Shop.IsOpen, "the shop starts closed");
 
             Assert.AreEqual(GameState.Rows * GameState.Cols, ctrl.Board.GetComponentsInChildren<CellView>(true).Length);
             for (int r = 0; r < GameState.Rows; r++)
@@ -181,7 +194,7 @@ namespace UTCG.Tests.PlayMode
             AssertHitsInside(ctrl.TopBar.RulesButton.transform, "rules button");
             AssertHitsInside(ctrl.TopBar.RestartButton.transform, "restart button");
             AssertHitsInside(ctrl.DecksMe.Deck.transform, "my deck");
-            AssertHitsInside(ctrl.DecksMe.ItemDeck.transform, "my item deck");
+            AssertHitsInside(ctrl.DecksMe.ItemDeck.transform, "my bag");
             AssertHitsInside(ctrl.DecksMe.Boss.transform, "my boss");
             AssertHitsInside(ctrl.DecksBot.Boss.transform, "the bot's boss (tooltip)");
             AssertHitsInside(ctrl.Field.DeckTooltip.transform, "field deck (tooltip)");
@@ -190,6 +203,9 @@ namespace UTCG.Tests.PlayMode
             AssertHitsInside(ctrl.ActivedBot.transform, "the bot's Actived zone (tooltip)");
             AssertHitsInside(ctrl.KilledMe.transform, "my Killed zone (tooltip)");
             AssertHitsInside(ctrl.ActivedMe.transform, "my Actived zone (tooltip)");
+            AssertHitsInside(ctrl.TrapBot.transform, "the bot's Trap zone (tooltip)");
+            AssertHitsInside(ctrl.TrapMe.transform, "my Trap zone (tooltip)");
+            AssertHitsInside(ctrl.ShopPile.transform, "the SHOP block");
             AssertHitsInside(ctrl.TurnPanel.PhaseButton.transform, "phase button");
             AssertHitsInside(ctrl.Log.ToggleButton.transform, "LOG button");
 
@@ -274,12 +290,32 @@ namespace UTCG.Tests.PlayMode
                 { "hint", WorldRect(ctrl.HintText) }, { "Soul bar", WorldRect(ctrl.SoulBar) }, { "turn panel", WorldRect(ctrl.TurnPanel) },
                 { "bot Killed zone", WorldRect(ctrl.KilledBot) }, { "bot Actived zone", WorldRect(ctrl.ActivedBot) },
                 { "my Killed zone", WorldRect(ctrl.KilledMe) }, { "my Actived zone", WorldRect(ctrl.ActivedMe) },
+                { "SHOP block", WorldRect(ctrl.ShopPile) },
+                { "bot Trap zone", WorldRect(ctrl.TrapBot) }, { "my Trap zone", WorldRect(ctrl.TrapMe) },
             };
             var names = new List<string>(blocks.Keys);
             for (int i = 0; i < names.Count; i++)
                 for (int j = i + 1; j < names.Count; j++)
                     Assert.IsFalse(blocks[names[i]].Overlaps(blocks[names[j]]),
                         names[i] + " " + blocks[names[i]] + " overlaps " + names[j] + " " + blocks[names[j]]);
+
+            // the SHOP block: in the column of the Actived zones, halfway between them, right of the board
+            AssertTopToBottom("the column right of the board", ctrl.ActivedBot, ctrl.ShopPile, ctrl.ActivedMe);
+            Assert.Less(Mathf.Abs(blocks["SHOP block"].xMin - blocks["my Actived zone"].xMin), 0.5f, "as far from the board as the Actived zones");
+            Assert.Less(Mathf.Abs(blocks["SHOP block"].width - blocks["my Actived zone"].width), 0.5f, "and as wide");
+            Assert.Less(Mathf.Abs((blocks["SHOP block"].center.y - blocks["board"].center.y)), 2f, "halfway up the board");
+
+            // the TRAP piles (TRAPS.md): in the column of the Killed zones, between them, left of the board; the bot's
+            // under the bot's Killed pile, mine over mine, each as large as a Killed pile
+            AssertTopToBottom("the column left of the board", ctrl.KilledBot, ctrl.TrapBot, ctrl.TrapMe, ctrl.KilledMe);
+            foreach (var trap in new[] { "bot Trap zone", "my Trap zone" })
+            {
+                Assert.Less(Mathf.Abs(blocks[trap].xMin - blocks["my Killed zone"].xMin), 0.5f, trap + ": as far from the board as the Killed zones");
+                Assert.Less(Mathf.Abs(blocks[trap].width - blocks["my Killed zone"].width), 0.5f, trap + ": as wide");
+                Assert.Less(Mathf.Abs(blocks[trap].height - blocks["my Killed zone"].height), 0.5f, trap + ": as high");
+            }
+            Assert.Less(Mathf.Abs((blocks["bot Killed zone"].yMin - blocks["bot Trap zone"].yMax) - (blocks["my Trap zone"].yMin - blocks["my Killed zone"].yMax)), 0.5f,
+                "as far from the Killed pile of their side, both");
 
             // the right column from the top: LOG button, card preview, hint, the Soul bar, D and the phase button
             var board = blocks["board"];
@@ -304,7 +340,8 @@ namespace UTCG.Tests.PlayMode
 
             // Draw phase: the player's own decks are the draw buttons, the phase button waits
             Assert.IsTrue(ctrl.DecksMe.Deck.Button.interactable, "my deck can be clicked to draw");
-            Assert.IsTrue(ctrl.DecksMe.ItemDeck.Button.interactable, "my item deck can be clicked to draw");
+            Assert.IsTrue(ctrl.DecksMe.ItemDeck.Button.interactable, "my bag can be clicked: it opens the item menu");
+            Assert.IsTrue(ctrl.ShopPile.Button.interactable, "the SHOP block can be clicked: it opens the shop");
             Assert.IsFalse(ctrl.DecksBot.Deck.Button.interactable, "the bot's deck is not mine to draw from");
             Assert.IsFalse(ctrl.TurnPanel.PhaseButton.interactable, "draw before moving on");
             int hand = me.Hand.Count, deck = me.Deck.Count;
@@ -393,11 +430,12 @@ namespace UTCG.Tests.PlayMode
             AssertColour(UiTheme.Bot, ctrl.DecksBot.Deck.TitleText.color, "the bot deck's title");
             AssertColour(UiTheme.Bot, ctrl.TopBar.BotText.color, "the bot's pill in the top bar");
 
-            // Draw phase: the two decks that can be drawn from are framed orange like buttons (a choice between two), nothing else is
-            AssertColour(UiTheme.Button, ctrl.DecksMe.Deck.Border.color, "my deck while it can be drawn from");
-            AssertColour(UiTheme.Button, ctrl.DecksMe.ItemDeck.Border.color, "my item deck while it can be drawn from");
-            AssertColour(UiTheme.Button, ctrl.DecksMe.Deck.SubText.color, "the 'click to draw' line");
-            AssertColour(UiTheme.Button, ctrl.DecksMe.ItemDeck.SubText.color, "the 'click to draw' line of the item deck");
+            // Draw phase: the main deck is the only one drawn from (items come from the shop), so it is
+            // framed pink: it has to be pressed to go on. The bag waits, grey, until an item can be used
+            AssertColour(UiTheme.Forced, ctrl.DecksMe.Deck.Border.color, "my deck while it has to be drawn from");
+            AssertColour(UiTheme.LineStrong, ctrl.DecksMe.ItemDeck.Border.color, "my bag: not drawn from");
+            AssertColour(UiTheme.Forced, ctrl.DecksMe.Deck.SubText.color, "the 'click to draw' line");
+            AssertColour(UiTheme.Muted, ctrl.DecksMe.ItemDeck.SubText.color, "the line of the bag");
             AssertColour(UiTheme.LineStrong, ctrl.DecksBot.Deck.Border.color, "the bot's deck");
             Assert.IsFalse(ctrl.TurnPanel.PhaseButton.interactable);
             ctrl.DecksMe.Deck.Button.onClick.Invoke();
@@ -408,13 +446,14 @@ namespace UTCG.Tests.PlayMode
             Assert.IsTrue(ctrl.CanStillAct(), "seed 7 deals a monster that 1 D pays for");
             AssertColour(UiTheme.Button, ctrl.TurnPanel.PhaseBorder.color, "phase button with a playable card");
             AssertColour(UiTheme.Button, ctrl.TurnPanel.PhaseLabel.color, "phase label with a playable card");
-            // ...play everything that can be played...
+            // ...play everything in the hand that can be played...
             for (int guard = 0; guard < 12 && ctrl.CanStillAct(); guard++)
             {
                 CardInstance next = null;
                 foreach (var inst in me.Hand)
                 {
                     var card = st.Cards[inst.Cid];
+                    if (card.cardType == CardType.Item) continue;   // used from the item menu, not from the hand
                     int cost = card.Cost;
                     if (me.D < cost) continue;
                     if (card.cardType == CardType.Monster && GameEngine.PlaceCells(st, GameController.ME).Count == 0) continue;
@@ -422,7 +461,7 @@ namespace UTCG.Tests.PlayMode
                     next = inst;
                     break;
                 }
-                Assert.IsNotNull(next, "CanStillAct says a card can be played");
+                if (next == null) break;
                 var def = st.Cards[next.Cid];
                 if (def.cardType == CardType.Monster)
                 {
@@ -433,7 +472,17 @@ namespace UTCG.Tests.PlayMode
                     Assert.IsTrue(ctrl.DoAction(GameAction.Play(next.Iid, GameEngine.ValidTargets(st, GameController.ME, def.cardId)[0])));
                 else Assert.IsTrue(ctrl.DoAction(GameAction.Play(next.Iid)));
             }
-            // ...and pink once the button is all that is left: it has to be pressed to go on
+            // ...an item of the bag is one more thing to do: still orange, and the hint says where it is...
+            me.Bag.Add(new CardInstance(st.NextIid++, CardDatabase.Pie));   // as if bought
+            ctrl.Render();
+            Assert.IsTrue(GameEngine.CanUseAnyItem(st, GameController.ME), "the Pie can be used");
+            Assert.IsTrue(ctrl.CanStillAct(), "an item can still be used");
+            AssertColour(UiTheme.Button, ctrl.TurnPanel.PhaseBorder.color, "phase button while an item can be used");
+            StringAssert.Contains("กดกระเป๋าเพื่อใช้ไอเทม", ctrl.HintText.text);
+            // ...and pink once the button is all that is left (no item either): it has to be pressed to go on
+            var items = new List<CardInstance>(me.Bag);
+            me.Bag.Clear();
+            ctrl.Render();
             Assert.AreEqual(Phase.Act, st.Phase);
             Assert.IsFalse(ctrl.CanStillAct(), "nothing in hand can be played any more");
             Assert.IsTrue(ctrl.TurnPanel.PhaseButton.interactable);
@@ -468,6 +517,8 @@ namespace UTCG.Tests.PlayMode
             AssertColour(UiTheme.LineStrong, bossBlock.Border.color, "a boss that cannot be summoned does not light up under the pointer");
             ExecuteEvents.Execute(bossBlock.Button.gameObject, bossPointer, ExecuteEvents.pointerExitHandler);
             AssertColour(UiTheme.Forced, ctrl.TurnPanel.PhaseBorder.color, "phase button once the boss is out of reach again");
+            me.Bag.AddRange(items);   // the items back: they play no part in the Fight phase
+            ctrl.Render();
 
             // Fight phase: the Soul skill is still unused -> orange; the monsters summoned this turn cannot act
             ctrl.TurnPanel.PhaseButton.onClick.Invoke();
@@ -555,18 +606,19 @@ namespace UTCG.Tests.PlayMode
             Assert.IsFalse(phaseSkin.IsLit, "a button that cannot be pressed does not light up");
             AssertColour(UiTheme.Line, ctrl.TurnPanel.PhaseBorder.color, "phase button that cannot be pressed, under the pointer");
 
-            // a deck that can be drawn from: orange, yellow under the pointer, orange again when it leaves
+            // the deck that has to be drawn from (the only one: items come from the shop): pink, yellow
+            // under the pointer, pink again when it leaves
             var deck = ctrl.DecksMe.Deck;
             Assert.AreSame(deck.Button.GetComponent<ButtonSkin>(), deck.Skin, "a deck has its ButtonSkin");
             AssertColour(UiTheme.ButtonLit, deck.Skin.Lit, "deck: lit colour");
-            AssertColour(UiTheme.Button, deck.Border.color, "deck to draw from, at rest");
+            AssertColour(UiTheme.Forced, deck.Border.color, "deck to draw from, at rest");
             ExecuteEvents.Execute(deck.Button.gameObject, pointer, ExecuteEvents.pointerEnterHandler);
             AssertColour(UiTheme.ButtonLit, deck.Border.color, "deck to draw from, under the pointer");
             AssertColour(UiTheme.ButtonLit, deck.SubText.color, "its 'click to draw' line under the pointer");
             ExecuteEvents.Execute(deck.Button.gameObject, pointer, ExecuteEvents.pointerExitHandler);
-            AssertColour(UiTheme.Button, deck.Border.color, "deck to draw from, after the pointer left");
-            AssertColour(UiTheme.Button, deck.SubText.color, "its 'click to draw' line after the pointer left");
-            AssertColour(UiTheme.Button, ctrl.DecksMe.ItemDeck.Border.color, "the other deck was orange all along");
+            AssertColour(UiTheme.Forced, deck.Border.color, "deck to draw from, after the pointer left");
+            AssertColour(UiTheme.Forced, deck.SubText.color, "its 'click to draw' line after the pointer left");
+            AssertColour(UiTheme.LineStrong, ctrl.DecksMe.ItemDeck.Border.color, "the bag is not drawn from");
             // the bot's deck is no button
             var botDeck = ctrl.DecksBot.Deck;
             ExecuteEvents.Execute(botDeck.Button.gameObject, pointer, ExecuteEvents.pointerEnterHandler);
@@ -884,6 +936,9 @@ namespace UTCG.Tests.PlayMode
             // what is on screen is what the assets say: hand cards...
             ctrl.DecksMe.Deck.Button.onClick.Invoke();
             Assert.AreEqual(Phase.Act, st.Phase);
+            // the item shop deals no item: one put into the hand by hand, as the prototype's rule (Rules.ItemShop false) deals it
+            me.Hand.Add(new CardInstance(st.NextIid++, CardDatabase.Pie));
+            ctrl.Render();
             var views = ctrl.Hand.Content.GetComponentsInChildren<CardView>(false);
             Assert.AreEqual(me.Hand.Count, views.Length);
             bool sawFreeCard = false;
@@ -903,7 +958,7 @@ namespace UTCG.Tests.PlayMode
                 Assert.LessOrEqual(costCorners[2].x, artCorners[0].x + 0.01f, def.cardName + ": the cost plate ends left of the art");
                 sawFreeCard |= !def.HasCost;
             }
-            Assert.IsTrue(sawFreeCard, "seed 7 deals an item, which has no Determination cost");
+            Assert.IsTrue(sawFreeCard, "an item has no Determination cost");
             // ...the field card, the Souls (no card: the picture of their colour in the Soul Library), the boss blocks
             Assert.AreSame(CardArt.SpriteNow(st.Cards[st.FieldCard.Cid]), ctrl.Field.ArtImage.sprite, "field card art");
             var soul = st.SoulOf(GameController.ME);
@@ -1149,8 +1204,8 @@ namespace UTCG.Tests.PlayMode
             Assert.IsFalse(show.IsShowing);
             Assert.IsNotNull(st.UnitAt(free[0].r, free[0].c), "my monster is on the board");
 
-            // a card with a target: the target is marked while the card is on show, and my next
-            // click does not wait for the show to end
+            // a card with a target: the target is marked while the card is on show, and (with Queue
+            // During Show off) my next click does not wait for the show to end
             var act = new CardInstance(9001, CardDatabase.JustActing);
             var actCard = st.Cards[act.Cid];
             Assert.AreEqual(EffectKind.Damage, actCard.effectKind);
@@ -1208,6 +1263,12 @@ namespace UTCG.Tests.PlayMode
             Assert.LessOrEqual(ctrl.HintText.textInfo.lineCount, 4, "the hint of a card on show fits its box");
             Assert.LessOrEqual(ctrl.HintText.preferredHeight, ctrl.HintText.rectTransform.rect.height + 0.5f);
             Assert.AreEqual(Phase.Act, st.Phase);
+            ctrl.TurnPanel.PhaseButton.onClick.Invoke();
+            Assert.IsNotNull(st.Pending, "with Queue During Show on (the default) the click does not cut the show short");
+            Assert.AreEqual(Phase.Act, st.Phase);
+            Assert.AreEqual(1, ctrl.Queued.Count, "the click went into the queue");
+            Assert.AreEqual(ActionType.EndAct, ctrl.Queued[0].Type);
+            ctrl.Feel.QueueDuringShow = false;   // turned off: what waits in the queue is dropped, and the next click ends the show
             ctrl.TurnPanel.PhaseButton.onClick.Invoke();
             Assert.IsNull(st.Pending, "the click ended the show: the card took effect first");
             Assert.IsFalse(show.IsShowing);
@@ -1358,12 +1419,11 @@ namespace UTCG.Tests.PlayMode
             ExecuteEvents.Execute(ctrl.DecksBot.Boss.gameObject, pointer, ExecuteEvents.pointerExitHandler);
         }
 
-        /// <summary>A complete deck of the given cards: 30 x main, 10 x item, 3 x field, the boss.</summary>
-        private static SavedDeck WholeDeck(string name, float main, float item, float field, float boss)
+        /// <summary>A complete deck of the given cards: 30 x main, 3 x field, the boss (no items: they are bought in the shop).</summary>
+        private static SavedDeck WholeDeck(string name, float main, float field, float boss)
         {
             var deck = SavedDeck.CreateNew(name);
             deck.main.Add(new DeckEntry(main, DeckList.MainSize));
-            deck.item.Add(new DeckEntry(item, DeckList.ItemSize));
             deck.field.Add(new DeckEntry(field, DeckList.FieldSize));
             deck.boss.Add(new DeckEntry(boss, DeckList.BossSize));
             return deck;
@@ -1372,7 +1432,7 @@ namespace UTCG.Tests.PlayMode
         private static Dictionary<float, int> CardsOf(PlayerState p)
         {
             var counts = new Dictionary<float, int>();
-            foreach (var pile in new[] { p.Deck, p.ItemDeck, p.Hand })
+            foreach (var pile in new[] { p.Deck, p.ItemDeck, p.Bag, p.Hand })
                 foreach (var inst in pile) counts[inst.Cid] = (counts.TryGetValue(inst.Cid, out int n) ? n : 0) + 1;
             return counts;
         }
@@ -1387,16 +1447,15 @@ namespace UTCG.Tests.PlayMode
             try
             {
                 // the deck picked in the deck builder
-                DeckChoice.Chosen = WholeDeck("ทดสอบ", CardDatabase.JustActing, CardDatabase.Pie, CardDatabase.Blank, CardDatabase.BiggerAnnoyingDog);
+                DeckChoice.Chosen = WholeDeck("ทดสอบ", CardDatabase.JustActing, CardDatabase.Blank, CardDatabase.BiggerAnnoyingDog);
                 ctrl.Seed = 3;
                 ctrl.NewGame();
                 var me = CardsOf(ctrl.State.Players[GameController.ME]);
-                Assert.AreEqual(2, me.Count, "only the cards of the chosen deck: " + string.Join(", ", me.Keys));
+                Assert.AreEqual(1, me.Count, "only the cards of the chosen deck: " + string.Join(", ", me.Keys));
                 Assert.AreEqual(DeckList.MainSize, me[CardDatabase.JustActing]);
-                Assert.AreEqual(DeckList.ItemSize, me[CardDatabase.Pie]);
                 var bot = CardsOf(ctrl.State.Players[GameController.BOT_IDX]);
                 Assert.AreEqual(18, bot[CardDatabase.AnnoyingDog], "the bot plays the starter deck");
-                Assert.AreEqual(7, bot[CardDatabase.DogBone]);
+                Assert.IsFalse(bot.ContainsKey(CardDatabase.DogBone) || bot.ContainsKey(CardDatabase.Pie), "no deck brings items: they are bought in the shop");
                 Assert.AreSame(ctrl.State.Decks, ctrl.State.PlayerDecks[GameController.BOT_IDX]);
                 int blanks = 0;
                 foreach (var inst in ctrl.State.FieldDeck) if (inst.Cid == CardDatabase.Blank) blanks++;

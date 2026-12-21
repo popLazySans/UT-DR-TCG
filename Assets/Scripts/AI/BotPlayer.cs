@@ -11,9 +11,13 @@
 //
 // Keywords (CardKeyword.cs): the bot aims a card only at what GameEngine.ValidTargets lets it
 // pick (Fear, Famous) and its purple Soul only at what ValidDenyTargets lets it pick, names a
-// target when it summons a unit whose Show off effect needs one, and puts down every trap it can
-// pay for, whatever the trap waits for. A unit with Swift acts in the turn it comes in like any
-// other unit. With cards that have no keywords it decides exactly as before.
+// target when it summons a unit whose Show off effect needs one. A unit with Swift acts in the
+// turn it comes in like any other unit. With cards that have no keywords it decides exactly as before.
+// Traps (TRAPS.md part 7): the bot puts one down after its monsters, with the D they left, when it
+// is worth it (TrapWorthSetting): a trap that guards its monsters once it has one worth 1 D, one
+// that waits for a target once its Soul is threatened or the enemy has two monsters; it never puts
+// down a card of another Soul. It never looks at the enemy's traps, only at how many there are:
+// while there are any, its weakest unit acts first, to spring them cheaply.
 //
 // Set 1 (CARDS.md part 7), all of it read from the Effects list of the cards, none of it by name:
 // a Choose one takes ATK when the column the unit lands in has something to hit soon and HP
@@ -22,6 +26,14 @@
 // and is not spent on killing a unit whose Killed would heal a Soul that is nearly full anyway;
 // a unit that may not attack, or would deal no damage, moves instead; the purple Soul throws
 // away a plain monster (no text) before anything else that could still be used.
+//
+// The shop (Rules.ItemShop, on by default): the bot draws from the main deck only. In its Act and
+// Fight phases it first buys what it wants from the shop (ItemToBuy): the dearest item it can pay
+// for, or nothing while it saves up for a dearer one and has an item already; it never drops one.
+// An item costs the Fight phase of the turn, so the bot decides on using one from its bag last in
+// its Act phase: it heals its Soul in full when it is down to half its HP, and uses any other heal
+// only in a turn in which none of its units would attack and its Soul would not act anyway
+// (ItemToUse). With the shop off it plays items from the hand as before.
 //
 // A Field card that hits what comes onto the board (Enter Damage: Ruins): the bot keeps a
 // monster or its boss in the hand while that hit would destroy it at once, and takes the HP of
@@ -103,6 +115,8 @@ namespace UTCG.AI
 
         private GameAction DecideDraw(GameState s, PlayerState me)
         {
+            // with the shop there is no item deck: only the main deck to draw from
+            if (s.Rules.ItemShop) return GameAction.Draw(me.Deck.Count > 0 ? DrawSource.Deck : DrawSource.None);
             var soul = s.Units[me.SoulUid];
             bool hasItem = FindHand(s, me, c => c.cardType == CardType.Item) != null;
             if (me.ItemDeck.Count > 0 && !hasItem && soul.Hp * 2 <= soul.MaxHp) return GameAction.Draw(DrawSource.Item);
@@ -141,7 +155,8 @@ namespace UTCG.AI
                 }
             }
 
-            // 3. healing items (cost 0)
+            // 3. healing items (cost 0) from the hand (the prototype's rule). From the bag they come
+            // last (7.): one costs the Fight phase, so the rest of the Act phase is played first
             var pie = FindHand(s, me, c => c.cardId == CardDatabase.Pie);
             if (pie != null && mySoul.Hp <= mySoul.MaxHp - 8) return GameAction.Play(pie.Iid, GameAction.NoTarget);
             var bone = FindHand(s, me, c => c.cardId == CardDatabase.DogBone);
@@ -170,10 +185,6 @@ namespace UTCG.AI
                 if (killable.Count > 0) return GameAction.Play(ja.Iid, killable[0].Uid);
             }
 
-            // 4b. a trap goes down as soon as it can be paid for: it takes effect in the opponent's turn
-            var trap = FindHand(s, me, c => c.IsPlayCard && c.Has(CardKeyword.Trap) && c.Cost <= spend);
-            if (trap != null) return GameAction.Play(trap.Iid, GameAction.NoTarget);
-
             // 5. summon monsters
             var mon = MonsterToSummon(s, me, spend);
             if (mon != null)
@@ -182,6 +193,11 @@ namespace UTCG.AI
                 if (cell.HasValue) return GameAction.Summon(mon.Iid, cell.Value.R, cell.Value.C, ShowOffTarget(s, me, mon.Cid),
                     ShowOffChoice(s, me, mon.Cid, cell.Value.R, cell.Value.C));
             }
+
+            // 5b. a trap, with the D the monsters left (TRAPS.md part 7): it takes effect in the opponent's turn
+            var trap = FindHand(s, me, c => c.IsPlayCard && c.Has(CardKeyword.Trap) && c.Cost <= spend
+                && SoulDefinition.Allows(c.tribe, me.Soul) && TrapWorthSetting(s, me, en, c));
+            if (trap != null) return GameAction.Play(trap.Iid, GameAction.NoTarget);
 
             // 6. Just Acting as chip damage: hit a soul-threatening monster, else the enemy soul
             if (ja != null && spend >= jaCost)
@@ -194,14 +210,43 @@ namespace UTCG.AI
                 if (jaTargets.Contains(target)) return GameAction.Play(ja.Iid, target);
             }
 
+            // 7. an item of the bag, once nothing else is left to do in the Act phase
+            if (s.Rules.ItemShop)
+            {
+                var use = ItemToUse(s, me);
+                if (use != null) return use;
+            }
+
             return GameAction.EndAct();
+        }
+
+        /// <summary>
+        /// Is a trap worth putting down now (TRAPS.md part 7)? One that guards the monsters against hits
+        /// (Lethal Damage, Damage) once the bot has a monster or boss worth 1 D or more on the board; one
+        /// that waits for a target (Targeted) once its Soul is threatened or the enemy has two monsters or
+        /// more; any other as soon as it can be paid for.
+        /// </summary>
+        public static bool TrapWorthSetting(GameState s, PlayerState me, PlayerState en, CardDefinition trap)
+        {
+            switch (trap.trapCondition)
+            {
+                case TrapCondition.LethalDamage:
+                case TrapCondition.Damage:
+                    return GameEngine.UnitsOf(s, me.Idx).Any(u => !u.IsSoul && s.Cards[u.Cid].Cost >= 1);
+                case TrapCondition.Targeted:
+                    return GameEngine.ThreatsToSoul(s, me.Idx).Count > 0 || GameEngine.UnitsOf(s, en.Idx).Count(u => !u.IsSoul) >= 2;
+                default:
+                    return true;
+            }
         }
 
         private GameAction DecideFight(GameState s, PlayerState me, PlayerState en)
         {
-            var mine = GameEngine.UnitsOf(s, me.Idx)
-                .Where(u => u.Kind != UnitKind.Soul && GameEngine.CanUnitAct(s, u) && !_skipped.Contains(u.Uid))
-                .OrderByDescending(u => GameEngine.EffectiveAtk(s, u))
+            // the enemy has traps face down (only how many is known): the weakest unit acts first, to spring them cheaply
+            bool baited = GameEngine.TrapCount(s, en.Idx) > 0;
+            var ready = GameEngine.UnitsOf(s, me.Idx)
+                .Where(u => u.Kind != UnitKind.Soul && GameEngine.CanUnitAct(s, u) && !_skipped.Contains(u.Uid));
+            var mine = (baited ? ready.OrderBy(u => GameEngine.EffectiveAtk(s, u)) : ready.OrderByDescending(u => GameEngine.EffectiveAtk(s, u)))
                 .ToList();
             int bonus = GameEngine.FieldBonus(s);
             foreach (var u in mine)
@@ -225,6 +270,94 @@ namespace UTCG.AI
                 if (skill != null) return skill;
             }
             return GameAction.EndTurn();
+        }
+
+        /// <summary>
+        /// Shop (Rules.ItemShop): the item to buy now, or null. Only with room in the bag: the bot
+        /// never drops an item. It buys the dearest item it can pay for, unless something dearer is
+        /// on sale and it holds an item already: then it keeps its G for that one. Read from the
+        /// prices, not the names.
+        /// </summary>
+        private static GameAction ItemToBuy(GameState s, PlayerState me)
+        {
+            if (GameEngine.WhyCannotShop(s, me.Idx) != null || GameEngine.BagFull(s, me.Idx)) return null;
+            int best = -1, dearer = -1;
+            for (int i = 0; i < s.Shop.Count; i++)
+            {
+                var sl = s.Shop[i];
+                if (sl.Sold || !SoulDefinition.Allows(s.Cards[sl.Item.Cid].tribe, me.Soul)) continue;
+                if (GameEngine.WhyCannotBuy(s, me.Idx, i) == null) { if (best < 0 || sl.Price > s.Shop[best].Price) best = i; }
+                else if (sl.Price > me.Gold) dearer = i;
+            }
+            if (best < 0) return null;
+            if (dearer >= 0 && s.Shop[dearer].Price > s.Shop[best].Price && me.Bag.Count > 0) return null;   // saving up
+            return GameAction.Buy(best);
+        }
+
+        /// <summary>
+        /// Item menu (Rules.ItemShop): the item of the bag to use now, or null. An item costs the Fight phase of
+        /// the turn, so the bot weighs it against what that phase would bring. A full heal of its Soul
+        /// (Pie) when the Soul is down to half its HP, whatever the Fight phase holds, or 8 HP short when
+        /// the Fight phase would bring nothing anyway (no unit of its would attack, its Soul would not
+        /// act); a heal (Dog Bone) only then, on its own Soul first. Read from the effect of the cards,
+        /// not their names.
+        /// </summary>
+        private static GameAction ItemToUse(GameState s, PlayerState me)
+        {
+            if (GameEngine.WhyCannotUseItem(s, me.Idx) != null) return null;
+            var soul = s.Units[me.SoulUid];
+            bool nothingToLose = !GameEngine.HasFightPhase(s) || (!WouldAttack(s, me) && !SoulWouldAct(s, me));
+            var full = FindItem(s, me, c => c.effectKind == EffectKind.HealFull);
+            if (full != null && soul.Hp < soul.MaxHp && (soul.Hp * 2 <= soul.MaxHp || (nothingToLose && soul.Hp <= soul.MaxHp - 8)))
+                return GameAction.UseItem(full.Iid);
+            if (!nothingToLose) return null;
+            var heal = FindItem(s, me, c => c.effectKind == EffectKind.Heal);
+            if (heal == null) return null;
+            var targets = GameEngine.ValidTargets(s, me.Idx, heal.Cid);
+            if (targets.Count == 0) return null;
+            return GameAction.UseItem(heal.Iid, targets.Contains(soul.Uid) ? soul.Uid : targets[0]);
+        }
+
+        /// <summary>The first item of the bag that the bot may use right now and that fits; null when there is none.</summary>
+        private static CardInstance FindItem(GameState s, PlayerState me, System.Func<CardDefinition, bool> pred)
+        {
+            var tried = new HashSet<float>();
+            foreach (var inst in me.Bag)
+            {
+                if (!tried.Add(inst.Cid)) continue;
+                var card = s.Cards[inst.Cid];
+                if (pred(card) && GameEngine.WhyCannotUseItem(s, me.Idx, inst.Cid) == null) return inst;
+            }
+            return null;
+        }
+
+        /// <summary>
+        /// Would a unit of the bot's attack in this turn's Fight phase, as the board is now? A monster or
+        /// boss that is not new this turn (or has Swift), may attack and deals damage, with something to hit.
+        /// </summary>
+        private static bool WouldAttack(GameState s, PlayerState me)
+        {
+            int bonus = GameEngine.FieldBonus(s);
+            foreach (var u in GameEngine.UnitsOf(s, me.Idx))
+            {
+                if (u.IsSoul || u.Acted) continue;
+                if (u.SummonedTurn == s.TurnNumber && !GameEngine.HasKeyword(s, u, CardKeyword.Swift)) continue;
+                if (GameEngine.AttackRestriction(s, u) != null || GameEngine.EffectiveAtk(s, u) + bonus <= 0) continue;
+                if (GameEngine.AttacksAll(s, u) ? AttackAllPays(s, u, bonus) : GameEngine.FindAttackTarget(s, u.Uid) != null) return true;
+            }
+            return false;
+        }
+
+        /// <summary>
+        /// Would the bot's Soul use its skill in this turn's Fight phase, as the board is now? When it
+        /// stands in an enemy attack line (every colour has an answer to that), or, yellow, when it has
+        /// something to shoot. Roughly what DecideSoul looks at.
+        /// </summary>
+        private static bool SoulWouldAct(GameState s, PlayerState me)
+        {
+            var soul = s.Units[me.SoulUid];
+            if (GameEngine.IsCellThreatened(s, me.Idx, soul.Row, soul.Col)) return true;
+            return me.Soul == SoulColor.Yellow && GameEngine.SoulShootTarget(s, me.Idx) != null;
         }
 
         /// <summary>Does the card have an Atk Mod or a Cannot Attack that asks whether another monster of its side is on the board?</summary>
@@ -333,7 +466,7 @@ namespace UTCG.AI
         private static int SoulReserve(GameState s, PlayerState me)
         {
             var def = SoulDefinition.Get(me.Soul);
-            if (def.CostD <= 0 || s.TurnNumber == 1) return 0;   // turn 1 has no Fight phase
+            if (def.CostD <= 0 || !GameEngine.HasFightPhase(s)) return 0;   // turn 1, or a turn with an item, has no Fight phase
             var soul = s.Units[me.SoulUid];
             bool threatened = GameEngine.IsCellThreatened(s, me.Idx, soul.Row, soul.Col);
             bool wanted = me.Soul == SoulColor.Yellow ? threatened || GameEngine.SoulShootTarget(s, me.Idx) != null
@@ -426,6 +559,10 @@ namespace UTCG.AI
             var me = s.Players[s.Current];
             var en = s.Players[1 - s.Current];
             if (s.Phase == Phase.Draw) return DecideDraw(s, me);
+            // the shop first, in the Act phase and again in the Fight phase (G from a kill there):
+            // the other player may buy what is on sale before the bot's next turn
+            var buy = ItemToBuy(s, me);
+            if (buy != null) return buy;
             if (s.Phase == Phase.Act) return DecideAct(s, me, en);
             if (s.Phase == Phase.Fight) return DecideFight(s, me, en);
             return null;
@@ -436,7 +573,7 @@ namespace UTCG.AI
         {
             var pl = s.Players[s.Current];
             if (s.Phase == Phase.Draw)
-                return GameAction.Draw(pl.Deck.Count > 0 ? DrawSource.Deck : (pl.ItemDeck.Count > 0 ? DrawSource.Item : DrawSource.None));
+                return GameAction.Draw(pl.Deck.Count > 0 ? DrawSource.Deck : (GameEngine.HasCardToDraw(s, pl.Idx) ? DrawSource.Item : DrawSource.None));
             if (s.Phase == Phase.Act) return GameAction.EndAct();
             return GameAction.EndTurn();
         }

@@ -36,7 +36,7 @@ namespace UTCG.Tests.PlayMode
             Assert.IsNotNull(ctrl, "scene must contain a GameController");
             Assert.IsTrue(ctrl.enabled);
             // these tests act and look in the same frame: a used card takes effect at once
-            ctrl.Feel.BotCardShowTime = 0f; ctrl.Feel.MyCardShowTime = 0f;
+            ctrl.Feel.BotCardShowTime = 0f; ctrl.Feel.MyCardShowTime = 0f; ctrl.Feel.TrapShowTime = 0f;
             ctrl.BotDelay = 0.01f;
         }
 
@@ -110,7 +110,7 @@ namespace UTCG.Tests.PlayMode
                 { SoulColor.Yellow, new[] { "ยิง", "เดิน" } },
                 { SoulColor.Purple, new[] { "ใช้สกิล", null } },
                 { SoulColor.Green, new[] { "ตั้งโล่", null } },
-                { SoulColor.Cyan, new[] { "จั่วเด็ค", "จั่วไอเทม" } },
+                { SoulColor.Cyan, new[] { "จั่วเด็ค", null } },   // no "จั่วไอเทม": the items are in the item menu, not drawn
             };
             string botName = SoulDefinition.Get(SoulColor.Red).Name;
             foreach (var def in SoulDefinition.All)
@@ -281,17 +281,21 @@ namespace UTCG.Tests.PlayMode
             Assert.IsFalse(bar.CanPress(1));
             StringAssert.Contains("ไปแล้วในเทิร์นนี้", bar.Tooltips[0].Text);
 
-            // cyan: the Soul may not pay its last HP; a pile that is empty cannot be drawn from
+            // cyan: the Soul may not pay its last HP; with the main deck empty there is nothing to draw (items
+            // are bought in the shop, and the bag is not drawn from)
             yield return StartFight(ctrl, SoulColor.Cyan);
             st = ctrl.State; me = st.Players[ME];
-            Assert.IsTrue(bar.CanPress(0) && bar.CanPress(1));
-            var kept = new List<CardInstance>(me.ItemDeck);
-            me.ItemDeck.Clear();
+            Assert.IsTrue(bar.CanPress(0));
+            Assert.IsFalse(bar.Buttons[1].gameObject.activeSelf, "no button to draw an item");
+            var kept = new List<CardInstance>(me.Deck);
+            me.Deck.Clear();
             ctrl.Render();
-            Assert.IsTrue(bar.CanPress(0), "the main deck still has cards");
-            Assert.IsFalse(bar.CanPress(1));
-            StringAssert.Contains("ไอเทมเด็คหมดแล้ว", bar.Tooltips[1].Text);
-            me.ItemDeck.AddRange(kept);
+            me.Bag.Add(new CardInstance(st.NextIid++, CardDatabase.Pie));   // as if bought
+            ctrl.Render();
+            Assert.AreEqual(0, me.ItemDeck.Count);
+            Assert.IsFalse(bar.CanPress(0), "the main deck is empty, the bag does not count");
+            StringAssert.Contains("ไม่มีการ์ดเหลือให้จั่ว", bar.Tooltips[0].Text);
+            me.Deck.AddRange(kept);
             st.SoulOf(ME).Hp = SoulDefinition.Get(SoulColor.Cyan).CostHp;
             ctrl.Render();
             Assert.IsFalse(bar.CanPress(0));
@@ -581,7 +585,7 @@ namespace UTCG.Tests.PlayMode
         }
 
         [UnityTest]
-        public IEnumerator CyanSoul_PaysHp_AndDrawsFromEitherPile()
+        public IEnumerator CyanSoul_PaysHp_AndDrawsFromTheMainDeck()
         {
             yield return LoadGameScene();
             var ctrl = Controller();
@@ -592,36 +596,28 @@ namespace UTCG.Tests.PlayMode
             var st = ctrl.State;
             var me = st.Players[ME];
             var soul = st.SoulOf(ME);
-            int hp = soul.Hp, hand = me.Hand.Count, deck = me.Deck.Count, items = me.ItemDeck.Count;
-            bar.Buttons[1].onClick.Invoke();   // "จั่วไอเทม"
+            me.Bag.Add(new CardInstance(st.NextIid++, CardDatabase.Pie));   // as if bought
+            int hp = soul.Hp, hand = me.Hand.Count, deck = me.Deck.Count, items = me.Bag.Count;
+            bar.Buttons[0].onClick.Invoke();   // "จั่วเด็ค"
             Assert.IsTrue(soul.SkillUsed);
             Assert.AreEqual(hp - def.CostHp, soul.Hp, "the skill is paid for in HP");
             Assert.AreEqual(hand + 1, me.Hand.Count);
-            Assert.AreEqual(items - 1, me.ItemDeck.Count);
-            Assert.AreEqual(deck, me.Deck.Count);
+            Assert.AreEqual(deck - 1, me.Deck.Count);
+            Assert.AreEqual(items, me.Bag.Count, "the bag is never drawn from");
+            Assert.AreEqual(0, me.ItemDeck.Count, "there is no item deck with the shop");
             Assert.AreSame(soul, st.UnitAt(soul.Row, soul.Col), "wherever it went, the board knows");
             Assert.IsTrue(ctrl.Board.Cell(soul.Row, soul.Col).UnitRoot.activeSelf, "and its new cell shows it");
             Assert.AreEqual(soul.Hp.ToString(), ctrl.Board.Cell(soul.Row, soul.Col).HpText.text.TrimStart('♥', '❤'));
             Assert.AreEqual("ใช้แล้ว", bar.CostText.text);
             Assert.IsFalse(bar.CanPress(0));
             Assert.IsFalse(bar.CanPress(1));
-
-            yield return StartFight(ctrl, SoulColor.Cyan);
-            st = ctrl.State; me = st.Players[ME]; soul = st.SoulOf(ME);
-            hand = me.Hand.Count; deck = me.Deck.Count; items = me.ItemDeck.Count;
-            bar.Buttons[0].onClick.Invoke();   // "จั่วเด็ค"
-            Assert.IsTrue(soul.SkillUsed);
-            Assert.AreEqual(hand + 1, me.Hand.Count);
-            Assert.AreEqual(deck - 1, me.Deck.Count);
-            Assert.AreEqual(items, me.ItemDeck.Count);
         }
 
-        /// <summary>A complete deck of the given cards for this Soul: 30 x main, 10 x item, 3 x field, the boss.</summary>
-        private static SavedDeck WholeDeck(string name, SoulColor soul, float main, float item, float field, float boss)
+        /// <summary>A complete deck of the given cards for this Soul: 30 x main, 3 x field, the boss (no items: they are bought in the shop).</summary>
+        private static SavedDeck WholeDeck(string name, SoulColor soul, float main, float field, float boss)
         {
             var deck = SavedDeck.CreateNew(name, soul);
             deck.main.Add(new DeckEntry(main, DeckList.MainSize));
-            deck.item.Add(new DeckEntry(item, DeckList.ItemSize));
             deck.field.Add(new DeckEntry(field, DeckList.FieldSize));
             deck.boss.Add(new DeckEntry(boss, DeckList.BossSize));
             return deck;
@@ -682,7 +678,7 @@ namespace UTCG.Tests.PlayMode
                 ctrl.Seed = 3;
                 DeckChoice.BotSoul = SoulPick.Red;
                 DeckChoice.StarterSoul = SoulColor.Green;
-                DeckChoice.Chosen = WholeDeck("เหลือง", SoulColor.Yellow, CardDatabase.JustActing, CardDatabase.Pie, CardDatabase.Blank, CardDatabase.BiggerAnnoyingDog);
+                DeckChoice.Chosen = WholeDeck("เหลือง", SoulColor.Yellow, CardDatabase.JustActing, CardDatabase.Blank, CardDatabase.BiggerAnnoyingDog);
                 ctrl.NewGame();
                 st = ctrl.State;
                 Assert.AreEqual(SoulColor.Yellow, st.Players[ME].Soul, "the deck's Soul is played");
@@ -691,9 +687,9 @@ namespace UTCG.Tests.PlayMode
                 Assert.IsTrue(st.Log.Exists(l => l.Kind == LogKind.Soul && l.Msg.StartsWith(SoulDefinition.Get(SoulColor.Yellow).Name)));
 
                 // a card of another Soul in it: the deck is not played, the starter deck with its Soul is
-                tribeCard = st.Cards[CardDatabase.Pie];
+                tribeCard = st.Cards[CardDatabase.BiggerAnnoyingDog];
                 tribeCard.tribe = CardTribe.Purple;
-                LogAssert.Expect(LogType.Warning, new System.Text.RegularExpressions.Regex("\"เหลือง\" chosen in the deck builder holds " + DeckList.ItemSize + " card\\(s\\) of another Soul than its own \\(yellow\\)"));
+                LogAssert.Expect(LogType.Warning, new System.Text.RegularExpressions.Regex("\"เหลือง\" chosen in the deck builder holds " + DeckList.BossSize + " card\\(s\\) of another Soul than its own \\(yellow\\)"));
                 ctrl.NewGame();
                 st = ctrl.State;
                 Assert.AreSame(st.Decks, st.PlayerDecks[ME], "the starter deck is played instead");

@@ -65,7 +65,7 @@ namespace UTCG.Tests.EditMode
             // the mock cards written in code (the card assets were created from it and may be edited since); set 1 is in CardSet1Tests,
             // the Field cards Ruins and Toriel's Home in FieldTests
             var db = CardDatabase.CreateDefault();
-            Assert.AreEqual(7 + CardDatabase.Set1.Length + 3, db.Count);
+            Assert.AreEqual(7 + CardDatabase.Set1.Length + 3 + CardDatabase.HeartTraps.Length, db.Count);   // + the three heart traps of TRAPS.md
             var dog = db[CardDatabase.AnnoyingDog];
             Assert.AreEqual(CardType.Monster, dog.cardType); Assert.AreEqual(1, dog.Cost); Assert.AreEqual(1, dog.atk); Assert.AreEqual(5, dog.hp);
             var ja = db[CardDatabase.JustActing];
@@ -90,7 +90,8 @@ namespace UTCG.Tests.EditMode
         [Test]
         public void CreateGame_DealsLikeThePrototype()
         {
-            var st = GameEngine.CreateGame(new GameOptions { Seed = 1, FirstPlayer = 0 });
+            // the prototype's deal: an item into the hand as well (the item shop off)
+            var st = GameEngine.CreateGame(new GameOptions { Seed = 1, FirstPlayer = 0, Rules = new Rules { ItemShop = false } });
             Assert.AreEqual(1, st.TurnNumber);
             Assert.AreEqual(Phase.Act, st.Phase);
             Assert.AreEqual(0, st.Current);
@@ -100,6 +101,19 @@ namespace UTCG.Tests.EditMode
                 Assert.AreEqual(25, p.Deck.Count);
                 Assert.AreEqual(9, p.ItemDeck.Count);
                 Assert.IsFalse(p.Boss.Revealed);
+            }
+            // with the item shop (the default) no item comes from the deck: an empty item deck, an empty bag, 0 G; nothing else changes
+            var menu = GameEngine.CreateGame(new GameOptions { Seed = 1, FirstPlayer = 0 });
+            for (int i = 0; i < 2; i++)
+            {
+                var p = menu.Players[i];
+                Assert.AreEqual(5, p.Hand.Count, "5 from the main deck, no item");
+                Assert.AreEqual(25, p.Deck.Count);
+                Assert.AreEqual(0, p.ItemDeck.Count, "items come from the shop");
+                Assert.AreEqual(0, p.Bag.Count, "the bag starts empty");
+                Assert.AreEqual(0, p.Gold, "everyone starts with 0 G");
+                for (int k = 0; k < 5; k++)
+                    Assert.AreEqual(st.Players[i].Hand[k].Cid, p.Hand[k].Cid, "the same hand: the deal draws the same random numbers");
             }
             Assert.AreEqual(5, st.FieldDeck.Count, "6 field cards minus the one face up");
             Assert.IsNotNull(st.FieldCard);
@@ -229,7 +243,8 @@ namespace UTCG.Tests.EditMode
         [Test]
         public void Items_AreFree_AndDogBoneNeedsAWoundedAlly()
         {
-            var st = GameEngine.CreateGame(new GameOptions { Seed = 1, FirstPlayer = 0 });
+            // items played from the hand: the prototype's rule (the item shop off)
+            var st = GameEngine.CreateGame(new GameOptions { Seed = 1, FirstPlayer = 0, Rules = new Rules { ItemShop = false } });
             var p0 = st.Players[0];
             p0.Hand.Insert(0, new CardInstance(900, CardDatabase.DogBone));
             p0.Hand.Insert(0, new CardInstance(901, CardDatabase.Pie));

@@ -42,6 +42,17 @@ namespace UTCG.Presentation
             Card.ShowCard(card);
         }
 
+        /// <summary>An item used from the bag, through the item menu: the card without its picture (CardFaceView.ShowItem).</summary>
+        public void ShowItem(CardDefinition card, string title, Color side)
+        {
+            Border.color = side;
+            TitleText.text = title;
+            TitleText.color = side;
+            TimeBar.color = side;
+            Panel.SetActive(true);
+            Card.ShowItem(card);
+        }
+
         /// <summary>A card that is put down face down (a trap of the other side): the title, and what is known about it.</summary>
         public void ShowHidden(string title, Color side, string name, string type, string text)
         {

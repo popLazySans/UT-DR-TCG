@@ -17,8 +17,13 @@
 //   Trap       the card (an Action) is put down ahead of time and takes effect in the opponent's turn
 //
 // Two things a card says for itself, because no player is there to pick when they happen:
-//   Trap Condition   what a trap waits for in the opponent's turn (TrapCondition)
+//   Trap Condition   what a trap waits for in the opponent's turn (TrapCondition). Six come after
+//                    what they wait for; three (TRAPS.md: Lethal Damage, Damage, Targeted) come
+//                    in the middle of it and change it, with the Effect Kinds made for them
+//                    (Survive At, Cancel Damage Heal Full, Retarget Random)
 //   Auto Target      who the effect of a Killed unit or of a trap acts on (AutoTarget)
+// One event turns up one trap at most, the one its owner put down first (TRAPS.md part 2,
+// for every trap: the owner's ruling of 2026-12-21).
 //
 // Root, Silence and Stun are also states a card effect can put on a unit for a while
 // (EffectKind.Root / Silence / Stun, GameEngine.GiveStatus).
@@ -66,6 +71,18 @@ namespace UTCG.Core
         Move = 4,
         /// <summary>The opponent's Soul has used its skill.</summary>
         SoulSkill = 5,
+        /// <summary>
+        /// A hit would destroy a monster or boss of the trap's owner (TRAPS.md): the trap comes after
+        /// the damage is known and before the HP goes down. Never a Soul.
+        /// </summary>
+        LethalDamage = 6,
+        /// <summary>A monster or boss of the trap's owner takes damage (TRAPS.md): before the HP goes down. Never a Soul.</summary>
+        Damage = 7,
+        /// <summary>
+        /// A unit of the trap's owner, its Soul too, has been picked as the target of something the
+        /// opponent does (TRAPS.md): after the target is known, before anything happens to it.
+        /// </summary>
+        Targeted = 8,
     }
 
     /// <summary>
@@ -159,7 +176,8 @@ namespace UTCG.Core
                 Text = "ใช้การ์ดใบนี้ล่วงหน้า เพื่อรอแสดงผล ในเทิร์นศัตรู",
                 Short = "วางล่วงหน้า แสดงผลในเทิร์นศัตรู",
                 Rule = "Using the card pays its cost and puts it down face down. Its effect happens in the opponent's turn, when what Trap Condition names happens; " +
-                       "until then it waits. Nobody picks a target then: Auto Target says who an effect that needs one acts on. Then the card goes to the Actived zone." },
+                       "until then it waits. One event turns up one trap at most: the one put down first. Nobody picks a target then: Auto Target says who an effect " +
+                       "that needs one acts on. Then the card goes to the Actived zone." },
         };
 
         /// <summary>In the order they are listed everywhere: Show off first, Trap last.</summary>
@@ -221,15 +239,57 @@ namespace UTCG.Core
         public static readonly TrapCondition[] TrapConditions =
         {
             TrapCondition.TurnStart, TrapCondition.Summon, TrapCondition.PlayCard, TrapCondition.Attack, TrapCondition.Move, TrapCondition.SoulSkill,
+            TrapCondition.LethalDamage, TrapCondition.Damage, TrapCondition.Targeted,
         };
+
+        /// <summary>
+        /// The conditions that come in the middle of what the opponent does (TRAPS.md), before it
+        /// lands, so that the trap can change it: a hit (Lethal Damage, Damage) or a target (Targeted).
+        /// The others come after what they wait for (Attack: before the damage of the attack).
+        /// </summary>
+        public static bool Interrupts(TrapCondition condition)
+        {
+            return condition == TrapCondition.LethalDamage || condition == TrapCondition.Damage || condition == TrapCondition.Targeted;
+        }
+
+        /// <summary>
+        /// The Effect Kind that does something at this moment of a trap: Survive At for a lethal hit,
+        /// Cancel Damage Heal Full for any hit, Retarget Random for a target. None for the conditions
+        /// after the fact, which take the ordinary effects.
+        /// </summary>
+        public static EffectKind InterruptEffect(TrapCondition condition)
+        {
+            switch (condition)
+            {
+                case TrapCondition.LethalDamage: return EffectKind.SurviveAt;
+                case TrapCondition.Damage: return EffectKind.CancelDamageHealFull;
+                case TrapCondition.Targeted: return EffectKind.RetargetRandom;
+                default: return EffectKind.None;
+            }
+        }
+
+        /// <summary>Can an effect of this kind do anything when a trap with this condition takes effect?</summary>
+        public static bool EffectWorksAt(TrapCondition condition, EffectKind kind)
+        {
+            if (kind == EffectKind.None) return false;
+            if (kind == EffectKind.CancelDamageHealFull) return condition == TrapCondition.Damage || condition == TrapCondition.LethalDamage;
+            if (kind == EffectKind.SurviveAt) return condition == TrapCondition.LethalDamage;
+            if (kind == EffectKind.RetargetRandom) return condition == TrapCondition.Targeted;
+            return !Interrupts(condition);   // an ordinary effect needs a moment after the fact
+        }
 
         /// <summary>
         /// What a trap with this condition waits for, in the words that follow "เมื่อ":
         /// "เริ่มเทิร์นของศัตรู", "ศัตรูอัญเชิญ". Give the name of the other side to say it about a game
         /// that is being played: "บอทอัญเชิญ".
         /// </summary>
-        public static string TrapWhen(TrapCondition condition, string opponent = Opponent)
+        /// <param name="sayTurn">
+        /// false: leave out "ในเทิร์นของศัตรู" of the damage conditions, where the text around says it
+        /// already (the tooltip of the TRAP pile), so that the line stays short
+        /// </param>
+        public static string TrapWhen(TrapCondition condition, string opponent = Opponent, bool sayTurn = true)
         {
+            string turn = sayTurn ? " ในเทิร์นของ" + opponent : "";
             switch (condition)
             {
                 case TrapCondition.Summon: return opponent + "อัญเชิญ";
@@ -237,6 +297,11 @@ namespace UTCG.Core
                 case TrapCondition.Attack: return "ยูนิตของ" + opponent + "โจมตี";
                 case TrapCondition.Move: return "ยูนิตของ" + opponent + "เคลื่อนที่";
                 case TrapCondition.SoulSkill: return opponent + "ใช้สกิล Soul";
+                // the trap's owner is "เรา": these watch over its own units, in the turn of the other side.
+                // A space after "ของเรา", where a line of the hint may break (Thai has none between words)
+                case TrapCondition.LethalDamage: return "มอนสเตอร์ของเรา จะตายจากดาเมจ" + turn;
+                case TrapCondition.Damage: return "มอนสเตอร์ของเรา โดนดาเมจ" + turn;
+                case TrapCondition.Targeted: return "ยูนิตของเรา ตกเป็นเป้าของ" + opponent;
                 default: return "เริ่มเทิร์นของ" + opponent;
             }
         }
@@ -257,6 +322,18 @@ namespace UTCG.Core
                 case TrapCondition.Attack: return "The trap takes effect when a unit of the opponent attacks, before the damage of the attack: if the attacker or what it attacks is gone after the trap, the attack does not happen. Trigger Unit: the attacker.";
                 case TrapCondition.Move: return "The trap takes effect when a unit of the opponent has moved (monsters and bosses; the walk of a Soul is its skill). Trigger Unit: the unit that moved.";
                 case TrapCondition.SoulSkill: return "The trap takes effect when the opponent's Soul has used its skill. Trigger Unit: that Soul.";
+                case TrapCondition.LethalDamage:
+                    return "The trap takes effect when damage in the opponent's turn would destroy a monster or boss of its owner (never a Soul), once the damage is known " +
+                           "and before the HP goes down. Trigger Unit: that unit. Effect Kind Survive At keeps it on the board with Effect Amount HP (at least 1): it does not die, " +
+                           "no Killed zone, no Killed effect. Cancel Damage Heal Full works here too. Rules.TrapSavesBoss: whether a boss counts.";
+                case TrapCondition.Damage:
+                    return "The trap takes effect when a monster or boss of its owner (never a Soul) takes damage in the opponent's turn, once the damage is known " +
+                           "and before the HP goes down: even when the unit has all its HP. Trigger Unit: that unit. Effect Kind Cancel Damage Heal Full cancels the hit and gives it all its HP back.";
+                case TrapCondition.Targeted:
+                    return "The trap takes effect when a unit of its owner (the Soul too) is picked as the target of an attack, of the yellow Soul's shot, of the purple Soul's " +
+                           "ban on moving, or of a card effect (an Action, an item, a Show off), once the target is known and before anything happens to it. " +
+                           "Not an attack that hits every unit, not a target nobody picks. Trigger Unit: that unit. Effect Kind Retarget Random sends it to another unit " +
+                           "of the board at random, either side, Souls too, never the attacker itself; with no other unit the trap waits.";
                 default: return "The trap takes effect when the opponent's next turn begins, before anything else in it. Trigger Unit: the opponent's Soul.";
             }
         }

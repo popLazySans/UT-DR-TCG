@@ -3,7 +3,8 @@
 // The Game scene builds it from the card assets: CardLibrary.CreateDatabase() (the Card
 // Library asset in Assets/Cards lists the CardDefinition assets).
 // CreateDefault() is the set of cards written in code: the seven mock cards of cards.js, the
-// eleven monsters of set 1 (CARDS.md), the Field cards Ruins and Toriel's Home and the Boss Toriel. It is what the card assets were first created from
+// eleven monsters of set 1 (CARDS.md), the Field cards Ruins and Toriel's Home, the Boss Toriel
+// and the three heart traps of TRAPS.md. It is what the card assets were first created from
 // (UTCG > Create Missing Card Assets) and the fixed set the engine tests run on; the game
 // itself does not use it, so editing a card asset changes the game and leaves these numbers alone.
 // Unlike cards.js the cards carry no move stat: every monster moves the same way
@@ -47,6 +48,15 @@ namespace UTCG.Core
         public const float TorielsHome = 113f;
         // The boss of that place.
         public const float Toriel = 114f;
+
+        // The first heart cards (TRAPS.md part 1): Actions with Trap that belong to one Soul. They take
+        // the next numbers of the block.
+        public const float YouIdiot = 115f;
+        public const float ProtectFromKilling = 116f;
+        public const float WrongSwitch = 117f;
+
+        /// <summary>The Card IDs of the traps of TRAPS.md, in its order.</summary>
+        public static readonly float[] HeartTraps = { YouIdiot, ProtectFromKilling, WrongSwitch };
 
         /// <summary>The Card IDs of set 1, in the order of CARDS.md.</summary>
         public static readonly float[] Set1 = { Froggit, Whimsun, Moldsmal, Loox, Vegetoid, Migosp, Napstablook, Moldessa, Parsnik, Migospel, Rock };
@@ -155,11 +165,13 @@ namespace UTCG.Core
 
             var pie = CardDefinition.Create(Pie, CardType.Item, "Pie", "ฟื้นฟู HP ของ Soul ฝ่ายเราจนเต็ม");
             pie.effectKind = EffectKind.HealFull; pie.effectTarget = EffectTarget.OwnSoul;
+            pie.price = 4;   // the owner's ruling of 2026-12-21: what it costs in the shop
             db.Add(pie);
 
             var bone = CardDefinition.Create(DogBone, CardType.Item, "Dog Bone",
                 "ฟื้นฟู HP 1 ให้ยูนิตฝ่ายเรา 1 ตัว (Soul หรือมอนสเตอร์ที่บาดเจ็บ)");
             bone.effectKind = EffectKind.Heal; bone.effectAmount = 1; bone.effectTarget = EffectTarget.Ally;
+            bone.price = 1;   // the owner's ruling of 2026-12-21
             db.Add(bone);
 
             var boss = CardDefinition.Create(BiggerAnnoyingDog, CardType.Boss, "Bigger Annoying Dog",
@@ -189,7 +201,38 @@ namespace UTCG.Core
             toriel.requirementKind = RequirementKind.DamageOrHealCount; toriel.requirementCount = 5;
             toriel.effects.Add(CardEffect.AttackAll());
             db.Add(toriel);
+
+            AddHeartTraps(db);
             return db;
+        }
+
+        /// <summary>
+        /// The three traps of TRAPS.md (part 1 and 5): the owner's names, costs, Souls and words. The
+        /// words are cards.js's of part 5, with spaces where a line may break (Thai has none between
+        /// words); what each does is its Trap Condition and Effect Kind, on the unit of that moment.
+        /// </summary>
+        private static void AddHeartTraps(CardDatabase db)
+        {
+            Trap(db, YouIdiot, "You idiot.", CardTribe.Red, TrapCondition.LethalDamage, EffectKind.SurviveAt, 1,
+                "Trap: เมื่อมอนสเตอร์ฝั่งเรา จะถูกส่งลง Killed zone จากความเสียหาย ให้พลังชีวิตเหลือ 1 แทน");
+            Trap(db, ProtectFromKilling, "Protect from killing", CardTribe.Red, TrapCondition.Damage, EffectKind.CancelDamageHealFull, 0,
+                "Trap: เมื่อมอนสเตอร์หรือบอสฝั่งเรา โดนความเสียหาย ยกเลิกความเสียหายนั้น และฟื้นฟูพลังชีวิตจนเต็ม");
+            Trap(db, WrongSwitch, "Wrong switch", CardTribe.Yellow, TrapCondition.Targeted, EffectKind.RetargetRandom, 0,
+                "Trap: เมื่อยูนิตฝั่งเรา ตกเป็นเป้าหมายการโจมตีหรือสกิล สุ่มเป้าหมายใหม่ จากยูนิตอื่นทั้งกระดาน");
+        }
+
+        // An Action with Trap that belongs to one Soul, 2 D (the owner: the traps of one Soul cost the same,
+        // so the D paid does not tell which one lies face down). It acts on the unit of its moment: Trigger Unit
+        private static void Trap(CardDatabase db, float id, string name, CardTribe tribe, TrapCondition when, EffectKind kind, int amount, string effect)
+        {
+            var c = CardDefinition.Create(id, CardType.Action, name, effect);
+            c.determinationCost = 2;
+            c.tribe = tribe;
+            c.keywords = CardKeyword.Trap;
+            c.trapCondition = when;
+            c.effectKind = kind; c.effectAmount = amount; c.effectTarget = EffectTarget.Ally;
+            c.autoTarget = AutoTarget.TriggerUnit;
+            db.Add(c);
         }
     }
 }

@@ -1,6 +1,12 @@
 // CardPoolView.cs — the middle of the deck builder's edit page: every card of the Card
 // Library that can go into a deck, as PoolCard prefab instances in a scrolling grid, with
 // a search box and one button per card type over it. The chosen type button is white.
+// The Item button shows the items instead, to look at: no deck holds an item (they are bought
+// in the shop during the game, Rules.ItemShop), so in place of the grid there is a list of
+// words in the style of the game's shop (ShopView), with no pictures: a red heart in front of
+// the item it is on, the name, the price in the shop on the right, and under the list where
+// items come from. The pointer on an item, or a click, puts the heart on it (ItemPicked: the
+// deck builder shows it in the card preview); nothing goes into the deck.
 // The search matches the card name, the effect text, the card description, or a cost
 // written as "D2". Part of the DeckBuilder scene (EditPage/Pool).
 using System;
@@ -27,21 +33,46 @@ namespace UTCG.Presentation
         [Tooltip("Shown while no card matches")]
         public TextMeshProUGUI EmptyText;
         public PoolCardView CardPrefab;
+        [Tooltip("The card grid (its scroll view); hidden while the Item button is chosen")]
+        public GameObject CardsRoot;
+
+        [Header("Items (the Item button): words only, none goes into a deck")]
+        [Tooltip("Shown in place of the card grid while the Item button is chosen")]
+        public GameObject ItemsRoot;
+        [Tooltip("Parent of the item lines (a vertical layout)")]
+        public RectTransform ItemList;
+        [Tooltip("The line that is copied for each item: heart, name, price; a hidden child of Item List")]
+        public ItemMenuLine ItemRowTemplate;
+        [Tooltip("Shown while no item matches the search")]
+        public TextMeshProUGUI ItemEmptyText;
+        [Tooltip("Under the list: items are no part of a deck, where they come from")]
+        public TextMeshProUGUI ItemNoteText;
 
         public Filter Current { get; private set; }
         public string Search => SearchInput.text;
+        /// <summary>The Item button is chosen: the list of items is shown in place of the cards.</summary>
+        public bool ShowsItems => Current == Filter.Item;
 
         /// <summary>The filter or the search text changed: the pool has to be drawn again.</summary>
         public event Action Changed;
         /// <summary>The pointer came onto or left a card.</summary>
         public event Action HoverChanged;
+        /// <summary>The heart went onto an item of the list (the pointer came onto it, or it was clicked).</summary>
+        public event Action<CardDefinition> ItemPicked;
 
         private readonly List<PoolCardView> _pool = new List<PoolCardView>();
         private readonly List<CardDefinition> _visible = new List<CardDefinition>();
+        private readonly List<ItemMenuLine> _rows = new List<ItemMenuLine>();
+        private readonly List<CardDefinition> _items = new List<CardDefinition>();
+        private SavedDeck _deck;
         private bool _init;
 
-        /// <summary>The cards shown, in order.</summary>
+        /// <summary>The cards shown, in order (none while the items are shown).</summary>
         public IReadOnlyList<CardDefinition> Visible => _visible;
+        /// <summary>The items listed, in order (none while the cards are shown).</summary>
+        public IReadOnlyList<CardDefinition> VisibleItems => _items;
+        /// <summary>The item the heart is on; it stays when the pointer leaves the list, and while the cards are shown. Null while the search leaves no item.</summary>
+        public CardDefinition PickedItem { get; private set; }
 
         private void Awake() => Init();
 
@@ -55,6 +86,7 @@ namespace UTCG.Presentation
                 FilterButtons[i].onClick.AddListener(() => SetFilter(f));
             }
             SearchInput.onValueChanged.AddListener(_ => Changed?.Invoke());
+            ItemRowTemplate.gameObject.SetActive(false);
             PaintFilters();
         }
 
@@ -111,14 +143,39 @@ namespace UTCG.Presentation
             return !string.IsNullOrEmpty(text) && text.IndexOf(part, StringComparison.OrdinalIgnoreCase) >= 0;
         }
 
+        /// <summary>The line of the item list that shows this item, or null.</summary>
+        public ItemMenuLine RowOf(CardDefinition item)
+        {
+            int i = _items.IndexOf(item);
+            return i >= 0 && i < _rows.Count ? _rows[i] : null;
+        }
+
+        /// <summary>Puts the heart on this item of the list (the pointer on its line, or a click).</summary>
+        public void PickItem(CardDefinition item)
+        {
+            if (item == null || !_items.Contains(item)) return;
+            bool changed = item != PickedItem;
+            PickedItem = item;
+            PaintItems();
+            if (changed) ItemPicked?.Invoke(item);
+        }
+
         /// <param name="cards">every card that can go into a deck, in the order to show them</param>
+        /// <param name="items">every item, in the order to list them (the Item button)</param>
         /// <param name="onAdd">a card was clicked</param>
-        public void Render(IList<CardDefinition> cards, SavedDeck deck, Action<CardDefinition> onAdd)
+        public void Render(IList<CardDefinition> cards, IList<CardDefinition> items, SavedDeck deck, Action<CardDefinition> onAdd)
         {
             Init();
+            _deck = deck;
+            bool showItems = ShowsItems;
+            CardsRoot.SetActive(!showItems);
+            ItemsRoot.SetActive(showItems);
+            RenderItems(showItems ? items : null);
+
             _visible.Clear();
-            foreach (var card in cards)
-                if (Matches(card, Current, Search)) _visible.Add(card);
+            if (!showItems)
+                foreach (var card in cards)
+                    if (Matches(card, Current, Search)) _visible.Add(card);
 
             while (_pool.Count < _visible.Count)
             {
@@ -137,7 +194,55 @@ namespace UTCG.Presentation
                 view.Render(card, deck.CountOf(card.cardId), deck.CanAdd(card), () => onAdd(card), otherSoul);
             }
             EmptyText.gameObject.SetActive(_visible.Count == 0);
-            ResultText.text = _visible.Count + "/" + cards.Count + " ใบ";
+            ResultText.text = showItems ? ItemText.PoolCount(_items.Count, items.Count) : _visible.Count + "/" + cards.Count + " ใบ";
+        }
+
+        // the item list: one line per item the search leaves; null = the cards are shown, no item is listed
+        private void RenderItems(IList<CardDefinition> items)
+        {
+            _items.Clear();
+            if (items != null)
+                foreach (var item in items)
+                    if (Matches(item, Filter.Item, Search)) _items.Add(item);
+            // the heart stays on its item while the search leaves it (and while the cards are shown); otherwise it goes to the first one
+            if (items != null && !_items.Contains(PickedItem)) PickedItem = _items.Count > 0 ? _items[0] : null;
+
+            while (_rows.Count < _items.Count)
+            {
+                var row = Instantiate(ItemRowTemplate, ItemList);
+                row.Init();
+                int index = _rows.Count;
+                row.Clicked += () => PickAt(index);
+                row.Hover.Changed += inside => { if (inside) PickAt(index); };
+                _rows.Add(row);
+            }
+            for (int i = 0; i < _rows.Count; i++)
+            {
+                _rows[i].gameObject.SetActive(i < _items.Count);
+                _rows[i].transform.SetSiblingIndex(i + 1);   // after the hidden template
+            }
+            ItemEmptyText.gameObject.SetActive(items != null && _items.Count == 0);
+            ItemEmptyText.text = ItemText.PoolEmpty;
+            ItemNoteText.text = ItemText.PoolNote;
+            PaintItems();
+        }
+
+        private void PickAt(int index)
+        {
+            if (index >= 0 && index < _items.Count) PickItem(_items[index]);
+        }
+
+        // yellow with the heart: the item the heart is on; muted: an item the deck's Soul cannot use (another Soul's)
+        private void PaintItems()
+        {
+            for (int i = 0; i < _items.Count && i < _rows.Count; i++)
+            {
+                var item = _items[i];
+                bool picked = item == PickedItem;
+                bool otherSoul = _deck != null && !_deck.Allows(item);
+                var colour = picked ? UiTheme.ButtonLit : otherSoul ? UiTheme.Muted : UiTheme.Text;
+                _rows[i].Set(item.cardName, ItemText.Gold(item.Price), colour, picked);
+            }
         }
     }
 }

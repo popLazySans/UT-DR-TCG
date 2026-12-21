@@ -91,12 +91,33 @@ namespace UTCG.AI
                 foreach (var k in p.Killed) if (st.Cards[k.Cid].cardType != CardType.Boss) killedNonBoss++;
                 int monstersOnBoard = 0;
                 foreach (var u in st.Units.Values) if (u.Owner == p.Idx && u.Kind == UnitKind.Monster) monstersOnBoard++;
+                // with the shop no deck brings items: the items bought (in the bag, used, dropped) are not counted
+                bool shop = st.Rules.ItemShop;
+                int actived = 0;
+                foreach (var a in p.Actived) if (!shop || st.Cards[a.Cid].cardType != CardType.Item) actived++;
                 // a card that is announced and not yet resolved is in none of the zones
-                int pending = st.Pending != null && st.Pending.Player == p.Idx && st.Cards[st.Pending.Inst.Cid].cardType != CardType.Boss ? 1 : 0;
+                var pendingType = st.Pending != null && st.Pending.Player == p.Idx ? st.Cards[st.Pending.Inst.Cid].cardType : CardType.None;
+                int pending = pendingType != CardType.None && pendingType != CardType.Boss && !(shop && pendingType == CardType.Item) ? 1 : 0;
                 // a trap that was put down lies in none of the other zones until it takes effect
-                int total = p.Deck.Count + p.ItemDeck.Count + p.Hand.Count + p.Actived.Count + p.Traps.Count + killedNonBoss + monstersOnBoard + pending;
-                int expected = st.Decks.MainCount + st.Decks.ItemCount;
+                int total = p.Deck.Count + p.ItemDeck.Count + p.Hand.Count + actived + p.Traps.Count + killedNonBoss + monstersOnBoard + pending;
+                int expected = st.Decks.MainCount + (shop ? 0 : st.Decks.ItemCount);
                 if (total != expected) throw new InvariantViolation("card conservation broken for P" + p.Idx + ": " + total);
+                if (shop)
+                {
+                    if (p.ItemDeck.Count > 0) throw new InvariantViolation("an item deck with the shop");
+                    if (p.Gold < 0) throw new InvariantViolation("G below 0 for P" + p.Idx + ": " + p.Gold);
+                    if (p.Bag.Count > st.Rules.BagSize) throw new InvariantViolation("bag of P" + p.Idx + " holds " + p.Bag.Count + ", more than " + st.Rules.BagSize);
+                    foreach (var b in p.Bag) if (st.Cards[b.Cid].cardType != CardType.Item) throw new InvariantViolation("no item in the bag: " + b);
+                }
+                else if (p.Gold != 0 || p.Bag.Count > 0) throw new InvariantViolation("G or a bag without the shop");
+            }
+            if (st.Rules.ItemShop)
+            {
+                if (st.Shop.Count > st.Rules.ShopSize) throw new InvariantViolation("the shop sells " + st.Shop.Count + ", more than " + st.Rules.ShopSize);
+                for (int i = 1; i < st.Shop.Count; i++)
+                    if (st.Shop[i].Price < st.Shop[i - 1].Price) throw new InvariantViolation("the shop is not cheapest first at slot " + i);
+                foreach (var sl in st.Shop)
+                    if (sl.SoldTo < -1 || sl.SoldTo > 1) throw new InvariantViolation("a shop slot sold to nobody known: " + sl);
             }
         }
 

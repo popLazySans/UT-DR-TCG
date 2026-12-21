@@ -2,6 +2,7 @@
 // The Game scene's GameController holds a reference to this asset and turns it into the
 // CardDatabase of each new game, so the game shows and plays what the card assets say.
 // A new card asset takes part once it is in this list (and in a deck: DeckList).
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -50,6 +51,10 @@ namespace UTCG.Core
             if (decks == null) return problems;
 
             foreach (var e in decks.main) CheckDeckCard(problems, byId, e.cid, "the main deck", CardType.None);
+            // the heart cards the starter deck of set 1 takes in for a red or yellow Soul (DeckList.ForSoul)
+            if (decks.heartCards)
+                foreach (SoulColor soul in Enum.GetValues(typeof(SoulColor)))
+                    foreach (var e in DeckList.HeartCardsOf(soul)) CheckDeckCard(problems, byId, e.cid, "the main deck of a " + soul + " Soul", CardType.None);
             foreach (var e in decks.item) CheckDeckCard(problems, byId, e.cid, "the item deck", CardType.None);
             for (int p = 0; p < 2; p++)
                 foreach (var cid in decks.FieldFor(p)) CheckDeckCard(problems, byId, cid, "the field cards of player " + p, CardType.Field);

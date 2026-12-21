@@ -36,12 +36,15 @@ namespace UTCG.Presentation
 
         /// <param name="isPlayable">may this card be played right now (unplayable cards are dimmed)</param>
         /// <param name="onCard">a card was clicked: (card instance, its definition, playable)</param>
+        /// <param name="hide">a card still in the hand that is not drawn: one the player has played into the queue</param>
         public void Render(GameState st, int me, Selection sel, Func<CardInstance, CardDefinition, bool> isPlayable,
-            Action<CardInstance, CardDefinition, bool> onCard)
+            Action<CardInstance, CardDefinition, bool> onCard, Func<CardInstance, bool> hide = null)
         {
             var pl = st.Players[me];
-            EmptyText.gameObject.SetActive(pl.Hand.Count == 0);
-            while (_pool.Count < pl.Hand.Count)
+            var hand = new List<CardInstance>(pl.Hand.Count);
+            foreach (var inst in pl.Hand) if (hide == null || !hide(inst)) hand.Add(inst);
+            EmptyText.gameObject.SetActive(hand.Count == 0);
+            while (_pool.Count < hand.Count)
             {
                 var spawned = Instantiate(CardPrefab, Content);
                 spawned.Hover.Changed += inside => HoverChanged?.Invoke();
@@ -51,8 +54,8 @@ namespace UTCG.Presentation
             for (int i = 0; i < _pool.Count; i++)
             {
                 var view = _pool[i];
-                if (i >= pl.Hand.Count) { view.gameObject.SetActive(false); continue; }
-                var inst = pl.Hand[i];
+                if (i >= hand.Count) { view.gameObject.SetActive(false); continue; }
+                var inst = hand[i];
                 var card = st.Cards[inst.Cid];
                 bool playable = isPlayable(inst, card);
                 bool selected = sel.Kind == SelectionKind.Hand && sel.Iid == inst.Iid;

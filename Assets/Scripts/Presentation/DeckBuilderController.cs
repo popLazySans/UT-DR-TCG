@@ -5,7 +5,9 @@
 //   EditPage  one deck: its name, its Soul, the card pool to pick from, what the deck holds
 // A deck is made for one Soul: "new deck" asks for the Soul first (SoulPage), and only then
 // opens the edit page. Any card may be put in any number of times while its part of the deck
-// has room (main deck 30 Monster/Action, items 10, field 3, boss 1), except a card that
+// has room (main deck 30 Monster/Action, field 3, boss 1; no items: they are bought in the shop
+// during the game, Rules.ItemShop, so the pool's Item button only lists them, words only, with
+// their price, and the item the heart is on is shown in the card preview), except a card that
 // belongs to another Soul (CardDefinition.tribe). A deck can be saved at any time, and played
 // once every part is full. Playing sets DeckChoice.Chosen and opens the game scene, where the
 // player plays that deck with its Soul and the bot the starter deck.
@@ -61,6 +63,8 @@ namespace UTCG.Presentation
         public CardDatabase Database { get; private set; }
         /// <summary>Every card that can go into a deck, in the order the pool shows them.</summary>
         public List<CardDefinition> Pool { get; } = new List<CardDefinition>();
+        /// <summary>Every item, to look at under the pool's Item button (no deck holds one): the cheapest first, as in the shop.</summary>
+        public List<CardDefinition> Items { get; } = new List<CardDefinition>();
         public bool IsEditing => EditPage != null && EditPage.gameObject.activeSelf;
         /// <summary>What the Soul page is open for.</summary>
         public enum SoulChoice { None, NewDeck, StarterDeck, Bot, EditedDeck }
@@ -98,9 +102,14 @@ namespace UTCG.Presentation
             }
             Database = Cards.CreateDatabase();
             Pool.Clear();
+            Items.Clear();
             foreach (var card in Database.All)
+            {
                 if (SavedDeck.TrySectionOf(card.cardType, out _)) Pool.Add(card);
+                else if (card.cardType == CardType.Item) Items.Add(card);
+            }
             Pool.Sort(DeckText.Compare);
+            Items.Sort(ItemText.ComparePrice);
 
             Store = new DeckStore(FolderPath());
 
@@ -117,8 +126,9 @@ namespace UTCG.Presentation
             EditPage.SaveClicked += () => Save();
             EditPage.PlayClicked += SaveAndPlay;
             EditPage.NameChanged += Rename;
-            EditPage.Pool.Changed += RenderPool;
+            EditPage.Pool.Changed += OnPoolChanged;
             EditPage.Pool.HoverChanged += RenderPreview;
+            EditPage.Pool.ItemPicked += ShowInPreview;
             EditPage.Contents.HoverChanged += RenderPreview;
             EditPage.NameInput.characterLimit = NameLimit;
             if (Souls == null)
@@ -319,6 +329,7 @@ namespace UTCG.Presentation
             Canvas.ForceUpdateCanvases();   // the page was hidden: let its layout run before the bars are sized
             RenderEdit();
             EditPage.Preview.Clear();
+            ShowPickedItem();
         }
 
         /// <summary>Puts one more copy of the card into the deck, if its part has room.</summary>
@@ -452,7 +463,19 @@ namespace UTCG.Presentation
         private void RenderPool()
         {
             if (Editing == null) return;
-            EditPage.Pool.Render(Pool, Editing, card => AddCard(card));
+            EditPage.Pool.Render(Pool, Items, Editing, card => AddCard(card));
+        }
+
+        // a type button or the search: the pool again, and with the items listed, the one the heart is on in the preview
+        private void OnPoolChanged()
+        {
+            RenderPool();
+            ShowPickedItem();
+        }
+
+        private void ShowPickedItem()
+        {
+            if (Editing != null && EditPage.Pool.ShowsItems && EditPage.Pool.PickedItem != null) ShowInPreview(EditPage.Pool.PickedItem);
         }
 
         private void RenderButtons()
@@ -471,6 +494,11 @@ namespace UTCG.Presentation
         {
             if (card == null) return;
             _previewed = card;
+            if (card.cardType == CardType.Item)   // no deck holds one: no picture (items are words), its price in place of "ในเด็ค N"
+            {
+                EditPage.Preview.ShowItem(card, ItemText.PreviewPrice(card));
+                return;
+            }
             int inDeck = Editing != null ? Editing.CountOf(card.cardId) : 0;
             EditPage.Preview.ShowCard(card, inDeck > 0 ? "ในเด็ค " + inDeck : null);
         }

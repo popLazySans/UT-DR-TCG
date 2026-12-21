@@ -31,6 +31,13 @@ namespace UTCG.Presentation
             Face.ShowCard(card, note);
         }
 
+        /// <summary>An item: the card as printed but without its picture (CardFaceView.ShowItem). `note` is added to the type line.</summary>
+        public void ShowItem(CardDefinition card, string note = null)
+        {
+            Open();
+            Face.ShowItem(card, note);
+        }
+
         /// <summary>A unit on the board: its card with the unit's current ATK and HP.</summary>
         /// <param name="status">the temporary states of the unit in words, or null</param>
         /// <param name="atk">the ATK the unit attacks with right now; null = the ATK of its card</param>

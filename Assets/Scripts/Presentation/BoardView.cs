@@ -135,9 +135,11 @@ namespace UTCG.Presentation
             foreach (var ev in events)
             {
                 // these say nothing on a cell of their own: the shot is followed by the Damage of its
-                // hit, a thrown-away card is seen in the hand and the log, and a trap lies on no cell
+                // hit, a thrown-away card is seen in the hand and the log, a trap lies on no cell, and
+                // the shop (a new one, an item bought or thrown away) is seen on the SHOP block and the bag
                 if (ev.Type == GameEventType.SoulShoot || ev.Type == GameEventType.Discard
-                    || ev.Type == GameEventType.TrapSet || ev.Type == GameEventType.TrapSprung) continue;
+                    || ev.Type == GameEventType.TrapSet || ev.Type == GameEventType.TrapSprung
+                    || ev.Type == GameEventType.ShopStocked || ev.Type == GameEventType.Bought || ev.Type == GameEventType.ItemDropped) continue;
                 var cell = _cells[ev.R, ev.C];
                 if (cell == null) continue;
                 switch (ev.Type)
@@ -186,6 +188,9 @@ namespace UTCG.Presentation
                     case GameEventType.ReturnToDeck:   // Killed: the card went back into its owner's deck, said where the unit died
                         Float(cell, ReturnToDeckText, UiTheme.Text);
                         break;
+                    case GameEventType.Gold:   // the item shop: the G the killer got for it, where the unit died
+                        if (ev.Amount > 0) Float(cell, GoldText(ev.Amount), UiTheme.Gold);
+                        break;
                     case GameEventType.Shield:   // green Soul: raised (Amount) or hit (Absorbed)
                         if (ev.Absorbed > 0) Float(cell, AbsorbedText + " " + ev.Absorbed, UiTheme.OfSoul(SoulColor.Green));
                         else if (ev.Amount > 0)
@@ -193,6 +198,16 @@ namespace UTCG.Presentation
                             cell.Flash(UiTheme.FlashHeal, 0.6f, false);
                             Float(cell, SoulText.ShieldTag + " " + ev.Amount, UiTheme.OfSoul(SoulColor.Green));
                         }
+                        break;
+                    case GameEventType.Retarget:   // Wrong switch: the target it left blinks, the word stands on the one it hit instead
+                        var was = _cells[ev.FromR, ev.FromC];
+                        if (was != null) was.Flash(UiTheme.FlashCell, 0.65f, false);
+                        cell.Flash(UiTheme.FlashCell, 0.65f, true);
+                        Float(cell, RetargetText, UiTheme.OfSoul(SoulColor.Yellow));
+                        break;
+                    case GameEventType.DamageCancelled:   // Protect from killing: the hit came to nothing; the Heal to full follows
+                        cell.Flash(UiTheme.FlashHeal, 0.6f, false);
+                        Float(cell, CancelledText, UiTheme.Good);
                         break;
                 }
             }
@@ -207,6 +222,13 @@ namespace UTCG.Presentation
         public string AbsorbedText = "กัน";
         [Tooltip("Over the cell a monster died on, when its Killed effect puts its card back into the deck")]
         public string ReturnToDeckText = "กลับเด็ค";
+        [Tooltip("Over the unit a trap (Wrong switch) turned an attack or a skill onto instead of the one it was aimed at")]
+        public string RetargetText = "เปลี่ยนเป้า";
+        [Tooltip("Over the unit a trap (Protect from killing) kept from a hit")]
+        public string CancelledText = "ยกเลิก";
+
+        /// <summary>Over the cell an enemy monster died on (Rules.ItemShop): "+1 G", the G its killer got.</summary>
+        public static string GoldText(int gold) => "+" + ItemText.Gold(gold);
 
         // how many texts each cell has been given in this PlayEvents call
         private readonly Dictionary<CellView, int> _floats = new Dictionary<CellView, int>();

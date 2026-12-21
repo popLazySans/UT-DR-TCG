@@ -38,7 +38,11 @@ namespace UTCG.Tests.EditMode
         {
             Assert.IsTrue(SavedDeck.TrySectionOf(CardType.Monster, out var s)); Assert.AreEqual(DeckSection.Main, s);
             Assert.IsTrue(SavedDeck.TrySectionOf(CardType.Action, out s)); Assert.AreEqual(DeckSection.Main, s);
-            Assert.IsTrue(SavedDeck.TrySectionOf(CardType.Item, out s)); Assert.AreEqual(DeckSection.Item, s);
+            Assert.IsFalse(SavedDeck.TrySectionOf(CardType.Item, out _), "items are bought in the shop: no part of a deck holds them");
+            CollectionAssert.AreEqual(new[] { DeckSection.Main, DeckSection.Field, DeckSection.Boss }, SavedDeck.Sections);
+            Assert.IsFalse(SavedDeck.HasSection(DeckSection.Item));
+            Assert.AreEqual(0, SavedDeck.Capacity(DeckSection.Item));
+            Assert.IsFalse(new SavedDeck().CanAdd(Card(5, CardType.Item)));
             Assert.IsTrue(SavedDeck.TrySectionOf(CardType.Field, out s)); Assert.AreEqual(DeckSection.Field, s);
             Assert.IsTrue(SavedDeck.TrySectionOf(CardType.Boss, out s)); Assert.AreEqual(DeckSection.Boss, s);
             Assert.IsFalse(SavedDeck.TrySectionOf(CardType.None, out _), "a card with no type goes nowhere");
@@ -60,9 +64,8 @@ namespace UTCG.Tests.EditMode
             Assert.AreEqual(1, deck.main.FindAll(e => e.cid == 1).Count, "copies of a card share one entry");
             Assert.AreEqual(20, deck.CountOf(1));
 
-            var item = Card(5, CardType.Item);
-            for (int i = 0; i < DeckList.ItemSize; i++) Assert.IsTrue(deck.Add(item));
-            Assert.IsFalse(deck.Add(item), "items stop at 10");
+            Assert.IsFalse(deck.Add(Card(5, CardType.Item)), "no items: they are bought in the shop");
+            Assert.AreEqual(0, deck.Count(DeckSection.Item));
             var field = Card(3, CardType.Field);
             for (int i = 0; i < DeckList.FieldSize; i++) Assert.IsTrue(deck.Add(field));
             Assert.IsFalse(deck.Add(field), "field cards stop at 3");
@@ -92,7 +95,6 @@ namespace UTCG.Tests.EditMode
             var deck = SavedDeck.CreateNew("x");
             deck.main.Add(new DeckEntry(CardDatabase.AnnoyingDog, 25));
             deck.main.Add(new DeckEntry(CardDatabase.JustActing, 5));
-            deck.item.Add(new DeckEntry(CardDatabase.DogBone, 10));
             deck.field.Add(new DeckEntry(CardDatabase.StrangeForest, 2));
             deck.field.Add(new DeckEntry(CardDatabase.Blank, 1));
             deck.boss.Add(new DeckEntry(CardDatabase.BiggerAnnoyingDog, 1));
@@ -100,7 +102,7 @@ namespace UTCG.Tests.EditMode
 
             var list = deck.ToDeckList();
             Assert.AreEqual(DeckList.MainSize, list.MainCount);
-            Assert.AreEqual(DeckList.ItemSize, list.ItemCount);
+            Assert.AreEqual(0, list.ItemCount, "no items: they are bought in the shop");
             var fields = new[] { CardDatabase.StrangeForest, CardDatabase.StrangeForest, CardDatabase.Blank };
             CollectionAssert.AreEqual(fields, list.FieldFor(0), "the deck brings its own field cards in either seat");
             CollectionAssert.AreEqual(fields, list.FieldFor(1));
@@ -159,6 +161,18 @@ namespace UTCG.Tests.EditMode
             Assert.IsFalse(deck.IsComplete);
             Assert.IsTrue(deck.Add(Card(1, CardType.Monster)));
             Assert.AreEqual(SoulColor.Red, deck.Soul, "a deck saved before decks named a Soul is red");
+        }
+
+        [Test]
+        public void AFileFromBeforeTheShop_LosesItsItems_AndStaysComplete()
+        {
+            var deck = JsonUtility.FromJson<SavedDeck>("{\"id\":\"abc\",\"name\":\"old\",\"main\":[{\"cid\":1.0,\"count\":30}],"
+                + "\"item\":[{\"cid\":30.0,\"count\":10}],\"field\":[{\"cid\":20.0,\"count\":3}],\"boss\":[{\"cid\":40.0,\"count\":1}]}");
+            Assert.AreEqual(0, deck.Count(DeckSection.Item), "the items of an old file are dropped");
+            Assert.AreEqual(0, deck.item.Count);
+            Assert.IsTrue(deck.IsComplete, "main, field and boss: a whole deck");
+            Assert.AreEqual(0, deck.ToDeckList().ItemCount);
+            Assert.IsFalse(JsonUtility.ToJson(deck).Contains("\"cid\":30.0"), "saved again, the file has no items");
         }
 
         [Test]
@@ -320,7 +334,8 @@ namespace UTCG.Tests.EditMode
             mine.fieldPlayer1.AddRange(mine.fieldPlayer0);
             mine.boss = CardDatabase.BiggerAnnoyingDog;
 
-            var st = GameEngine.CreateGame(new GameOptions { Seed = 11, PlayerDecks = new[] { mine, null } });
+            // items dealt from the deck: the prototype rule (the item shop off)
+            var st = GameEngine.CreateGame(new GameOptions { Seed = 11, PlayerDecks = new[] { mine, null }, Rules = new Rules { ItemShop = false } });
             Assert.AreSame(mine, st.PlayerDecks[0]);
             Assert.AreSame(st.Decks, st.PlayerDecks[1], "null = the shared deck");
             var p0 = CardsOf(st.Players[0]);
@@ -339,6 +354,16 @@ namespace UTCG.Tests.EditMode
             field.Add(st.FieldCard.Cid);
             Assert.AreEqual(6, field.Count, "three field cards from each player");
             Assert.AreEqual(4, field.FindAll(c => c == CardDatabase.Blank).Count, "my three Blank and the starter deck's one for player 1");
+
+            // with the item shop (the default) the items of a deck list are dealt to nobody
+            st = GameEngine.CreateGame(new GameOptions { Seed = 11, PlayerDecks = new[] { mine, null } });
+            p0 = CardsOf(st.Players[0]);
+            Assert.AreEqual(1, p0.Count);
+            Assert.AreEqual(30, p0[CardDatabase.JustActing]);
+            p1 = CardsOf(st.Players[1]);
+            Assert.IsFalse(p1.ContainsKey(CardDatabase.Pie) || p1.ContainsKey(CardDatabase.DogBone));
+            Assert.AreEqual(30, p1[CardDatabase.AnnoyingDog] + p1[CardDatabase.JustActing]);
+            foreach (var pl in st.Players) Assert.AreEqual(0, pl.Bag.Count + pl.ItemDeck.Count);
         }
 
         [Test]
