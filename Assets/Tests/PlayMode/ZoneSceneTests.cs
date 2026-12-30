@@ -321,7 +321,7 @@ namespace UTCG.Tests.PlayMode
             var pointer = new PointerEventData(EventSystem.current);
             // mine: how many, and by name in the order they take effect, with what each waits for
             var first = new CardInstance(st.NextIid++, CardDatabase.ProtectFromKilling);
-            var second = new CardInstance(st.NextIid++, CardDatabase.YouIdiot);
+            var second = new CardInstance(st.NextIid++, CardDatabase.WrongSwitch);
             me.Traps.Add(first); me.Traps.Add(second);
             ctrl.Render();
             Canvas.ForceUpdateCanvases();
@@ -333,8 +333,8 @@ namespace UTCG.Tests.PlayMode
             Assert.IsTrue(tooltip.IsVisible);
             StringAssert.Contains("Trap zone", tooltip.Text.text);
             StringAssert.Contains("1. Protect from killing", tooltip.Text.text, "the one put down first takes effect first");
-            StringAssert.Contains("2. You idiot.", tooltip.Text.text);
-            StringAssert.Contains("เมื่อมอนสเตอร์ของเรา จะตายจากดาเมจ</color>", tooltip.Text.text, "what it waits for, under its name");
+            StringAssert.Contains("2. Wrong switch", tooltip.Text.text);
+            StringAssert.Contains("เมื่อมอนสเตอร์ของเรา โดนดาเมจ</color>", tooltip.Text.text, "what it waits for, under its name");
             StringAssert.Contains("ทำงานในเทิร์นของ" + botName, tooltip.Text.text, "in whose turn: once for all of them");
             StringAssert.Contains("กดเพื่อดูการ์ดทั้งหมด", tooltip.Text.text);
             AssertNoLineBroken(tooltip.Text, "tooltip of my Trap zone");
@@ -354,7 +354,7 @@ namespace UTCG.Tests.PlayMode
 
             // the bot's: only how many (TRAPS.md part 3: the other side sees the number), and it never opens
             st.Players[BOT].Traps.Add(new CardInstance(st.NextIid++, CardDatabase.WrongSwitch));
-            st.Players[BOT].Traps.Add(new CardInstance(st.NextIid++, CardDatabase.YouIdiot));
+            st.Players[BOT].Traps.Add(new CardInstance(st.NextIid++, CardDatabase.ProtectFromKilling));
             ctrl.Render();
             Canvas.ForceUpdateCanvases();
             yield return null;
@@ -364,7 +364,7 @@ namespace UTCG.Tests.PlayMode
             yield return new WaitForSecondsRealtime(tooltip.Delay + 0.2f);
             Assert.IsTrue(tooltip.IsVisible, "its tooltip still says how many");
             StringAssert.Contains("คว่ำอยู่ 2 ใบ", tooltip.Text.text);
-            Assert.IsFalse(tooltip.Text.text.Contains("Wrong switch") || tooltip.Text.text.Contains("You idiot"), "no name");
+            Assert.IsFalse(tooltip.Text.text.Contains("Wrong switch") || tooltip.Text.text.Contains("Protect from killing"), "no name");
             StringAssert.DoesNotContain("กดเพื่อดู", tooltip.Text.text);
             AssertNoLineBroken(tooltip.Text, "tooltip of the bot's Trap zone");
             ExecuteEvents.Execute(ctrl.TrapBot.gameObject, pointer, ExecuteEvents.pointerExitHandler);

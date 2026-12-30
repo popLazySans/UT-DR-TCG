@@ -1,0 +1,44 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d15ae9f724d956144ab17bfecdf51ddb, type: 3}
+  m_Name: Dummy
+  m_EditorClassIdentifier: UTCG.Core::UTCG.Core.CardDefinition
+  cardId: 134
+  cardType: 1
+  cardName: Dummy
+  cardDescription: 
+  determinationCost: 0
+  price: 0
+  atk: 0
+  hp: 2
+  effect: 
+  art: {fileID: 21300000, guid: 1c6f8739410a0ce41a9add9774b18e25, type: 3}
+  artAnimation: {fileID: 0}
+  bgSound: {fileID: 0}
+  tribe: 0
+  keywords: 0
+  trapCondition: 0
+  autoTarget: 0
+  effectKind: 0
+  effectAmount: 0
+  effectTarget: 0
+  effectCard: {fileID: 0}
+  playCondition: 0
+  token: 1
+  notInShop: 0
+  bonusDamage: 0
+  enterDamage: 0
+  turnStartHeal: 0
+  requirementKind: 0
+  requirementCard: {fileID: 0}
+  requirementCount: 0
+  effects: []

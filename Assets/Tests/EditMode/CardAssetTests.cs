@@ -32,6 +32,36 @@ namespace UTCG.Tests.EditMode
             return c;
         }
 
+        [Test]
+        public void RelatedCards_AreTheCardsTheCardNames_EachOnce()
+        {
+            var dummy = Card(901, CardType.Monster, "token");
+            var item = Card(902, CardType.Item, "item");
+            var field = Card(903, CardType.Field, "field");
+            var plain = Card(904, CardType.Monster, "plain");
+            Assert.AreEqual(0, plain.RelatedCards.Count, "a card that names no other card");
+
+            var summon = Card(905, CardType.Action, "summon");
+            summon.effectCard = dummy;
+            Assert.AreEqual(0, summon.RelatedCards.Count, "Effect Card counts only for an Effect Kind that reads it");
+            summon.effectKind = EffectKind.SummonToken;
+            CollectionAssert.AreEqual(new[] { dummy }, summon.RelatedCards);
+            summon.effectKind = EffectKind.AddShopItem;
+            summon.effectCard = item;
+            CollectionAssert.AreEqual(new[] { item }, summon.RelatedCards);
+
+            // the Effects list: the field it brings and the item it gives; the same card twice is one, the card itself none
+            var choice = Card(906, CardType.Action, "choice");
+            choice.effects.Add(CardEffect.OnPlayChooseOne(EffectDo.SetField(field), EffectDo.GainItem(item), EffectDo.GainItem(item), EffectDo.GainItem(choice), EffectDo.HealSoul(SoulSide.Own, 1)));
+            CollectionAssert.AreEqual(new[] { field, item }, choice.RelatedCards);
+
+            var boss = Card(907, CardType.Boss, "boss");
+            boss.requirementCard = plain;
+            Assert.AreEqual(0, boss.RelatedCards.Count, "Requirement Card counts only for Summon Count");
+            boss.requirementKind = RequirementKind.SummonCount;
+            CollectionAssert.AreEqual(new[] { plain }, boss.RelatedCards);
+        }
+
         private CardLibrary Library(params CardDefinition[] cards)
         {
             var lib = ScriptableObject.CreateInstance<CardLibrary>();

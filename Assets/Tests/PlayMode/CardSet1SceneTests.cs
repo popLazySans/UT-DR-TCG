@@ -483,6 +483,40 @@ namespace UTCG.Tests.PlayMode
         }
 
         [UnityTest]
+        public IEnumerator TheHeartActions_FitTheCardBoxes()
+        {
+            // ACTIONS.md: the sixteen heart Actions, their token and their three items, in the preview and on show
+            yield return LoadGameScene();
+            var ctrl = Controller();
+            yield return StartMyTurn(ctrl);
+            var st = ctrl.State;
+            var face = ctrl.Preview.Face;
+            var ids = new System.Collections.Generic.List<float>(CardDatabase.HeartActions)
+                { CardDatabase.Dummy, CardDatabase.ToyKnife, CardDatabase.ButterscotchPie, CardDatabase.SpiderDonut };
+            foreach (int heals in new[] { 0, 27 })   // Paw sweep shows the count of the game
+            {
+                st.HealCount = heals;
+                ctrl.Render();
+                foreach (float id in ids)
+                {
+                    var card = st.Cards[id];
+                    ctrl.Preview.ShowCard(card, "ในมือของคุณ");
+                    Assert.AreEqual(card.cardName, face.NameText.text);
+                    Assert.IsFalse(face.NameText.isTextTruncated, card.cardName + ": its name is whole");
+                    Assert.IsFalse(face.RulesText.text.Contains(CardDatabase.HealCountMark), card.cardName + ": the count is a number");
+                    if (id == CardDatabase.PawSweep) StringAssert.Contains("(ตอนนี้ " + heals + ")", face.RulesText.text);
+                    int rules = LinesOf(face.RulesText);
+                    Debug.Log("heart action " + card.cardName + ": effect " + rules + " line(s) in the preview: " + face.RulesText.text.Replace("\n", " / "));
+                    Assert.IsTrue(FitsItsBox(face), card.cardName + " fits the card preview (" + rules + " lines)");
+                    ctrl.PlayedCard.Show(card, st.Players[ME].Name, UiTheme.Me);
+                    Assert.IsTrue(FitsItsBox(ctrl.PlayedCard.Card), card.cardName + " fits the card on show");
+                    ctrl.PlayedCard.Hide();
+                }
+            }
+            yield return null;
+        }
+
+        [UnityTest]
         public IEnumerator TheHeartTraps_FitTheCardBoxes_AndTheHintSaysWhatEachWaitsFor()
         {
             yield return LoadGameScene();
@@ -539,7 +573,7 @@ namespace UTCG.Tests.PlayMode
                 Assert.AreEqual(7, me.D, card.cardName + " costs 2 D");
                 yield return null;
             }
-            Assert.AreEqual("3", ctrl.TrapMe.CountText.text, "the TRAP pile counts them");
+            Assert.AreEqual(CardDatabase.HeartTraps.Length.ToString(), ctrl.TrapMe.CountText.text, "the TRAP pile counts them");
         }
 
         [UnityTest]
@@ -556,10 +590,10 @@ namespace UTCG.Tests.PlayMode
             // the hand: the heart cards in the colour of their Soul, the others white
             st.Players[ME].Hand.Clear();
             Give(ctrl, CardDatabase.JustActing);
-            foreach (float id in CardDatabase.HeartTraps) Give(ctrl, id);
+            foreach (float id in CardDatabase.HeartCards) Give(ctrl, id);
             yield return null;
             var views = ctrl.Hand.Content.GetComponentsInChildren<CardView>(false);
-            Assert.AreEqual(1 + CardDatabase.HeartTraps.Length, views.Length);
+            Assert.AreEqual(1 + CardDatabase.HeartCards.Length, views.Length);
             for (int i = 0; i < views.Length; i++)
             {
                 var card = st.Cards[st.Players[ME].Hand[i].Cid];
@@ -568,7 +602,7 @@ namespace UTCG.Tests.PlayMode
                 Assert.AreEqual(expected, views[i].NameText.color, card.cardName + ": the name of its card in the hand");
             }
 
-            foreach (float id in CardDatabase.HeartTraps)
+            foreach (float id in CardDatabase.HeartCards)
             {
                 var card = st.Cards[id];
                 Color heart = UiTheme.OfSoul(SoulDefinition.ColorOf(card.tribe));

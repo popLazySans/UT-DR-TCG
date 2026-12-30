@@ -48,7 +48,10 @@ namespace UTCG.Core
             return s.Cards.TryGet(u.Cid, out var card) && card.effects != null ? card.effects : NoEffects;
         }
 
-        /// <summary>Is there another monster or boss of the unit's side on the board? The unit itself and the Soul do not count.</summary>
+        /// <summary>
+        /// Is there another monster of the unit's side on the board: "มอนสเตอร์ตัวอื่น บนสนามเรา" of a card
+        /// text? "Monster" in a text takes in a Boss: the unit itself and the Soul do not count.
+        /// </summary>
         public static bool OtherAllyOnBoard(GameState s, Unit u)
         {
             if (u == null) return false;
@@ -220,7 +223,7 @@ namespace UTCG.Core
             Log(s, "Soul ของ " + p.Name + " ฟื้นฟู " + heal + " HP จาก " + field.cardName + " → " + soul.Hp + "/" + soul.MaxHp, LogKind.Heal, p.Idx);
             Emit(s, new GameEvent { Type = GameEventType.FieldTrigger, R = soul.Row, C = soul.Col, Uid = soul.Uid, Cid = field.cardId, Name = field.cardName });
             Emit(s, new GameEvent { Type = GameEventType.Heal, R = soul.Row, C = soul.Col, Amount = heal, Uid = soul.Uid });
-            NoteHpChange(s);
+            NoteHeal(s);
         }
 
         // ---------- what an On Killed / Show Off entry does ----------
@@ -255,6 +258,9 @@ namespace UTCG.Core
                     break;
                 case EffectDoKind.ReturnToDeck: ReturnToDeck(s, u); break;
                 case EffectDoKind.Buff: Buff(s, u, d.atk, d.hp); break;
+                // On Play: for the player whose card it is (u is their Soul)
+                case EffectDoKind.SetField: if (d.card != null) SetFieldCard(s, d.card.cardId, u.Owner); break;
+                case EffectDoKind.GainItem: GiveItem(s, u.Owner, d.card, null); break;
             }
         }
 
@@ -267,7 +273,7 @@ namespace UTCG.Core
             soul.Hp = Math.Min(soul.MaxHp, soul.Hp + Math.Max(0, amount));
             Log(s, "Soul ของ " + p.Name + " ฟื้นฟู " + (soul.Hp - before) + " HP → " + soul.Hp + "/" + soul.MaxHp, LogKind.Heal, player);
             Emit(s, new GameEvent { Type = GameEventType.Heal, R = soul.Row, C = soul.Col, Amount = soul.Hp - before, Uid = soul.Uid });
-            if (soul.Hp > before) NoteHpChange(s);
+            if (soul.Hp > before) NoteHeal(s);
         }
 
         // Killed: the card of the dead monster leaves the Killed zone for a random place in its

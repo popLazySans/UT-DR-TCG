@@ -139,7 +139,8 @@ namespace UTCG.Presentation
                 // the shop (a new one, an item bought or thrown away) is seen on the SHOP block and the bag
                 if (ev.Type == GameEventType.SoulShoot || ev.Type == GameEventType.Discard
                     || ev.Type == GameEventType.TrapSet || ev.Type == GameEventType.TrapSprung
-                    || ev.Type == GameEventType.ShopStocked || ev.Type == GameEventType.Bought || ev.Type == GameEventType.ItemDropped) continue;
+                    || ev.Type == GameEventType.ShopStocked || ev.Type == GameEventType.Bought || ev.Type == GameEventType.ItemDropped
+                    || ev.Type == GameEventType.ShopSlotAdded || ev.Type == GameEventType.ItemGained) continue;
                 var cell = _cells[ev.R, ev.C];
                 if (cell == null) continue;
                 switch (ev.Type)
@@ -205,6 +206,15 @@ namespace UTCG.Presentation
                         cell.Flash(UiTheme.FlashCell, 0.65f, true);
                         Float(cell, RetargetText, UiTheme.OfSoul(SoulColor.Yellow));
                         break;
+                    case GameEventType.ReturnToHand:   // Not now: the unit left the board for its owner's hand, said where it stood
+                        cell.Flash(UiTheme.FlashCell, 0.65f, true);
+                        Float(cell, ReturnToHandText, UiTheme.Text);
+                        break;
+                    case GameEventType.MoveRedirected:   // Trap hole: the cell it ends up on instead of the one it picked; the Move follows
+                        var meant = _cells[ev.FromR, ev.FromC];
+                        if (meant != null) meant.Flash(UiTheme.FlashCell, 0.65f, false);
+                        Float(cell, RedirectedText, UiTheme.OfSoul(SoulColor.Cyan));
+                        break;
                     case GameEventType.DamageCancelled:   // Protect from killing: the hit came to nothing; the Heal to full follows
                         cell.Flash(UiTheme.FlashHeal, 0.6f, false);
                         Float(cell, CancelledText, UiTheme.Good);
@@ -222,6 +232,10 @@ namespace UTCG.Presentation
         public string AbsorbedText = "กัน";
         [Tooltip("Over the cell a monster died on, when its Killed effect puts its card back into the deck")]
         public string ReturnToDeckText = "กลับเด็ค";
+        [Tooltip("Shown over the cell a unit left for its owner's hand (Return To Hand: Not now)")]
+        public string ReturnToHandText = "กลับมือ";
+        [Tooltip("Shown over the cell a unit ends up on when a trap sent its move elsewhere (Move Randomly: Trap hole)")]
+        public string RedirectedText = "สุ่มช่อง";
         [Tooltip("Over the unit a trap (Wrong switch) turned an attack or a skill onto instead of the one it was aimed at")]
         public string RetargetText = "เปลี่ยนเป้า";
         [Tooltip("Over the unit a trap (Protect from killing) kept from a hit")]

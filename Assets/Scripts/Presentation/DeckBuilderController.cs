@@ -8,7 +8,9 @@
 // has room (main deck 30 Monster/Action, field 3, boss 1; no items: they are bought in the shop
 // during the game, Rules.ItemShop, so the pool's Item button only lists them, words only, with
 // their price, and the item the heart is on is shown in the card preview), except a card that
-// belongs to another Soul (CardDefinition.tribe). A deck can be saved at any time, and played
+// belongs to another Soul (CardDefinition.tribe). A right click on a pool card puts it into the
+// deck; a left click shows it large in the middle of the screen with the cards it has to do
+// with (CardZoomView, CardDefinition.RelatedCards). A deck can be saved at any time, and played
 // once every part is full. Playing sets DeckChoice.Chosen and opens the game scene, where the
 // player plays that deck with its Soul and the bot the starter deck.
 // The same Soul page chooses the Soul the starter deck is played with and the Soul of the bot
@@ -53,6 +55,8 @@ namespace UTCG.Presentation
         public static string SaveFolderOverride;
 
         public const string DefaultName = "เด็คใหม่";
+        /// <summary>What the edit page says when a new deck is opened. Short: it shares the top bar with a Soul's name (the left button is in the hint of the empty card preview).</summary>
+        public const string ClickHint = "คลิกขวาเพื่อใส่ลงเด็ค";
         public const int NameLimit = 20;
 
         public DeckStore Store { get; private set; }
@@ -80,6 +84,7 @@ namespace UTCG.Presentation
 
         private void Start()
         {
+            KeywordText.ShownHealCount = 0;   // no game on screen: a card that counts heals shows 0
             if (ListPage == null || EditPage == null || SoulPage == null)
             {
                 Debug.LogError("DeckBuilderController: a page reference is missing. Assign \"List Page\", \"Soul Page\" and \"Edit Page\" in the Inspector, " +
@@ -105,6 +110,7 @@ namespace UTCG.Presentation
             Items.Clear();
             foreach (var card in Database.All)
             {
+                if (card.token) continue;   // a token (Dummy) is put on the board by a card: no deck holds it
                 if (SavedDeck.TrySectionOf(card.cardType, out _)) Pool.Add(card);
                 else if (card.cardType == CardType.Item) Items.Add(card);
             }
@@ -131,6 +137,9 @@ namespace UTCG.Presentation
             EditPage.Pool.ItemPicked += ShowInPreview;
             EditPage.Contents.HoverChanged += RenderPreview;
             EditPage.NameInput.characterLimit = NameLimit;
+            if (EditPage.Zoom == null)
+                Debug.LogWarning("DeckBuilderController: the edit page has no \"Zoom\", so a left click on a pool card only shows it in the card preview. " +
+                    "The menu UTCG > Add Card Zoom To Deck Builder puts it into the scene.", this);
             if (Souls == null)
                 Debug.LogWarning("DeckBuilderController: \"Souls\" is empty, so the Souls are shown without a picture. Assign the Soul Library asset " +
                     "(Assets/Souls) to it, or let the menu UTCG > Rebuild Deck Builder UI do that.", this);
@@ -242,7 +251,7 @@ namespace UTCG.Presentation
                     Choosing = SoulChoice.None;
                     SoulPage.gameObject.SetActive(false);
                     NewDeck(colour);
-                    EditPage.SetMessage(name + " · คลิกการ์ดเพื่อใส่ลงเด็ค");
+                    EditPage.SetMessage(name + " · " + ClickHint);
                     break;
                 case SoulChoice.StarterDeck:
                     if (random) return;
@@ -325,7 +334,7 @@ namespace UTCG.Presentation
             SoulPage.gameObject.SetActive(false);
             EditPage.gameObject.SetActive(true);
             EditPage.SetName(deck.name);
-            EditPage.SetMessage(onDisk ? "" : "คลิกการ์ดเพื่อใส่ลงเด็ค");
+            EditPage.SetMessage(onDisk ? "" : ClickHint);
             Canvas.ForceUpdateCanvases();   // the page was hidden: let its layout run before the bars are sized
             RenderEdit();
             EditPage.Preview.Clear();
@@ -349,6 +358,19 @@ namespace UTCG.Presentation
             ShowInPreview(card);
             RenderEdit();
             return true;
+        }
+
+        /// <summary>
+        /// Looks at a card of the pool (a left click): the card in full in the middle of the screen,
+        /// over the darkened page, with the cards it has to do with beside it. Nothing changes in the deck.
+        /// </summary>
+        public void ViewCard(CardDefinition card)
+        {
+            if (Editing == null || card == null) return;
+            ShowInPreview(card);
+            if (EditPage.Zoom == null) return;
+            int inDeck = Editing.CountOf(card.cardId);
+            EditPage.Zoom.Show(card, inDeck > 0 ? "ในเด็ค " + inDeck : null, card.RelatedCards);
         }
 
         /// <summary>Takes one copy of the card out of the deck.</summary>
@@ -463,7 +485,7 @@ namespace UTCG.Presentation
         private void RenderPool()
         {
             if (Editing == null) return;
-            EditPage.Pool.Render(Pool, Items, Editing, card => AddCard(card));
+            EditPage.Pool.Render(Pool, Items, Editing, card => AddCard(card), card => ViewCard(card));
         }
 
         // a type button or the search: the pool again, and with the items listed, the one the heart is on in the preview

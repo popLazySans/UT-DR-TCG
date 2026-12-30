@@ -1,0 +1,45 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d15ae9f724d956144ab17bfecdf51ddb, type: 3}
+  m_Name: Butterscotch-cinnamon pie
+  m_EditorClassIdentifier: UTCG.Core::UTCG.Core.CardDefinition
+  cardId: 136
+  cardType: 3
+  cardName: Butterscotch-cinnamon pie
+  cardDescription: 
+  determinationCost: 0
+  price: 15
+  atk: 0
+  hp: 0
+  effect: "\u0E1F\u0E37\u0E49\u0E19\u0E1F\u0E39 HP 8 \u0E43\u0E2B\u0E49\u0E22\u0E39\u0E19\u0E34\u0E15\u0E1D\u0E48\u0E32\u0E22\u0E40\u0E23\u0E32
+    1 \u0E15\u0E31\u0E27"
+  art: {fileID: 0}
+  artAnimation: {fileID: 0}
+  bgSound: {fileID: 0}
+  tribe: 0
+  keywords: 0
+  trapCondition: 0
+  autoTarget: 0
+  effectKind: 2
+  effectAmount: 8
+  effectTarget: 3
+  effectCard: {fileID: 0}
+  playCondition: 0
+  token: 0
+  notInShop: 0
+  bonusDamage: 0
+  enterDamage: 0
+  turnStartHeal: 0
+  requirementKind: 0
+  requirementCard: {fileID: 0}
+  requirementCount: 0
+  effects: []

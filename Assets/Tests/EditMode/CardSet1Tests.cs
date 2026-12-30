@@ -191,7 +191,7 @@ namespace UTCG.Tests.EditMode
             var db = CardDatabase.CreateDefault();
             Assert.AreEqual(11, CardDatabase.Set1.Length);
             Assert.AreEqual(Table.Select(r => r.Id).ToArray(), CardDatabase.Set1, "in the order of CARDS.md");
-            Assert.AreEqual(24, db.Count, "the seven mock cards, the eleven of set 1, the Field cards Ruins and Toriel's Home, the Boss Toriel and the three heart traps");
+            Assert.AreEqual(45, db.Count, "the seven mock cards, the eleven of set 1, the Field cards Ruins and Toriel's Home, the Boss Toriel, the three heart traps, the twenty cards of ACTIONS.md and Kill or be Killed");
             foreach (var row in Table)
             {
                 var c = db[row.Id];
@@ -324,7 +324,7 @@ namespace UTCG.Tests.EditMode
             Assert.AreEqual(3, foe.Hp);
             Assert.AreEqual(2, whim.Atk);
 
-            // a boss is a friend too; the friend gone, the ATK is gone
+            // a boss is a friend too ("monster" in a text takes in a Boss); the friend gone, the ATK is gone
             GameEngine.ApplyDamage(st, friend.Uid, 9, "test");
             Assert.AreEqual(0, GameEngine.EffectiveAtk(st, whim));
             Put(st, 0, 5, 3, CardDatabase.BiggerAnnoyingDog, UnitKind.Boss);
@@ -1253,9 +1253,10 @@ namespace UTCG.Tests.EditMode
             Assert.IsFalse(problems.Any(p => p.StartsWith("Entry 6")), "the first Choose One is fine");
             Assert.IsTrue(problems.Any(p => p.StartsWith("Entry 7") && p.Contains("one choice only")));
             Assert.IsTrue(problems.Any(p => p.StartsWith("Entry 7") && p.Contains("three buttons")));
-            // an Action has no use for the list
+            // an Action reads the On Play entries of the list (ACTIONS.md), no other
             bad.cardType = CardType.Action;
-            Assert.AreEqual(1, CardEffectNotes.Problems(bad).Count);
+            Assert.AreEqual(7, CardEffectNotes.Problems(bad).Count);
+            Assert.IsTrue(CardEffectNotes.Problems(bad).All(p => p.Contains("reads On Play entries only")), "an Action reads On Play entries, and none of these is one");
             Assert.AreEqual(CardKeyword.None, bad.Keywords, "Show off and Killed from the list are keywords of a unit only");
             Assert.IsNull(bad.ShowOffChoice);
             UnityEngine.Object.DestroyImmediate(bad);

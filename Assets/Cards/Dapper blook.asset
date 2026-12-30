@@ -1,0 +1,45 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d15ae9f724d956144ab17bfecdf51ddb, type: 3}
+  m_Name: Dapper blook
+  m_EditorClassIdentifier: UTCG.Core::UTCG.Core.CardDefinition
+  cardId: 128
+  cardType: 2
+  cardName: Dapper blook
+  cardDescription: 
+  determinationCost: 1
+  price: 0
+  atk: 0
+  hp: 0
+  effect: "\u0E40\u0E1E\u0E34\u0E48\u0E21\u0E1E\u0E25\u0E31\u0E07\u0E0A\u0E35\u0E27\u0E34\u0E15\u0E2A\u0E39\u0E07\u0E2A\u0E38\u0E14
+    \u0E43\u0E2B\u0E49\u0E21\u0E2D\u0E19\u0E2A\u0E40\u0E15\u0E2D\u0E23\u0E4C 2 \u0E2B\u0E19\u0E48\u0E27\u0E22"
+  art: {fileID: 21300000, guid: 5e847eda5c2c358499cbeb3dfa8003a1, type: 3}
+  artAnimation: {fileID: 0}
+  bgSound: {fileID: 0}
+  tribe: 1
+  keywords: 0
+  trapCondition: 0
+  autoTarget: 0
+  effectKind: 20
+  effectAmount: 2
+  effectTarget: 1
+  effectCard: {fileID: 0}
+  playCondition: 0
+  token: 0
+  notInShop: 0
+  bonusDamage: 0
+  enterDamage: 0
+  turnStartHeal: 0
+  requirementKind: 0
+  requirementCard: {fileID: 0}
+  requirementCount: 0
+  effects: []

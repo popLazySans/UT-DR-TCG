@@ -19,9 +19,13 @@
 //             centre: search, type buttons and the card pool (the Item button lists the items,
 //                     words only, in place of the cards: no deck holds one)
 //             right: the card preview over the deck's contents
+//             over all of it, hidden until a pool card is clicked with the left mouse button:
+//                     CardZoom, the dark layer with that card and its related cards in the middle
 //
 // Menu: UTCG > Add Item List To Deck Builder puts only that item list into the scene as it is
 // (AddItemListToDeckBuilder), for a scene made before it existed.
+// Menu: UTCG > Add Card Zoom To Deck Builder does the same for the CardZoom layer, and gives the
+// PoolCard prefab the component that hears the right mouse button (AddCardZoomToDeckBuilder).
 using System.IO;
 using TMPro;
 using UnityEditor;
@@ -53,6 +57,10 @@ namespace UTCG.EditorTools
         private const float NameInputWidth = 352f;      // 20 letters of the monospaced Latin
         private const float SoulTileWidth = 300f, SoulTileHeight = 640f;   // five in a row: 5 x 300 + 4 x 12 = 1548
         private const float SoulTileArt = 96f;
+        private const int ZoomRelatedSlots = 2;         // the clicked card and two related ones side by side: 3 x 432 + 2 x 16 = 1328 of the 1600
+        private const float ZoomGap = 16f;
+        private const float ZoomLabel = Line + 8f;      // "การ์ดที่เกี่ยวข้อง" over a related card
+        private const string DbPreviewHint = "ชี้การ์ดเพื่อดูรายละเอียด\nคลิกซ้าย: ดูการ์ดใบใหญ่\nคลิกขวา: ใส่ลงเด็ค";
 
         [MenuItem("UTCG/Rebuild Deck Builder UI (resets layout)")]
         public static void RebuildDeckBuilderMenu()
@@ -117,6 +125,7 @@ namespace UTCG.EditorTools
 
             v.CountText = UiFactory.Text("Count", root.transform, "ในเด็ค 3", F1, UiTheme.Dt, TextAlignmentOptions.Center, FontStyles.Normal, false);
             BottomStretch(v.CountText.rectTransform, 0, 0, 0, Line);
+            v.RightClick = v.Card.Button.gameObject.AddComponent<RightClickArea>();   // the left button looks at the card, the right one puts it into the deck
             return SavePrefab<PoolCardView>(root, "PoolCard");
         }
 
@@ -528,6 +537,7 @@ namespace UTCG.EditorTools
             v.Pool = BuildPool(page.transform, poolCard);
             v.Preview = BuildDeckPreview(page.transform);
             v.Contents = BuildContents(page.transform, deckRow);
+            v.Zoom = BuildCardZoom(page.transform);   // last: over everything else of the page
             return v;
         }
 
@@ -773,13 +783,132 @@ namespace UTCG.EditorTools
             UiFactory.Place(UiFactory.Rect(root), TopRightCorner, TopRightCorner, new Vector2(-Margin, -ContentTop), new Vector2(RightWidth, DbPreviewHeight));
             var v = root.AddComponent<CardPreviewView>();
             var empty = UiFactory.Frame("Empty", root.transform, UiTheme.Line, Frame);
-            var emptyText = UiFactory.Text("Hint", empty.transform, "ชี้การ์ดเพื่อดูรายละเอียด\nคลิกการ์ดเพื่อใส่ลงเด็ค", F1, UiTheme.LineStrong, TextAlignmentOptions.Center, FontStyles.Normal, true);
+            var emptyText = UiFactory.Text("Hint", empty.transform, DbPreviewHint, F1, UiTheme.LineStrong, TextAlignmentOptions.Center, FontStyles.Normal, true);
             UiFactory.Stretch(emptyText.rectTransform, 20, 20, 20, 20);
             v.EmptyRoot = empty.gameObject;
             v.Face = BuildCardFace(root.transform);
             UiFactory.Stretch((RectTransform)v.Face.transform);
             v.Face.gameObject.SetActive(false);
             return v;
+        }
+
+        // ---------- over the page: the pool card that is looked at, and its related cards ----------
+        /// <summary>
+        /// The layer a left click on a pool card opens (CardZoomView): the page goes dark and the
+        /// card stands in the middle of the screen in full, the cards it has to do with beside it
+        /// under a label. The dark image takes every click, so nothing under it can be pressed, and
+        /// the view closes on any of them. Saved hidden.
+        /// </summary>
+        private static CardZoomView BuildCardZoom(Transform page)
+        {
+            var root = UiFactory.Node("CardZoom", page);
+            UiFactory.Stretch(UiFactory.Rect(root));
+            var v = root.AddComponent<CardZoomView>();
+
+            var dim = UiFactory.Panel("Panel", root.transform, UiTheme.OverlayDim, true);
+            UiFactory.Stretch(dim.rectTransform);
+            v.Panel = dim.gameObject;
+
+            // the cards in a row in the middle; a related slot that is hidden leaves the others centred
+            float slotHeight = ZoomLabel + PreviewHeight;
+            var row = UiFactory.Node("Cards", dim.transform);
+            var rowRect = UiFactory.Rect(row);
+            rowRect.anchorMin = new Vector2(0, 0.5f); rowRect.anchorMax = new Vector2(1, 0.5f); rowRect.pivot = Centre;
+            rowRect.anchoredPosition = Vector2.zero; rowRect.sizeDelta = new Vector2(0, slotHeight);
+            UiFactory.HStack(row, ZoomGap, 0, false, false, true, true, TextAnchor.MiddleCenter);
+
+            v.Main = BuildZoomSlot(row.transform, "Main", "การ์ดที่เลือก", UiTheme.Text, out _);
+            v.Related = new CardFaceView[ZoomRelatedSlots];
+            v.RelatedSlots = new GameObject[ZoomRelatedSlots];
+            for (int i = 0; i < ZoomRelatedSlots; i++)
+                v.Related[i] = BuildZoomSlot(row.transform, "Related" + i, "การ์ดที่เกี่ยวข้อง", UiTheme.Dt, out v.RelatedSlots[i]);
+
+            var hint = UiFactory.Text("Hint", dim.transform, "คลิกที่ใดก็ได้ หรือกด Esc เพื่อปิด", F1, UiTheme.Muted, TextAlignmentOptions.Center, FontStyles.Normal, false);
+            UiFactory.Place(hint.rectTransform, Centre, TopCentre, new Vector2(0, -(slotHeight * 0.5f + 16)), new Vector2(800, Line));
+
+            dim.gameObject.SetActive(false);
+            return v;
+        }
+
+        /// <summary>One card of the zoom layer: a label, and under it a card in full, as large as the card preview of the game.</summary>
+        private static CardFaceView BuildZoomSlot(Transform row, string name, string label, Color labelColour, out GameObject slot)
+        {
+            slot = UiFactory.Node(name, row);
+            float height = ZoomLabel + PreviewHeight;
+            UiFactory.Size(slot, prefW: RightWidth, minW: RightWidth, prefH: height, minH: height, flexW: 0, flexH: 0);
+            var text = UiFactory.Text("Label", slot.transform, label, F1, labelColour, TextAlignmentOptions.Center, FontStyles.Normal, false);
+            UiFactory.TopStretch(text.rectTransform, 0, 0, 0, Line);
+            var face = BuildCardFace(slot.transform);
+            UiFactory.Stretch((RectTransform)face.transform, 0, ZoomLabel, 0, 0);
+            return face;
+        }
+
+        /// <summary>
+        /// Puts the CardZoom layer into the deck builder's edit page as it is, without rebuilding the
+        /// rest of its UI (an old one is replaced), gives the PoolCard prefab the component that hears
+        /// the right mouse button, and makes the hint of the empty card preview say what the two
+        /// mouse buttons do. Everything else in the scene and the prefab stays as it was.
+        /// </summary>
+        [MenuItem("UTCG/Add Card Zoom To Deck Builder")]
+        public static void AddCardZoomToDeckBuilderMenu()
+        {
+            if (EditorApplication.isPlayingOrWillChangePlaymode)
+            {
+                EditorUtility.DisplayDialog("UTCG", "Leave Play mode first.", "OK");
+                return;
+            }
+            if (!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;
+            AddCardZoomToDeckBuilder();
+        }
+
+        /// <summary>The batch-mode form of the menu item: -executeMethod UTCG.EditorTools.UtcgUiBuilder.AddCardZoomToDeckBuilder</summary>
+        public static void AddCardZoomToDeckBuilder()
+        {
+            var scene = EditorSceneManager.OpenScene(DeckBuilderScenePath, OpenSceneMode.Single);
+            UiFactory.Font = EnsureFont();
+            var page = Object.FindFirstObjectByType<DeckEditPageView>(FindObjectsInactive.Include);
+            if (page == null)
+            {
+                Debug.LogError("UTCG: " + DeckBuilderScenePath + " has no edit page. Use UTCG > Rebuild Deck Builder UI instead.");
+                return;
+            }
+            var ctrl = Object.FindFirstObjectByType<DeckBuilderController>(FindObjectsInactive.Include);
+            _sampleUnitArt = ctrl != null && ctrl.Cards != null ? SampleArt(ctrl.Cards, CardType.Monster) : null;
+
+            var old = page.transform.Find("CardZoom");
+            if (old != null) Object.DestroyImmediate(old.gameObject);
+            page.Zoom = BuildCardZoom(page.transform);
+            UiFactory.SetLayerRecursively(page.Zoom.gameObject, UiLayer);
+
+            if (page.Preview != null && page.Preview.EmptyRoot != null)
+            {
+                var hint = page.Preview.EmptyRoot.GetComponentInChildren<TextMeshProUGUI>(true);
+                if (hint != null) { hint.text = DbPreviewHint; EditorUtility.SetDirty(hint); }
+            }
+
+            // the pool card: the right mouse button, next to the Button that hears the left one
+            string prefabPath = PrefabDir + "/PoolCard.prefab";
+            if (File.Exists(prefabPath))
+            {
+                var prefab = PrefabUtility.LoadPrefabContents(prefabPath);
+                try
+                {
+                    var card = prefab.GetComponent<PoolCardView>();
+                    if (card != null && card.RightClick == null && card.Card != null && card.Card.Button != null)
+                    {
+                        card.RightClick = card.Card.Button.gameObject.GetComponent<RightClickArea>();
+                        if (card.RightClick == null) card.RightClick = card.Card.Button.gameObject.AddComponent<RightClickArea>();
+                        PrefabUtility.SaveAsPrefabAsset(prefab, prefabPath);
+                    }
+                }
+                finally { PrefabUtility.UnloadPrefabContents(prefab); }
+            }
+
+            EditorUtility.SetDirty(page);
+            EditorSceneManager.MarkSceneDirty(scene);
+            EditorSceneManager.SaveScene(scene, DeckBuilderScenePath);
+            AssetDatabase.SaveAssets();
+            Debug.Log("UTCG: card zoom added to the edit page of " + DeckBuilderScenePath);
         }
 
         // ---------- right, under the preview: what the deck holds ----------

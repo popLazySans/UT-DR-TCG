@@ -2,7 +2,8 @@
 // Top bar: back to the deck list, the deck's name (typed in), a line that says what just
 // happened, and the Delete, Save and Save-and-play buttons. Under it, left to right: the
 // summary (DeckSummaryView), the card pool (CardPoolView) and the card preview over the
-// deck's contents (DeckContentsView). Part of the DeckBuilder scene (the EditPage object).
+// deck's contents (DeckContentsView). Over all of it, while a pool card is looked at: that card
+// in the middle of the screen (CardZoomView). Part of the DeckBuilder scene (the EditPage object).
 // Delete, and leaving with unsaved changes, take a second press: the button's label then
 // asks for it. Save is pink while there are unsaved changes.
 using System;
@@ -33,6 +34,8 @@ namespace UTCG.Presentation
         public CardPoolView Pool;
         public DeckContentsView Contents;
         public CardPreviewView Preview;
+        [Tooltip("The card a left click on a pool card puts in the middle of the screen, with its related cards (EditPage/CardZoom). Empty: the click only shows the card in the preview. The menu UTCG > Add Card Zoom To Deck Builder makes it.")]
+        [OptionalReference] public CardZoomView Zoom;
 
         [Header("Labels")]
         public string BackText = "« เด็คทั้งหมด";

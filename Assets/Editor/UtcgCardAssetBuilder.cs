@@ -319,6 +319,18 @@ namespace UTCG.EditorTools
             var requiredId = new Dictionary<CardDefinition, float>();
             foreach (var def in defaults)
                 if (def.requirementCard != null) requiredId[def] = def.requirementCard.cardId;
+            // the same for Effect Card and for the Card of an entry of the Effects list (Set Field, Gain Item)
+            var effectCardId = new Dictionary<CardDefinition, float>();
+            var doCardId = new Dictionary<EffectDo, float>();
+            foreach (var def in defaults)
+            {
+                if (def.effectCard != null) effectCardId[def] = def.effectCard.cardId;
+                if (def.effects == null) continue;
+                foreach (var e in def.effects)
+                    if (e != null && e.does != null)
+                        foreach (var d in e.does)
+                            if (d != null && d.card != null) doCardId[d] = d.card.cardId;
+            }
 
             var created = new List<string>();
             var starter = new List<CardDefinition>();
@@ -342,6 +354,24 @@ namespace UTCG.EditorTools
                         + CardDefinition.FormatId(neededId) + ", which has no asset; assign Requirement Card by hand.");
                     def.requirementCard = needed;
                 }
+                if (effectCardId.TryGetValue(def, out float effectId))
+                {
+                    byId.TryGetValue(effectId, out var other);
+                    if (other == null) Debug.LogWarning("UTCG: \"" + def.cardName + "\" needs the card with Card ID "
+                        + CardDefinition.FormatId(effectId) + ", which has no asset; assign Effect Card by hand.");
+                    def.effectCard = other;
+                }
+                if (def.effects != null)
+                    foreach (var e in def.effects)
+                        if (e != null && e.does != null)
+                            foreach (var d in e.does)
+                            {
+                                if (d == null || !doCardId.TryGetValue(d, out float cardId)) continue;
+                                byId.TryGetValue(cardId, out var other);
+                                if (other == null) Debug.LogWarning("UTCG: \"" + def.cardName + "\" needs the card with Card ID "
+                                    + CardDefinition.FormatId(cardId) + ", which has no asset; assign the Card of its Effects entry by hand.");
+                                d.card = other;
+                            }
                 if (StarterArt.TryGetValue(def.cardId, out var rows))
                     def.art = EnsureSprite(CardArtDir + "/" + def.cardName + ".png", rows);
                 AssetDatabase.CreateAsset(def, path);

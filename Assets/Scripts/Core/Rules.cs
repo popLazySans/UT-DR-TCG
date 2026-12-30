@@ -84,7 +84,7 @@ namespace UTCG.Core
         public int MaxTraps = 0;
         /// <summary>A trap that has taken effect goes to the Killed zone instead of the Actived zone.</summary>
         public bool SprungTrapToKilled = false;
-        /// <summary>A trap that waits for a lethal hit (Trap Condition Lethal Damage, You idiot.) also saves a boss. false = monsters only.</summary>
+        /// <summary>A trap that waits for a lethal hit (Trap Condition Lethal Damage; no card of the game has it since You idiot. stopped being a trap, 2026-12-23) also saves a boss. false = monsters only.</summary>
         public bool TrapSavesBoss = true;
         /// <summary>Retarget Random (Wrong switch) never picks the unit that attacks or the Soul that uses the skill. false = it may.</summary>
         public bool RetargetExcludesSource = true;
@@ -96,6 +96,40 @@ namespace UTCG.Core
         public bool RetargetOnCardEffects = true;
         /// <summary>Retarget Random never picks a unit with Fear. false = Fear does not count, as Famous does not (nobody picks).</summary>
         public bool RetargetSkipsFear = false;
+
+        // ---------- the heart Actions (ACTIONS.md part 6: the spec writer's defaults, each one a knob) ----------
+        /// <summary>A Field card a card effect makes the current field (Set Field: To the Toriel's home) brings a new shop, as the field of a new round does.</summary>
+        public bool FieldCardOpensShop = true;
+        /// <summary>Return To Hand (Not now): "ahead" is only the cell right in front of the monster. false = the first unit in its attack line.</summary>
+        public bool BounceAdjacentOnly = false;
+        /// <summary>Return To Hand (Not now) can send an enemy boss back to its zone. false = never a boss.</summary>
+        public bool BounceBoss = true;
+        /// <summary>Kill Gold Bonus (Pink spare) adds up when it is used again. false = Effect Amount at most.</summary>
+        public bool KillGoldBonusStacks = true;
+        /// <summary>Gain Max D (Education) also gives that much D at once. false = max D only.</summary>
+        public bool MaxDGainRefills = false;
+        /// <summary>Gain Max D (Education) raises the player's own cap with it (MaxDCap and what they gained). false = it stops at MaxDCap.</summary>
+        public bool MaxDGainBreaksCap = true;
+        /// <summary>A trap with Trap Condition Before Move (Trap hole) also takes effect for the walk of a red, yellow or purple Soul. false = monsters and bosses only.</summary>
+        public bool BeforeMoveTrapsOnSouls = true;
+        /// <summary>Destroy Heal Soul (Devour) can be used on the player's own boss. false = monsters that are no boss.</summary>
+        public bool DestroyTargetsBoss = true;
+        /// <summary>Buff Max HP (Dapper blook) counts as a heal (GameState.HealCount, the boss condition). false = it does not.</summary>
+        public bool BuffCountsAsHeal = false;
+        /// <summary>Damage By Heals (Paw sweep) cannot be used while nothing has been healed yet. false = it can, and deals nothing.</summary>
+        public bool CountDamageNeedsCount = true;
+        /// <summary>A token that is destroyed goes to the Killed zone like any monster. false = it is gone from the game.</summary>
+        public bool TokensToKilled = false;
+        /// <summary>A card that gives an item (Gain Item) cannot be used while the bag is full. false = it can, and the item is lost.</summary>
+        public bool GainItemNeedsRoom = true;
+
+        // ---------- Kill or be Killed (2026-12-30) ----------
+        /// <summary>
+        /// Duel (Kill or be Killed): every hit picks its attacker (of the side whose hit it is) and
+        /// its target (of the other side) at random again: the owner's ruling of 2026-12-30.
+        /// false = the two monsters picked first fight it out.
+        /// </summary>
+        public bool DuelRepicksEachHit = true;
 
         public static Rules Default => new Rules();
         public Rules Clone() => (Rules)MemberwiseClone();

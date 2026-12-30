@@ -92,6 +92,13 @@ namespace UTCG.Tests.PlayMode
             return -1;
         }
 
+        /// <summary>Puts these items on sale in place of what the shop has, at the price of their cards.</summary>
+        private static void Stock(GameState st, params float[] cids)
+        {
+            st.Shop.Clear();
+            foreach (float cid in cids) st.Shop.Add(new ShopSlot { Item = new CardInstance(st.NextIid++, cid), Price = st.Cards[cid].Price });
+        }
+
         /// <summary>The first place of the shop that sells this item and is not sold.</summary>
         private static int SlotOf(GameState st, float cid, int after = -1)
         {
@@ -136,8 +143,10 @@ namespace UTCG.Tests.PlayMode
         {
             text.ForceMeshUpdate();
             Assert.IsFalse(text.isTextTruncated, what + ": \"" + text.text + "\" is cut");
-            Assert.LessOrEqual(text.preferredWidth, text.rectTransform.rect.width + 0.5f, what + ": \"" + text.text + "\" is wider than its box");
-            Assert.LessOrEqual(text.preferredHeight, text.rectTransform.rect.height + 0.5f, what + ": \"" + text.text + "\" is taller than its box");
+            // a text that makes its font smaller for a long name (Name Fit Text) is measured as it is drawn: preferredWidth is the width at full size
+            float width = text.enableAutoSizing ? text.renderedWidth : text.preferredWidth, height = text.enableAutoSizing ? text.renderedHeight : text.preferredHeight;
+            Assert.LessOrEqual(width, text.rectTransform.rect.width + 0.5f, what + ": \"" + text.text + "\" is wider than its box");
+            Assert.LessOrEqual(height, text.rectTransform.rect.height + 0.5f, what + ": \"" + text.text + "\" is taller than its box");
         }
 
         /// <summary>A text that wraps its lines (the words of ข้อมูล): every line it wraps into fits the height of its box.</summary>
@@ -853,6 +862,8 @@ namespace UTCG.Tests.PlayMode
             var ctrl = Controller();
             yield return StartMyAct(ctrl);
             var st = ctrl.State;
+            // the shop of this test, whatever the seed stocked (the library sells four items since ACTIONS.md)
+            Stock(st, CardDatabase.DogBone, CardDatabase.DogBone, CardDatabase.DogBone, CardDatabase.Pie, CardDatabase.Pie);
             var me = st.Players[ME];
             var shop = ctrl.Shop;
             var pile = ctrl.ShopPile;

@@ -1,8 +1,9 @@
 // PoolCardView.cs — one card of the card pool in the deck builder: the card drawn as in the
 // hand (a CardView) and, under it, how many copies of it the deck being edited holds.
-// Clicking the card puts one more copy into the deck; a card whose part of the deck is full
-// is dimmed, and so is a card that belongs to another Soul than the deck's, which says whose
-// it is instead of the count. The hierarchy is Assets/Prefabs/UI/PoolCard.prefab.
+// A left click looks at the card (the deck builder shows it in the middle of the screen,
+// CardZoomView); a right click puts one more copy into the deck. A card whose part of the deck
+// is full is dimmed, and so is a card that belongs to another Soul than the deck's, which says
+// whose it is instead of the count. The hierarchy is Assets/Prefabs/UI/PoolCard.prefab.
 using System;
 using TMPro;
 using UnityEngine;
@@ -26,14 +27,27 @@ namespace UTCG.Presentation
         public CardDefinition Shown { get; private set; }
         public HoverArea Hover => Card.Hover;
 
+        [Tooltip("Hears the right mouse button on the card (on the object of the card's Button). Empty: one is added there when the card is made.")]
+        [OptionalReference] public RightClickArea RightClick;
+
+        private Action _onAdd;
+
+        private void Awake()
+        {
+            if (RightClick == null) RightClick = Card.Button.gameObject.AddComponent<RightClickArea>();   // a prefab made before the right click
+            RightClick.Clicked += () => _onAdd?.Invoke();
+        }
+
         /// <param name="inDeck">copies of the card in the deck</param>
         /// <param name="canAdd">its part of the deck has room (otherwise the card is dimmed)</param>
-        /// <param name="onAdd">the card was clicked</param>
+        /// <param name="onAdd">the card was clicked with the right mouse button: one more copy into the deck</param>
         /// <param name="otherSoul">"ของสีม่วง" when the card belongs to another Soul than the deck's, else null</param>
-        public void Render(CardDefinition card, int inDeck, bool canAdd, Action onAdd, string otherSoul = null)
+        /// <param name="onView">the card was clicked with the left mouse button: look at it</param>
+        public void Render(CardDefinition card, int inDeck, bool canAdd, Action onAdd, string otherSoul = null, Action onView = null)
         {
             Shown = card;
-            Card.Render(card, false, canAdd, onAdd);
+            _onAdd = onAdd;
+            Card.Render(card, false, canAdd, onView);
             if (!string.IsNullOrEmpty(otherSoul))
             {
                 CountText.text = otherSoul;

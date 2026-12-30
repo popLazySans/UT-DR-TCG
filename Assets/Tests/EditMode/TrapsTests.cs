@@ -1,6 +1,9 @@
-// TrapsTests.cs — the three heart traps of TRAPS.md: You idiot. (a lethal hit leaves 1 HP),
-// Protect from killing (a hit is cancelled, the unit healed to full) and Wrong switch (a target
-// is sent to another unit at random). The cards; one event turns up one trap, the one put down
+// TrapsTests.cs — the heart cards of TRAPS.md: the traps Protect from killing (a hit is cancelled,
+// the unit healed to full) and Wrong switch (a target is sent to another unit at random), and
+// You idiot., a trap until the owner's ruling of 2026-12-23 and now an Action used on one monster,
+// which is left with 1 HP. What it did as a trap (a lethal hit leaves 1 HP: Trap Condition Lethal
+// Damage, Effect Kind Survive At) the engine still does; a card made for these tests, Last Stand,
+// stands in for it. The cards; one event turns up one trap, the one put down
 // first, for every trap (the owner's ruling of 2026-12-21); every row of the table of part 4.4
 // and every case of part 8; what counts as a target (the owner: attacks, the yellow Soul's shot,
 // the purple Soul's ban, card effects, items and Show off); the rule knobs of part 9; the
@@ -19,7 +22,7 @@ namespace UTCG.Tests.EditMode
     {
         private const float Idiot = CardDatabase.YouIdiot, Protect = CardDatabase.ProtectFromKilling, Switch = CardDatabase.WrongSwitch;
         // cards made for these tests
-        private const float Hitter = 601f, KilledDog = 602f, ShowDog = 603f, FamousDog = 604f, FearDog = 605f, Zap = 606f;
+        private const float Hitter = 601f, KilledDog = 602f, ShowDog = 603f, FamousDog = 604f, FearDog = 605f, Zap = 606f, LastStand = 607f;
 
         private static CardDefinition Card(CardDatabase db, float id, CardType type, string name, int cost, int atk, int hp,
             CardKeyword keywords = CardKeyword.None, EffectKind kind = EffectKind.None, int amount = 0, EffectTarget target = EffectTarget.None,
@@ -43,6 +46,9 @@ namespace UTCG.Tests.EditMode
             Card(db, FamousDog, CardType.Monster, "Famous Dog", 1, 1, 5, CardKeyword.Famous);
             Card(db, FearDog, CardType.Monster, "Fear Dog", 1, 1, 5, CardKeyword.Fear);
             Card(db, Zap, CardType.Item, "Zap", 0, 0, 0, CardKeyword.None, EffectKind.Damage, 2, EffectTarget.Enemy);   // an item that picks an enemy
+            // what You idiot. was until 2026-12-23: a red trap that leaves a monster 1 HP of a hit that would kill it
+            var stand = Card(db, LastStand, CardType.Action, "Last Stand", 2, 0, 0, CardKeyword.Trap, EffectKind.SurviveAt, 1, EffectTarget.Ally, AutoTarget.TriggerUnit);
+            stand.tribe = CardTribe.Red; stand.trapCondition = TrapCondition.LethalDamage;
             return db;
         }
 
@@ -125,22 +131,30 @@ namespace UTCG.Tests.EditMode
 
         // ---------- the cards ----------
         [Test]
-        public void TheThreeHeartTraps_AreTheCardsOfTheSpec()
+        public void TheThreeHeartCards_AreTheCardsOfTheSpec()
         {
             var db = CardDatabase.CreateDefault();
-            CollectionAssert.AreEqual(new[] { 115f, 116f, 117f }, CardDatabase.HeartTraps);
+            CollectionAssert.AreEqual(new[] { 115f, 116f, 117f }, CardDatabase.HeartCards);
+            CollectionAssert.AreEqual(new[] { 116f, 117f }, CardDatabase.HeartTraps, "You idiot. is no trap any more");
             var idiot = db[Idiot]; var protect = db[Protect]; var swap = db[Switch];
             Assert.AreEqual("You idiot.", idiot.cardName);
             Assert.AreEqual("Protect from killing", protect.cardName);
             Assert.AreEqual("Wrong switch", swap.cardName);
             Assert.AreEqual(CardTribe.Red, idiot.tribe); Assert.AreEqual(CardTribe.Red, protect.tribe); Assert.AreEqual(CardTribe.Yellow, swap.tribe);
-            Assert.AreEqual(TrapCondition.LethalDamage, idiot.trapCondition); Assert.AreEqual(EffectKind.SurviveAt, idiot.effectKind); Assert.AreEqual(1, idiot.effectAmount);
             Assert.AreEqual(TrapCondition.Damage, protect.trapCondition); Assert.AreEqual(EffectKind.CancelDamageHealFull, protect.effectKind);
             Assert.AreEqual(TrapCondition.Targeted, swap.trapCondition); Assert.AreEqual(EffectKind.RetargetRandom, swap.effectKind);
-            Assert.AreEqual("Trap: เมื่อมอนสเตอร์ฝั่งเรา จะถูกส่งลง Killed zone จากความเสียหาย ให้พลังชีวิตเหลือ 1 แทน", idiot.effect);
             Assert.AreEqual("Trap: เมื่อมอนสเตอร์หรือบอสฝั่งเรา โดนความเสียหาย ยกเลิกความเสียหายนั้น และฟื้นฟูพลังชีวิตจนเต็ม", protect.effect);
             Assert.AreEqual("Trap: เมื่อยูนิตฝั่งเรา ตกเป็นเป้าหมายการโจมตีหรือสกิล สุ่มเป้าหมายใหม่ จากยูนิตอื่นทั้งกระดาน", swap.effect);
-            foreach (var c in new[] { idiot, protect, swap })
+            // You idiot. (the owner's ruling of 2026-12-23): an Action used on one monster, the rest as it was
+            Assert.AreEqual("ทำความเสียหายให้มอนสเตอร์ 1 ตัว จนพลังชีวิตเหลือ 1", idiot.effect);
+            Assert.AreEqual(CardType.Action, idiot.cardType);
+            Assert.AreEqual(2, idiot.Cost);
+            Assert.AreEqual(CardKeyword.None, idiot.Keywords, "no Trap");
+            Assert.AreEqual(EffectKind.DamageDownTo, idiot.effectKind); Assert.AreEqual(1, idiot.effectAmount); Assert.AreEqual(1, idiot.DownToHp);
+            Assert.AreEqual(EffectTarget.Any, idiot.effectTarget, "a monster of either side");
+            Assert.IsTrue(idiot.EffectNeedsTarget); Assert.IsFalse(idiot.EffectInterrupts);
+            Assert.AreEqual(10, (int)EffectKind.DamageDownTo, "the number the card assets store");
+            foreach (var c in new[] { protect, swap })
             {
                 Assert.AreEqual(CardType.Action, c.cardType, c.cardName);
                 Assert.AreEqual(2, c.Cost, c.cardName + ": 2 D");
@@ -165,13 +179,13 @@ namespace UTCG.Tests.EditMode
             var st = Act();
             var p0 = st.Players[0];
             int log = st.Log.Count;
-            int iid = Give(st, 0, Idiot);
-            Assert.IsFalse(GameEngine.NeedsTarget(st, Idiot));
+            int iid = Give(st, 0, Protect);
+            Assert.IsFalse(GameEngine.NeedsTarget(st, Protect));
             Do(st, GameAction.Play(iid));
             Assert.AreEqual(7, p0.D);
-            CollectionAssert.AreEqual(new[] { Idiot }, TrapCards(p0));
+            CollectionAssert.AreEqual(new[] { Protect }, TrapCards(p0));
             Assert.AreEqual(Me(st) + " วางกับดัก 1 ใบ (−2 D)", st.Log[log].Msg);
-            for (int i = log; i < st.Log.Count; i++) StringAssert.DoesNotContain("idiot", st.Log[i].Msg, "the log the other side reads names no card");
+            for (int i = log; i < st.Log.Count; i++) StringAssert.DoesNotContain("Protect", st.Log[i].Msg, "the log the other side reads names no card");
             var set = st.Events.Single(e => e.Type == GameEventType.TrapSet);
             Assert.AreEqual(0, set.Cid, "nor does the event");
             Assert.AreEqual(1, GameEngine.TrapCount(st, 0));
@@ -191,22 +205,150 @@ namespace UTCG.Tests.EditMode
             Assert.AreEqual(SoulDefinition.TribeReason(CardTribe.Yellow), res.Reason);
         }
 
+        // ---------- You idiot. (the owner's ruling of 2026-12-23): used on one monster, which is left with 1 HP ----------
+        [Test]
+        public void YouIdiot_IsUsedOnOneMonster_OfEitherSide_AndLeavesIt1Hp()
+        {
+            var st = Act();
+            var p0 = st.Players[0];
+            var foe = Put(st, 1, 2, 0, CardDatabase.AnnoyingDog);   // 5 HP
+            var mine = Put(st, 0, 3, 1, Hitter);                    // 5 HP
+            var weak = Put(st, 1, 2, 3, CardDatabase.Froggit);      // 1 HP already
+            var boss = Put(st, 1, 0, 4, CardDatabase.BiggerAnnoyingDog, UnitKind.Boss);
+            Assert.IsTrue(GameEngine.NeedsTarget(st, Idiot), "it is aimed, not put down");
+            CollectionAssert.AreEquivalent(new[] { foe.Uid, mine.Uid, boss.Uid }, GameEngine.LegalTargets(st, 0, Idiot), "monsters with more than 1 HP, a boss too (\"monster\" takes in a Boss): no Soul");
+            foreach (int bad in new[] { GameAction.NoTarget, st.SoulOf(1).Uid, st.SoulOf(0).Uid, weak.Uid })
+            {
+                var res = GameEngine.Apply(st, GameAction.Play(Give(st, 0, Idiot), bad));
+                Assert.IsFalse(res.Ok, "target " + bad);
+                Assert.AreEqual(9, p0.D);
+                p0.Hand.RemoveAt(p0.Hand.Count - 1);
+            }
+
+            int log = st.Log.Count, gold = p0.Gold;
+            int iid = Give(st, 0, Idiot);
+            Do(st, GameAction.Play(iid, foe.Uid));
+            Assert.AreEqual(1, foe.Hp, "left with 1 HP");
+            Assert.AreSame(foe, st.GetUnit(foe.Uid), "still on the board");
+            Assert.AreEqual(7, p0.D, "2 D");
+            Assert.AreEqual(0, p0.Traps.Count, "no trap");
+            Assert.AreEqual(iid, p0.Actived.Last().Iid);
+            Assert.AreEqual(gold, p0.Gold);
+            Assert.AreEqual(Me(st) + " ใช้ You idiot. (−2 D)", st.Log[log].Msg, "by name: it is not face down");
+            var hit = st.Events.Single(e => e.Type == GameEventType.Damage);
+            Assert.AreEqual(foe.Uid, hit.Uid); Assert.AreEqual(4, hit.Amount, "as much damage as that takes");
+            Assert.IsFalse(st.Events.Any(e => e.Type == GameEventType.TrapSet || e.Type == GameEventType.Kill));
+            Assert.IsTrue(st.Log.Skip(log).Any(l => l.Kind == LogKind.Damage && l.Msg.Contains("รับความเสียหาย 4 จาก You idiot. → HP 1")));
+            CollectionAssert.AreEquivalent(new[] { mine.Uid, boss.Uid }, GameEngine.LegalTargets(st, 0, Idiot), "not a second time on the same monster");
+
+            // one of the player's own
+            Do(st, GameAction.Play(Give(st, 0, Idiot), mine.Uid));
+            Assert.AreEqual(1, mine.Hp);
+
+            // a boss: the owner's ruling of 2026-12-23, "monster" in a card text takes in a Boss
+            Assert.Greater(boss.Hp, 1);
+            Do(st, GameAction.Play(Give(st, 0, Idiot), boss.Uid));
+            Assert.AreEqual(1, boss.Hp);
+            Assert.AreSame(boss, st.GetUnit(boss.Uid));
+            Assert.AreEqual(0, GameEngine.LegalTargets(st, 0, Idiot).Count);
+
+            // a yellow Soul cannot use the red card
+            st = Act(SoulColor.Yellow);
+            foe = Put(st, 1, 2, 0, CardDatabase.AnnoyingDog);
+            var no = GameEngine.Apply(st, GameAction.Play(Give(st, 0, Idiot), foe.Uid));
+            Assert.IsFalse(no.Ok);
+            Assert.AreEqual(SoulDefinition.TribeReason(CardTribe.Red), no.Reason);
+            Assert.AreEqual(5, foe.Hp);
+        }
+
+        [Test]
+        public void YouIdiot_TakesNoFieldBonus_IsDamageATrapCancels_AndDoesNothingToASoul()
+        {
+            // Strange Forest adds 1 to every damage: the monster is still left with 1 HP
+            var st = Act();
+            st.FieldCard = new CardInstance(9001, CardDatabase.StrangeForest);
+            Assert.AreEqual(1, GameEngine.FieldBonus(st));
+            var foe = Put(st, 1, 2, 0, CardDatabase.AnnoyingDog);
+            Do(st, GameAction.Play(Give(st, 0, Idiot), foe.Uid));
+            Assert.AreEqual(1, foe.Hp);
+            Assert.AreSame(foe, st.GetUnit(foe.Uid));
+            Assert.AreEqual(4, st.Events.Single(e => e.Type == GameEventType.Damage).Amount);
+
+            // it is damage: Protect from killing of the other side cancels it, and heals
+            st = Act();
+            foe = Put(st, 1, 2, 0, CardDatabase.AnnoyingDog);
+            foe.Hp = 3;
+            st.Players[1].Traps.Add(new CardInstance(st.NextIid++, Protect));
+            Do(st, GameAction.Play(Give(st, 0, Idiot), foe.Uid));
+            Assert.AreEqual(5, foe.Hp);
+            Assert.AreEqual(0, st.Players[1].Traps.Count);
+            Assert.AreEqual(2, st.Events.Single(e => e.Type == GameEventType.DamageCancelled).Amount);
+
+            // a trap that waits for a lethal hit stays face down: this hit never kills
+            st = Act();
+            foe = Put(st, 1, 2, 0, CardDatabase.AnnoyingDog);
+            st.Players[1].Traps.Add(new CardInstance(st.NextIid++, LastStand));
+            Do(st, GameAction.Play(Give(st, 0, Idiot), foe.Uid));
+            Assert.AreEqual(1, foe.Hp);
+            Assert.AreEqual(1, st.Players[1].Traps.Count);
+
+            // Wrong switch sends it to a Soul (there is nothing else): the card is spent and does nothing
+            st = Act(SoulColor.Red, SoulColor.Yellow);
+            foe = Put(st, 1, 2, 0, CardDatabase.AnnoyingDog);
+            st.Players[1].Traps.Add(new CardInstance(st.NextIid++, Switch));
+            int log = st.Log.Count;
+            Do(st, GameAction.Play(Give(st, 0, Idiot), foe.Uid));
+            var moved = st.Events.Single(e => e.Type == GameEventType.Retarget);
+            Assert.IsTrue(st.GetUnit(moved.Uid).IsSoul);
+            Assert.AreEqual(5, foe.Hp);
+            Assert.AreEqual(20, st.SoulOf(0).Hp); Assert.AreEqual(20, st.SoulOf(1).Hp);
+            Assert.IsFalse(st.Events.Any(e => e.Type == GameEventType.Damage));
+            Assert.AreEqual(7, st.Players[0].D);
+            Assert.IsTrue(st.Log.Skip(log).Any(l => l.Msg == "You idiot. ไม่มีผลกับ " + GameEngine.UnitLabel(st, st.GetUnit(moved.Uid))));
+        }
+
+        [Test]
+        public void Bot_UsesYouIdiot_OnTheEnemyMonsterThatLosesTheMost_AndKeepsItOtherwise()
+        {
+            var st = Act();
+            st.Players[0].Hand.Clear();
+            Put(st, 1, 0, 0, CardDatabase.Vegetoid);                 // 3 HP
+            var big = Put(st, 1, 0, 4, CardDatabase.AnnoyingDog);    // 5 HP
+            Put(st, 0, 3, 3, Hitter);                                // its own: never
+            int iid = Give(st, 0, Idiot);
+            var actions = BotTurn(st, new BotPlayer(1), Phase.Fight);
+            var play = actions.Single(a => a.Type == ActionType.Play);
+            Assert.AreEqual(iid, play.Iid);
+            Assert.AreEqual(big.Uid, play.Target, string.Join(", ", actions));
+            Assert.AreEqual(1, big.Hp);
+
+            // an enemy monster that would lose less than BotPlayer.DownToWorth HP: the card stays in the hand
+            st = Act();
+            st.Players[0].Hand.Clear();
+            Put(st, 1, 0, 0, CardDatabase.Loox);   // 2 HP
+            Put(st, 0, 3, 3, Hitter);
+            Give(st, 0, Idiot);
+            actions = BotTurn(st, new BotPlayer(1), Phase.Fight);
+            Assert.IsFalse(actions.Any(a => a.Type == ActionType.Play), string.Join(", ", actions));
+            Assert.AreEqual(1, st.Players[0].Hand.Count);
+        }
+
         // ---------- part 4.4: one event, one trap ----------
         [Test]
-        public void ProtectPutDownFirst_TakesTheLethalHit_AndYouIdiotStaysFaceDown()
+        public void ProtectPutDownFirst_TakesTheLethalHit_AndTheLethalTrapStaysFaceDown()
         {
             var st = Act();
             var p0 = st.Players[0];
             var mine = Put(st, 0, 3, 0, CardDatabase.AnnoyingDog);   // 1/5
             mine.Hp = 2;
-            SetTrap(st, Protect); SetTrap(st, Idiot);
+            SetTrap(st, Protect); SetTrap(st, LastStand);
             ToOtherFight(st);
             var foe = Put(st, 1, 2, 0, Hitter);   // ATK 5, straight at my dog
             int log = st.Log.Count;
             Do(st, GameAction.Attack(foe.Uid));
             Assert.AreEqual(5, mine.Hp, "the hit came to nothing and the dog has all its HP");
             Assert.AreSame(mine, st.GetUnit(mine.Uid));
-            CollectionAssert.AreEqual(new[] { Idiot }, TrapCards(p0), "You idiot. still lies face down");
+            CollectionAssert.AreEqual(new[] { LastStand }, TrapCards(p0), "Last Stand still lies face down");
             Assert.AreEqual(Protect, p0.Actived.Last().Cid, "the one that took effect went to the Actived zone");
             CollectionAssert.AreEqual(new[] { GameEventType.Attack, GameEventType.TrapSprung, GameEventType.DamageCancelled, GameEventType.Heal }, EventTypes(st));
             var cancelled = st.Events.Single(e => e.Type == GameEventType.DamageCancelled);
@@ -216,13 +358,13 @@ namespace UTCG.Tests.EditMode
         }
 
         [Test]
-        public void YouIdiotPutDownFirst_TakesTheLethalHit_AndProtectStaysFaceDown()
+        public void TheLethalTrapPutDownFirst_TakesTheLethalHit_AndProtectStaysFaceDown()
         {
             var st = Act();
             var p0 = st.Players[0];
             var mine = Put(st, 0, 3, 0, CardDatabase.AnnoyingDog);
             mine.Hp = 2;
-            SetTrap(st, Idiot); SetTrap(st, Protect);
+            SetTrap(st, LastStand); SetTrap(st, Protect);
             ToOtherFight(st);
             var foe = Put(st, 1, 2, 0, Hitter);
             int gold = st.Players[1].Gold;
@@ -230,41 +372,41 @@ namespace UTCG.Tests.EditMode
             Assert.AreEqual(1, mine.Hp, "left with 1 HP");
             Assert.AreSame(mine, st.GetUnit(mine.Uid), "still on the board");
             CollectionAssert.AreEqual(new[] { Protect }, TrapCards(p0));
-            Assert.AreEqual(Idiot, p0.Actived.Last().Cid);
+            Assert.AreEqual(LastStand, p0.Actived.Last().Cid);
             Assert.AreEqual(0, p0.Killed.Count, "it did not die");
             Assert.AreEqual(gold, st.Players[1].Gold, "nothing died: no G");
             CollectionAssert.AreEqual(new[] { GameEventType.Attack, GameEventType.TrapSprung, GameEventType.Damage }, EventTypes(st));
             Assert.AreEqual(5, st.Events.Last().Amount, "the hit as it was dealt");
-            Assert.IsTrue(st.Log.Any(l => l.Kind == LogKind.Keyword && l.Msg == "กับดักของ " + Me(st) + " ทำงาน: You idiot. · Annoying Dog เหลือ HP 1"));
+            Assert.IsTrue(st.Log.Any(l => l.Kind == LogKind.Keyword && l.Msg == "กับดักของ " + Me(st) + " ทำงาน: Last Stand · Annoying Dog เหลือ HP 1"));
             Assert.IsTrue(st.Log.Any(l => l.Kind == LogKind.Damage && l.Msg.EndsWith("→ HP 1")));
         }
 
         [Test]
-        public void YouIdiotPutDownFirst_AHitThatDoesNotKill_TurnsUpProtect()
+        public void TheLethalTrapPutDownFirst_AHitThatDoesNotKill_TurnsUpProtect()
         {
             var st = Act();
             var p0 = st.Players[0];
             var mine = Put(st, 0, 3, 0, CardDatabase.AnnoyingDog);   // 5 HP
-            SetTrap(st, Idiot); SetTrap(st, Protect);
+            SetTrap(st, LastStand); SetTrap(st, Protect);
             ToOtherFight(st);
             var foe = Put(st, 1, 2, 0, CardDatabase.AnnoyingDog);   // ATK 1
             Do(st, GameAction.Attack(foe.Uid));
             Assert.AreEqual(5, mine.Hp);
-            CollectionAssert.AreEqual(new[] { Idiot }, TrapCards(p0), "You idiot. waits for a hit that kills");
+            CollectionAssert.AreEqual(new[] { LastStand }, TrapCards(p0), "Last Stand waits for a hit that kills");
             Assert.AreEqual(Protect, p0.Actived.Last().Cid);
             Assert.IsTrue(st.Events.Any(e => e.Type == GameEventType.DamageCancelled), "even a unit with all its HP: the hit is cancelled");
             Assert.IsFalse(st.Events.Any(e => e.Type == GameEventType.Heal), "nothing to heal");
         }
 
         [Test]
-        public void TwoYouIdiot_TwoLethalHitsInOneTurn_TheFirstThenTheSecond()
+        public void TwoLethalTraps_TwoLethalHitsInOneTurn_TheFirstThenTheSecond()
         {
             var st = Act();
             var p0 = st.Players[0];
             var a = Put(st, 0, 3, 0, CardDatabase.AnnoyingDog);
             var b = Put(st, 0, 3, 1, CardDatabase.AnnoyingDog);
             a.Hp = 1; b.Hp = 1;
-            int one = SetTrap(st, Idiot), two = SetTrap(st, Idiot);   // the same card twice: allowed
+            int one = SetTrap(st, LastStand), two = SetTrap(st, LastStand);   // the same card twice: allowed
             ToOtherFight(st);
             var foeA = Put(st, 1, 2, 0, Hitter);
             var foeB = Put(st, 1, 2, 1, Hitter);
@@ -322,7 +464,7 @@ namespace UTCG.Tests.EditMode
             var p0 = st.Players[0];
             var mine = Put(st, 0, 3, 0, CardDatabase.AnnoyingDog);
             mine.Hp = 2;
-            SetTrap(st, Protect); SetTrap(st, Idiot);
+            SetTrap(st, Protect); SetTrap(st, LastStand);
             // my own Just Acting on my own dog: it dies, and no trap of mine turns up
             Do(st, GameAction.Play(Give(st, 0, CardDatabase.JustActing), mine.Uid));
             Assert.IsNull(st.GetUnit(mine.Uid));
@@ -348,7 +490,7 @@ namespace UTCG.Tests.EditMode
         {
             var st = Act();
             var p0 = st.Players[0];
-            SetTrap(st, Idiot); SetTrap(st, Protect);
+            SetTrap(st, LastStand); SetTrap(st, Protect);
             ToOtherFight(st);
             st.SoulOf(0).Hp = 3;
             var foe = Put(st, 1, 2, 2, Hitter);   // in the lane of my Soul (4,2)
@@ -374,12 +516,12 @@ namespace UTCG.Tests.EditMode
         }
 
         [Test]
-        public void AUnitYouIdiotSaves_IsNotDead_NoKilledZone_NoKilledEffect_NoG()
+        public void AUnitALethalTrapSaves_IsNotDead_NoKilledZone_NoKilledEffect_NoG()
         {
             var st = Act();
             var p0 = st.Players[0];
             var bomb = Put(st, 0, 3, 0, KilledDog);   // 1 HP, Killed: 3 damage to the Soul of the other side
-            SetTrap(st, Idiot);
+            SetTrap(st, LastStand);
             ToOtherFight(st);
             var foe = Put(st, 1, 2, 0, Hitter);
             int gold = st.Players[1].Gold, soul1 = st.SoulOf(1).Hp;
@@ -395,7 +537,7 @@ namespace UTCG.Tests.EditMode
         }
 
         [Test]
-        public void TheHeartTraps_GuardABoss_YouIdiotOnlyWithTrapSavesBoss()
+        public void TheHeartTraps_GuardABoss_TheLethalOneOnlyWithTrapSavesBoss()
         {
             foreach (bool saves in new[] { true, false })
             {
@@ -403,7 +545,7 @@ namespace UTCG.Tests.EditMode
                 var p0 = st.Players[0];
                 var boss = Put(st, 0, 3, 0, CardDatabase.BiggerAnnoyingDog, UnitKind.Boss);
                 boss.Hp = 2;
-                SetTrap(st, Idiot);
+                SetTrap(st, LastStand);
                 ToOtherFight(st);
                 var foe = Put(st, 1, 2, 0, Hitter);
                 Do(st, GameAction.Attack(foe.Uid));
@@ -572,7 +714,7 @@ namespace UTCG.Tests.EditMode
             Assert.IsFalse(rules.RetargetSkipsFear);
 
             var st = Act(rules: new Rules { MaxTraps = 1 });
-            SetTrap(st, Idiot);
+            SetTrap(st, LastStand);
             var res = GameEngine.Apply(st, GameAction.Play(Give(st, 0, Protect)));
             Assert.IsFalse(res.Ok);
             Assert.AreEqual(GameEngine.TrapLimitReason(1), res.Reason);
@@ -678,14 +820,14 @@ namespace UTCG.Tests.EditMode
             var p0 = st.Players[0];
             p0.Hand.Clear();
             int dog = Give(st, 0, CardDatabase.AnnoyingDog);
-            int idiot = Give(st, 0, Idiot);
+            int guard = Give(st, 0, Protect);
             var actions = BotTurn(st, new BotPlayer(1), Phase.Fight);
             int summon = actions.FindIndex(a => a.Type == ActionType.Summon && a.Iid == dog);
-            int trap = actions.FindIndex(a => a.Type == ActionType.Play && a.Iid == idiot);
+            int trap = actions.FindIndex(a => a.Type == ActionType.Play && a.Iid == guard);
             Assert.GreaterOrEqual(summon, 0, string.Join(", ", actions));
             Assert.Greater(trap, summon, "the trap after the monster: " + string.Join(", ", actions));
             Assert.AreEqual(GameAction.NoTarget, actions[trap].Target);
-            CollectionAssert.AreEqual(new[] { Idiot }, TrapCards(p0));
+            CollectionAssert.AreEqual(new[] { Protect }, TrapCards(p0));
 
             // nothing worth guarding: the card stays in the hand
             st = Act();
@@ -701,6 +843,7 @@ namespace UTCG.Tests.EditMode
             st = Act(SoulColor.Yellow);
             st.Players[0].Hand.Clear();
             Put(st, 0, 3, 0, CardDatabase.AnnoyingDog);
+            Put(st, 1, 0, 0, CardDatabase.AnnoyingDog);   // something You idiot. could be used on
             Give(st, 0, Idiot); Give(st, 0, Protect);
             actions = BotTurn(st, new BotPlayer(1), Phase.Fight);
             Assert.IsFalse(actions.Any(a => a.Type == ActionType.Play), string.Join(", ", actions));
@@ -765,11 +908,11 @@ namespace UTCG.Tests.EditMode
 
         // ---------- part 8: bot against bot ----------
         [Test]
-        public void BotAgainstBot_EveryPairOfSouls_OnTheTestDeck_EveryHeartTrapTakesEffect()
+        public void BotAgainstBot_EveryPairOfSouls_OnTheTestDeck_EveryHeartCardTakesEffect()
         {
             const int GamesPerPair = 4;
-            var fired = new Dictionary<float, int> { { Idiot, 0 }, { Protect, 0 }, { Switch, 0 } };
-            int games = 0, retargets = 0, cancels = 0;
+            var fired = new Dictionary<float, int> { { Protect, 0 }, { Switch, 0 } };
+            int games = 0, retargets = 0, cancels = 0, idiots = 0;
             foreach (var a in SoulDefinition.All)
                 foreach (var b in SoulDefinition.All)
                 {
@@ -790,6 +933,12 @@ namespace UTCG.Tests.EditMode
                                 if (st.Events.Count(e => e.Type == GameEventType.KeywordTrigger) == 0)
                                     for (int p = 0; p < 2; p++)
                                         Assert.LessOrEqual(st.Events.Count(e => e.Type == GameEventType.TrapSprung && e.Player == p), 1, act.ToString());
+                                // You idiot. is used, not put down: a red Soul's, on a monster
+                                if (res.Ok && act.Type == ActionType.Play && st.Players.Any(p => p.Actived.Any(c => c.Iid == act.Iid && c.Cid == Idiot)))
+                                {
+                                    idiots++;
+                                    Assert.IsFalse(st.Players.Any(p => p.Traps.Any(c => c.Cid == Idiot)), "never face down");
+                                }
                                 // the bot never plays a card of another Soul
                                 if (res.Ok && act.Type == ActionType.Play)
                                     Assert.IsFalse(st.Players.Any(p => p.Traps.Concat(p.Actived).Any(c => c.Iid == act.Iid
@@ -799,7 +948,8 @@ namespace UTCG.Tests.EditMode
                     Assert.AreEqual(0, stats.ActionErrors, a.Color + " vs " + b.Color + ": the bot never produces an action the engine rejects");
                     games += stats.Games;
                 }
-            TestContext.WriteLine(games + " games: You idiot. " + fired[Idiot] + ", Protect from killing " + fired[Protect] + ", Wrong switch " + fired[Switch]
+            Assert.Greater(idiots, 0, "You idiot. was used in these games");
+            TestContext.WriteLine(games + " games: You idiot. used " + idiots + " times, Protect from killing " + fired[Protect] + ", Wrong switch " + fired[Switch]
                 + " (" + retargets + " targets sent elsewhere, " + cancels + " hits cancelled)");
             Assert.AreEqual(SoulDefinition.Count * SoulDefinition.Count * GamesPerPair, games, "25 pairs");
             foreach (var kv in fired) Assert.Greater(kv.Value, 0, CardDatabase.CreateDefault()[kv.Key].cardName + " took effect in these games");

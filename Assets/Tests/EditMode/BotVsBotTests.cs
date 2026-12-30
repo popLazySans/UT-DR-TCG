@@ -65,7 +65,7 @@ namespace UTCG.Tests.EditMode
             // the mock cards written in code (the card assets were created from it and may be edited since); set 1 is in CardSet1Tests,
             // the Field cards Ruins and Toriel's Home in FieldTests
             var db = CardDatabase.CreateDefault();
-            Assert.AreEqual(7 + CardDatabase.Set1.Length + 3 + CardDatabase.HeartTraps.Length, db.Count);   // + the three heart traps of TRAPS.md
+            Assert.AreEqual(7 + CardDatabase.Set1.Length + 3 + CardDatabase.HeartCards.Length + CardDatabase.HeartActions.Length + 4, db.Count);   // + the three heart cards of TRAPS.md, the heart Actions (the sixteen of ACTIONS.md and Kill or be Killed), the token and the three items
             var dog = db[CardDatabase.AnnoyingDog];
             Assert.AreEqual(CardType.Monster, dog.cardType); Assert.AreEqual(1, dog.Cost); Assert.AreEqual(1, dog.atk); Assert.AreEqual(5, dog.hp);
             var ja = db[CardDatabase.JustActing];

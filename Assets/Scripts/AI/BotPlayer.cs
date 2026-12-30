@@ -18,6 +18,8 @@
 // that waits for a target once its Soul is threatened or the enemy has two monsters; it never puts
 // down a card of another Soul. It never looks at the enemy's traps, only at how many there are:
 // while there are any, its weakest unit acts first, to spring them cheaply.
+// A card that leaves a monster with little HP (Damage Down To: You idiot.) goes on the enemy monster
+// that loses the most by it, when that is DownToWorth HP or more.
 //
 // Set 1 (CARDS.md part 7), all of it read from the Effects list of the cards, none of it by name:
 // a Choose one takes ATK when the column the unit lands in has something to hit soon and HP
@@ -34,6 +36,25 @@
 // its Act phase: it heals its Soul in full when it is down to half its HP, and uses any other heal
 // only in a turn in which none of its units would attack and its Soul would not act anyway
 // (ItemToUse). With the shop off it plays items from the hand as before.
+//
+// The heart Actions of ACTIONS.md (HeartAction), read from the Effect Kind of the cards, never
+// their names. Before its monsters: a full heal of its Soul (Fill your DETERMINATION) when the Soul
+// is FullHealWorth HP short; more max D or more G for kills (Education, Pink spare) as soon as its
+// Soul is in no attack line; damage by the number of heals (Paw sweep) when that kills an enemy
+// monster of CountDamageKillCost D or more, or the count is CountDamageWorth or more; its own
+// monster eaten for HP (Devour) when the Soul misses at least that monster's HP, one that comes
+// back to the deck first, never its boss nor the unit that stands between its Soul and an attack;
+// an enemy monster sent back to the hand (Not now), the one with the highest D; its Soul or a
+// weak monster out of an attack line behind its boss (Take my hand); a Famous monster in front
+// of its Soul while that is in an attack line (ZZZ block the way); a token as a blocker then, too;
+// a fight between monsters picked at random (Duel: Kill or be Killed) when, played in the head,
+// a monster of the enemy dies at least twice for every time one of its own does (DuelPays).
+// After its monsters and its traps, with the D that is left: a token, more max HP for its dearest
+// monster, an item for the shop, a card that gives an item or changes the field (the item first).
+// A card that gives more of what it buys next (Take too much) comes before it buys. It never uses
+// a card that gives an item while its bag is full: the engine does not let it (WhyCannotPlay).
+// Items it has no other use for: one that deals damage on the enemy Soul when that ends the game,
+// otherwise, like a heal, in a turn in which its Fight phase would bring nothing.
 //
 // A Field card that hits what comes onto the board (Enter Damage: Ruins): the bot keeps a
 // monster or its boss in the hand while that hit would destroy it at once, and takes the HP of
@@ -57,6 +78,16 @@ namespace UTCG.AI
 
         /// <summary>A Soul this close to its max HP is "nearly full": healing it is not worth a card.</summary>
         public const int NearlyFull = 2;
+        /// <summary>HP an enemy monster has to lose for a Damage Down To card (You idiot.) to be worth playing on it.</summary>
+        public const int DownToWorth = 2;
+        /// <summary>HP the bot's Soul has to miss for an Action that heals it in full (Fill your DETERMINATION) to be worth its D.</summary>
+        public const int FullHealWorth = 10;
+        /// <summary>Damage By Heals (Paw sweep): the D cost an enemy monster has to have for killing it to be worth the card.</summary>
+        public const int CountDamageKillCost = 3;
+        /// <summary>Damage By Heals (Paw sweep): the count from which the card is used whatever it kills.</summary>
+        public const int CountDamageWorth = 5;
+        /// <summary>Duel (Kill or be Killed): the pairings the bot's monster has to win for every one it loses.</summary>
+        public const int DuelWinsPerLoss = 2;
 
         public BotPlayer(uint seed = 1) { _rng = new Mulberry32(seed); }
 
@@ -185,6 +216,27 @@ namespace UTCG.AI
                 if (killable.Count > 0) return GameAction.Play(ja.Iid, killable[0].Uid);
             }
 
+            // 4b. a card that leaves a monster with little HP (Damage Down To: You idiot.), read from the
+            // effect of the card: on the enemy monster that loses the most by it, one aiming at the
+            // bot's Soul first, and only when that is at least what Just Acting deals for the same D
+            var down = FindHand(s, me, c => c.cardType == CardType.Action && c.effectKind == EffectKind.DamageDownTo && !c.Has(CardKeyword.Trap)
+                && c.Cost <= spend && SoulDefinition.Allows(c.tribe, me.Soul));
+            if (down != null)
+            {
+                int keep = s.Cards[down.Cid].DownToHp;
+                var threats = GameEngine.ThreatsToSoul(s, me.Idx).Select(u => u.Uid).ToList();
+                var worst = GameEngine.ValidTargets(s, me.Idx, down.Cid).Select(uid => s.Units[uid])
+                    .Where(u => u.Owner != me.Idx && u.Hp - keep >= DownToWorth)
+                    .OrderByDescending(u => threats.Contains(u.Uid) ? 1 : 0)
+                    .ThenByDescending(u => u.Hp - keep)
+                    .FirstOrDefault();
+                if (worst != null) return GameAction.Play(down.Iid, worst.Uid);
+            }
+
+            // 4c. the heart Actions that come before the monsters (ACTIONS.md part 7)
+            var heart = HeartAction(s, me, en, spend, true);
+            if (heart != null) return heart;
+
             // 5. summon monsters
             var mon = MonsterToSummon(s, me, spend);
             if (mon != null)
@@ -198,6 +250,10 @@ namespace UTCG.AI
             var trap = FindHand(s, me, c => c.IsPlayCard && c.Has(CardKeyword.Trap) && c.Cost <= spend
                 && SoulDefinition.Allows(c.tribe, me.Soul) && TrapWorthSetting(s, me, en, c));
             if (trap != null) return GameAction.Play(trap.Iid, GameAction.NoTarget);
+
+            // 5c. the heart Actions that take what D is left
+            heart = HeartAction(s, me, en, spend, false);
+            if (heart != null) return heart;
 
             // 6. Just Acting as chip damage: hit a soul-threatening monster, else the enemy soul
             if (ja != null && spend >= jaCost)
@@ -218,6 +274,227 @@ namespace UTCG.AI
             }
 
             return GameAction.EndAct();
+        }
+
+        /// <summary>
+        /// The heart Action of the hand to use now (ACTIONS.md part 7), or null: an Action that is no
+        /// trap, of the bot's Soul, that it can pay for and the engine lets it use. Decided by the
+        /// Effect Kind of the card. first: the ones that come before the monsters; otherwise the ones
+        /// that take the D the monsters and traps left.
+        /// </summary>
+        private GameAction HeartAction(GameState s, PlayerState me, PlayerState en, int spend, bool first)
+        {
+            var soul = s.Units[me.SoulUid];
+            bool threatened = GameEngine.IsCellThreatened(s, me.Idx, soul.Row, soul.Col);
+            int missing = soul.MaxHp - soul.Hp, bonus = GameEngine.FieldBonus(s);
+            foreach (var h in me.Hand)
+            {
+                var card = s.Cards[h.Cid];
+                if (card.cardType != CardType.Action || card.Has(CardKeyword.Trap) || card.Cost > spend) continue;
+                if (!SoulDefinition.Allows(card.tribe, me.Soul) || GameEngine.WhyCannotPlay(s, me.Idx, h.Cid) != null) continue;
+                var targets = card.EffectNeedsTarget ? GameEngine.ValidTargets(s, me.Idx, h.Cid).Select(uid => s.Units[uid]).ToList() : new List<Unit>();
+                switch (card.effectKind)
+                {
+                    case EffectKind.HealFull:
+                        if (first && missing >= FullHealWorth) return GameAction.Play(h.Iid, GameAction.NoTarget);
+                        break;
+                    case EffectKind.GainMaxD:
+                    case EffectKind.KillGoldBonus:
+                        if (first && !threatened) return GameAction.Play(h.Iid, GameAction.NoTarget);
+                        break;
+                    case EffectKind.Duel:
+                        if (first && DuelPays(s, me.Idx)) return GameAction.Play(h.Iid, GameAction.NoTarget);
+                        break;
+                    case EffectKind.DamageByHeals:
+                    {
+                        if (!first) break;
+                        int dmg = s.HealCount + bonus;
+                        var foes = targets.Where(u => u.Owner != me.Idx).ToList();
+                        var kill = foes.Where(u => !u.IsSoul && u.Hp <= dmg).OrderByDescending(u => s.Cards[u.Cid].Cost).ThenByDescending(u => GameEngine.EffectiveAtk(s, u)).FirstOrDefault();
+                        if (kill != null && (s.Cards[kill.Cid].Cost >= CountDamageKillCost || s.HealCount >= CountDamageWorth)) return GameAction.Play(h.Iid, kill.Uid);
+                        if (s.HealCount < CountDamageWorth) break;
+                        // nothing to kill: the enemy Soul (it keeps 1 HP), else the enemy monster with the most HP
+                        var pick = foes.FirstOrDefault(u => u.IsSoul && u.Hp > 1) ?? foes.Where(u => !u.IsSoul).OrderByDescending(u => u.Hp).FirstOrDefault();
+                        if (pick != null) return GameAction.Play(h.Iid, pick.Uid);
+                        break;
+                    }
+                    case EffectKind.DestroyHealSoul:
+                    {
+                        if (!first || missing <= 0) break;
+                        var food = targets
+                            .Where(u => u.Kind == UnitKind.Monster && u.Hp <= missing)
+                            // not the unit that stands between the Soul and an attack
+                            .Where(u => threatened || !GameEngine.IsCellThreatened(s, me.Idx, soul.Row, soul.Col, u.Uid))
+                            .OrderByDescending(u => ReturnsToDeckWhenKilled(s, u) ? 1 : 0)
+                            .ThenByDescending(u => u.Hp)
+                            .FirstOrDefault();
+                        if (food != null) return GameAction.Play(h.Iid, food.Uid);
+                        break;
+                    }
+                    case EffectKind.ReturnToHand:
+                    {
+                        if (!first) break;
+                        var back = targets.OrderByDescending(u => s.Cards[u.Cid].Cost).ThenByDescending(u => GameEngine.EffectiveAtk(s, u)).FirstOrDefault();
+                        if (back != null) return GameAction.Play(h.Iid, back.Uid);
+                        break;
+                    }
+                    case EffectKind.MoveBehindBoss:
+                    {
+                        if (!first || !GameEngine.BehindBossCell(s, me.Idx, out int r, out int c)) break;
+                        // its Soul out of an attack line first, else its weakest monster that stands in one
+                        var moved = targets
+                            .Where(u => GameEngine.IsCellThreatened(s, me.Idx, u.Row, u.Col) && !GameEngine.IsCellThreatened(s, me.Idx, r, c, u.Uid))
+                            .OrderByDescending(u => u.IsSoul ? 1 : 0).ThenBy(u => u.Hp).FirstOrDefault();
+                        if (moved != null) return GameAction.Play(h.Iid, moved.Uid);
+                        break;
+                    }
+                    case EffectKind.MoveBeforeSoul:
+                    {
+                        if (!first || !threatened) break;
+                        var wall = targets.OrderByDescending(u => u.Hp).FirstOrDefault();
+                        if (wall != null) return GameAction.Play(h.Iid, wall.Uid);
+                        break;
+                    }
+                    case EffectKind.SummonToken:
+                    {
+                        if (card.effectCard == null || GameEngine.DiesEntering(s, card.effectCard.cardId)) break;
+                        if (first && !threatened) break;   // before the monsters only as a blocker
+                        var cell = BestCell(s, me.Idx, GameEngine.PlaceCells(s, me.Idx), 0);
+                        if (cell.HasValue && (!first || cell.Value.Score >= 4)) return GameAction.PlayAt(h.Iid, cell.Value.R, cell.Value.C);
+                        break;
+                    }
+                    case EffectKind.BuffMaxHp:
+                    {
+                        if (first) break;
+                        var mine = targets.Where(u => u.Owner == me.Idx).OrderByDescending(u => s.Cards[u.Cid].Cost).ThenByDescending(u => u.Hp).FirstOrDefault();
+                        if (mine != null) return GameAction.Play(h.Iid, mine.Uid);
+                        break;
+                    }
+                    case EffectKind.AddShopItem:
+                        if (!first) return GameAction.Play(h.Iid, GameAction.NoTarget);
+                        break;
+                    case EffectKind.None:
+                    {
+                        if (!card.HasEffects(CardEffectKind.OnPlay)) break;
+                        var options = GameEngine.PlayOptions(s, h.Cid);
+                        if (options.Count == 0)
+                        {
+                            // every entry happens (Toriel's gift): as soon as it can be used
+                            if (first) return GameAction.Play(h.Iid, GameAction.NoTarget);
+                            break;
+                        }
+                        if (first) break;
+                        // a Choose one: the item when it can be had, else the first entry that can happen
+                        int choice = -1;
+                        for (int i = 0; i < options.Count; i++)
+                        {
+                            if (GameEngine.WhyCannotChoose(s, me.Idx, h.Cid, i) != null) continue;
+                            if (choice < 0 || (options[i].kind == EffectDoKind.GainItem && options[choice].kind != EffectDoKind.GainItem)) choice = i;
+                        }
+                        if (choice >= 0) return GameAction.PlayChoice(h.Iid, choice);
+                        break;
+                    }
+                }
+            }
+            return null;
+        }
+
+        /// <summary>
+        /// Duel (Kill or be Killed): is the card worth it for player p? Nobody picks who fights, so
+        /// the fight is played in the head on the ATK and HP of now and the field bonus, p's side
+        /// first: DuelTrials times with every hit drawn again (the rule of the game), or once for
+        /// every pairing of two monsters when the first two fight it out (Rules.DuelRepicksEachHit
+        /// off). Worth it when a monster of the opponent dies at least DuelWinsPerLoss times for
+        /// every time one of p's own dies, and once at least.
+        /// </summary>
+        public static bool DuelPays(GameState s, int p)
+        {
+            if (s.Rules.DuelRepicksEachHit) return DuelPaysRepicking(s, p);
+            int bonus = GameEngine.FieldBonus(s), wins = 0, losses = 0;
+            foreach (var m in GameEngine.MonstersOf(s, p))
+                foreach (var e in GameEngine.MonstersOf(s, 1 - p))
+                {
+                    // a monster with ATK 0 does not attack, whatever the field adds
+                    int a = GameEngine.EffectiveAtk(s, m), b = GameEngine.EffectiveAtk(s, e);
+                    a = a > 0 ? a + bonus : 0; b = b > 0 ? b + bonus : 0;
+                    if (a <= 0 && b <= 0) continue;   // neither attacks: nothing happens
+                    // the hits each needs; p's monster hits first, so it wins when they need the same
+                    int mine = a > 0 ? (e.Hp + a - 1) / a : int.MaxValue, theirs = b > 0 ? (m.Hp + b - 1) / b : int.MaxValue;
+                    if (mine <= theirs) wins++; else losses++;
+                }
+            return wins > 0 && wins >= DuelWinsPerLoss * losses;
+        }
+
+        /// <summary>Duel, every hit picking its monsters again: the fights DuelPays plays in the head.</summary>
+        public const int DuelTrials = 60;
+
+        // Rules.DuelRepicksEachHit (the rule of the game): who hits whom is drawn for every hit, so the
+        // fight is played DuelTrials times on the ATK and HP of now, with random numbers of its own
+        // that begin the same every time: the same board gives the same answer, and the numbers of
+        // the bot and of the game are not touched. Worth it by the same measure as above.
+        private static bool DuelPaysRepicking(GameState s, int p)
+        {
+            int bonus = GameEngine.FieldBonus(s);
+            var mine = GameEngine.MonstersOf(s, p);
+            var theirs = GameEngine.MonstersOf(s, 1 - p);
+            if (mine.Count == 0 || theirs.Count == 0) return false;
+            // a monster with ATK 0 does not attack; the others deal their ATK and the field bonus
+            int[] atkMine = mine.Select(u => GameEngine.EffectiveAtk(s, u)).ToArray();
+            int[] atkTheirs = theirs.Select(u => GameEngine.EffectiveAtk(s, u)).ToArray();
+            int[] ableMine = Enumerable.Range(0, mine.Count).Where(i => atkMine[i] > 0).ToArray();
+            int[] ableTheirs = Enumerable.Range(0, theirs.Count).Where(i => atkTheirs[i] > 0).ToArray();
+            if (ableMine.Length == 0 && ableTheirs.Length == 0) return false;   // nobody attacks: the engine does not take the card
+            var rng = new Mulberry32(1);
+            int wins = 0, losses = 0;
+            for (int trial = 0; trial < DuelTrials; trial++)
+            {
+                int[] hpMine = mine.Select(u => u.Hp).ToArray(), hpTheirs = theirs.Select(u => u.Hp).ToArray();
+                bool myHit = true;
+                for (int hit = 0; hit < GameEngine.DuelHitLimit; hit++)
+                {
+                    var able = myHit ? ableMine : ableTheirs;
+                    if (able.Length > 0)   // a side with nobody to hit with loses its hit
+                    {
+                        int i = able[rng.NextInt(able.Length)];
+                        if (myHit) { int j = rng.NextInt(hpTheirs.Length); hpTheirs[j] -= atkMine[i] + bonus; if (hpTheirs[j] <= 0) { wins++; break; } }
+                        else { int j = rng.NextInt(hpMine.Length); hpMine[j] -= atkTheirs[i] + bonus; if (hpMine[j] <= 0) { losses++; break; } }
+                    }
+                    myHit = !myHit;
+                }
+            }
+            return wins > 0 && wins >= DuelWinsPerLoss * losses;
+        }
+
+        /// <summary>Does the card of this unit go back to its owner's deck when it is destroyed (an On Killed with Return To Deck), unless it is silenced?</summary>
+        private static bool ReturnsToDeckWhenKilled(GameState s, Unit u)
+        {
+            if (u.IsSoul || GameEngine.IsSilenced(s, u) || !s.Cards.TryGet(u.Cid, out var card) || card.effects == null) return false;
+            foreach (var e in card.effects)
+            {
+                if (e == null || e.kind != CardEffectKind.OnKilled || e.does == null) continue;
+                foreach (var d in e.does) if (d != null && d.kind == EffectDoKind.ReturnToDeck) return true;
+            }
+            return false;
+        }
+
+        /// <summary>
+        /// Shop Bonus (Take too much), before the bot buys: the card of its hand to use now, or null.
+        /// In the Act phase, when it can pay for the card, something it could buy is on sale and its
+        /// bag has room for that item and what comes on top.
+        /// </summary>
+        private static GameAction ShopBonusFirst(GameState s, PlayerState me)
+        {
+            if (s.Phase != Phase.Act || !s.Rules.ItemShop || GameEngine.WhyCannotShop(s, me.Idx) != null) return null;
+            foreach (var h in me.Hand)
+            {
+                var card = s.Cards[h.Cid];
+                if (card.cardType != CardType.Action || card.effectKind != EffectKind.ShopBonus || card.Has(CardKeyword.Trap) || card.Cost > me.D) continue;
+                if (!SoulDefinition.Allows(card.tribe, me.Soul) || GameEngine.WhyCannotPlay(s, me.Idx, h.Cid) != null) continue;
+                if (me.Bag.Count + 1 + card.effectAmount > s.Rules.BagSize) continue;
+                for (int i = 0; i < s.Shop.Count; i++)
+                    if (GameEngine.WhyCannotBuy(s, me.Idx, i) == null) return GameAction.Play(h.Iid, GameAction.NoTarget);
+            }
+            return null;
         }
 
         /// <summary>
@@ -310,12 +587,32 @@ namespace UTCG.AI
             var full = FindItem(s, me, c => c.effectKind == EffectKind.HealFull);
             if (full != null && soul.Hp < soul.MaxHp && (soul.Hp * 2 <= soul.MaxHp || (nothingToLose && soul.Hp <= soul.MaxHp - 8)))
                 return GameAction.UseItem(full.Iid);
+            // an item that deals damage (Toy Knife): on the enemy Soul when that ends the game, whatever the Fight phase holds
+            var enSoul = s.Units[s.Players[1 - me.Idx].SoulUid];
+            var hit = FindItem(s, me, c => c.effectKind == EffectKind.Damage);
+            var hitTargets = hit != null ? GameEngine.ValidTargets(s, me.Idx, hit.Cid) : new List<int>();
+            int hitDmg = hit != null ? s.Cards[hit.Cid].effectAmount + GameEngine.FieldBonus(s) : 0;
+            if (hit != null && hitTargets.Contains(enSoul.Uid) && enSoul.Hp + GameEngine.ShieldOf(s, enSoul) <= hitDmg) return GameAction.UseItem(hit.Iid, enSoul.Uid);
             if (!nothingToLose) return null;
             var heal = FindItem(s, me, c => c.effectKind == EffectKind.Heal);
-            if (heal == null) return null;
-            var targets = GameEngine.ValidTargets(s, me.Idx, heal.Cid);
-            if (targets.Count == 0) return null;
-            return GameAction.UseItem(heal.Iid, targets.Contains(soul.Uid) ? soul.Uid : targets[0]);
+            if (heal != null)
+            {
+                var targets = GameEngine.ValidTargets(s, me.Idx, heal.Cid);
+                if (targets.Count > 0) return GameAction.UseItem(heal.Iid, targets.Contains(soul.Uid) ? soul.Uid : targets[0]);
+            }
+            // a heal that roots what it heals (Spider donut): on its own Soul, when the Soul misses that much
+            var donut = FindItem(s, me, c => c.effectKind == EffectKind.HealRoot);
+            if (donut != null && soul.MaxHp - soul.Hp >= s.Cards[donut.Cid].effectAmount && GameEngine.ValidTargets(s, me.Idx, donut.Cid).Contains(soul.Uid))
+                return GameAction.UseItem(donut.Iid, soul.Uid);
+            if (hit != null)
+            {
+                // the strongest enemy monster the hit kills, else the enemy Soul
+                var foes = hitTargets.Select(uid => s.Units[uid]).Where(u => u.Owner != me.Idx).ToList();
+                var pick = foes.Where(u => !u.IsSoul && u.Hp <= hitDmg).OrderByDescending(u => GameEngine.EffectiveAtk(s, u)).FirstOrDefault()
+                    ?? foes.FirstOrDefault(u => u.IsSoul);
+                if (pick != null) return GameAction.UseItem(hit.Iid, pick.Uid);
+            }
+            return null;
         }
 
         /// <summary>The first item of the bag that the bot may use right now and that fits; null when there is none.</summary>
@@ -561,6 +858,8 @@ namespace UTCG.AI
             if (s.Phase == Phase.Draw) return DecideDraw(s, me);
             // the shop first, in the Act phase and again in the Fight phase (G from a kill there):
             // the other player may buy what is on sale before the bot's next turn
+            var more = ShopBonusFirst(s, me);   // a card that gives more of what is bought next comes before the purchase
+            if (more != null) return more;
             var buy = ItemToBuy(s, me);
             if (buy != null) return buy;
             if (s.Phase == Phase.Act) return DecideAct(s, me, en);
