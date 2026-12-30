@@ -303,11 +303,12 @@ namespace UTCG.Tests.EditMode
             Assert.AreEqual(CardKeyword.Trap | CardKeyword.Fast, cards[ItemTrap].keywords, "what is ticked on an Item stays stored");
             Assert.IsFalse(cards[ItemTrap].Has(CardKeyword.Trap | CardKeyword.Fast));
             // the mock cards as they are written in code carry no keyword (set 1 does: CardSet1Tests; the
-            // three heart traps of TRAPS.md are traps: TrapsTests)
+            // heart traps of TRAPS.md are traps, You idiot. is none any more: TrapsTests)
             foreach (var card in CardDatabase.CreateDefault().All)
             {
                 if (System.Array.IndexOf(CardDatabase.Set1, card.cardId) >= 0) continue;
-                var expected = System.Array.IndexOf(CardDatabase.HeartTraps, card.cardId) >= 0 ? CardKeyword.Trap : CardKeyword.None;
+                var expected = System.Array.IndexOf(CardDatabase.HeartTraps, card.cardId) >= 0 || card.cardId == CardDatabase.TrapHole || card.cardId == CardDatabase.ItsYou ? CardKeyword.Trap
+                    : card.cardId == CardDatabase.NotNow ? CardKeyword.Fast : CardKeyword.None;   // the three of ACTIONS.md with a keyword
                 Assert.AreEqual(expected, card.Keywords, card.cardName);
             }
             // a unit keeps the keywords of its card
@@ -326,6 +327,7 @@ namespace UTCG.Tests.EditMode
             Assert.AreEqual(6, (int)EffectKind.Stun);
             // TRAPS.md: the effects of the traps that change what the opponent is doing
             Assert.AreEqual(7, (int)EffectKind.SurviveAt); Assert.AreEqual(8, (int)EffectKind.CancelDamageHealFull); Assert.AreEqual(9, (int)EffectKind.RetargetRandom);
+            Assert.AreEqual(10, (int)EffectKind.DamageDownTo);   // You idiot. since 2026-12-23
         }
 
         // ---------- Show off ----------

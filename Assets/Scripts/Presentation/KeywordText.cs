@@ -30,6 +30,12 @@ namespace UTCG.Presentation
         public const string ChooseOneHint = "เลือกเอฟเฟกต์ของ Show off ในกล่อง";
         /// <summary>Before what was picked for a Choose one, in the hint of the card on show: "เลือก ATK +2".</summary>
         public const string ChosenPrefix = "เลือก ";
+        /// <summary>The hint while the box of an Action with a Choose one is open (To the Toriel's home).</summary>
+        public const string PlayChoiceHint = "เลือกเอฟเฟกต์ของการ์ดในกล่อง";
+        /// <summary>The line under the title of that box.</summary>
+        public const string PlayChoiceBody = "เลือก 1 อย่าง";
+        /// <summary>The hint while an Action that puts a unit on the board is selected and its cell is to be picked: "เลือกช่องสีเขียวในฝั่งของคุณเพื่อวาง Dummy".</summary>
+        public static string TokenCellHint(CardDefinition card) => "เลือกช่องสีเขียวในฝั่งของคุณเพื่อวาง " + (card.effectCard != null ? card.effectCard.cardName : card.cardName);
 
         /// <summary>The title of the box of a Choose one: "Show off: Moldessa".</summary>
         public static string ChooseOneTitle(CardDefinition card) => "Show off: " + card.cardName;
@@ -75,8 +81,22 @@ namespace UTCG.Presentation
         /// </summary>
         /// <param name="keywords">the keywords shown: those of the card, or those the unit was summoned with</param>
         /// <param name="effect">the Effect text of the card</param>
+        /// <summary>
+        /// The number a card text shows where it has CardDatabase.HealCountMark ("{heal}": Paw sweep):
+        /// the times HP has been given back in the game on screen (GameState.HealCount). The Game
+        /// scene sets it every time it draws; 0 outside a game (the deck builder).
+        /// </summary>
+        public static int ShownHealCount;
+
+        /// <summary>The Effect text of a card with the numbers of the game on screen put in (ShownHealCount).</summary>
+        public static string Live(string effect)
+        {
+            return string.IsNullOrEmpty(effect) ? effect : effect.Replace(CardDatabase.HealCountMark, ShownHealCount.ToString());
+        }
+
         public static string CardText(CardKeyword keywords, string effect)
         {
+            effect = Live(effect);
             var names = new List<string>();
             foreach (var keyword in NameOrder)
                 if ((keywords & keyword) != 0) names.Add(KeywordDefinition.Get(keyword).Name);
@@ -188,12 +208,13 @@ namespace UTCG.Presentation
             sb.Append("• Swift: ในเทิร์นที่ลงสนาม ทำได้ 1 อย่างเหมือนยูนิตอื่น คือโจมตีหรือเคลื่อนที่\n");
             sb.Append("• Choose one: <nobr>Show off</nobr> ที่ให้เลือก 1 อย่าง · เลือกช่องที่จะอัญเชิญลงก่อน แล้วเลือกในกล่องที่ขึ้นมา (ยกเลิกได้)\n");
             sb.Append("• Killed หลายตัวในครั้งเดียว: แสดงผลทีละตัว หลังสิ่งที่ทำให้ตายจบลง · ยูนิตของผู้เล่นเจ้าของเทิร์นก่อน · ตัวที่ติด Silence ตอนตาย ไม่แสดงผล\n");
-            sb.Append("• \"มอนสเตอร์ตัวอื่นบนสนามเรา\" = มอนสเตอร์หรือ Boss ฝ่ายเดียวกันบนกระดาน ไม่นับตัวเอง ไม่นับ Soul\n");
+            sb.Append("• \"มอนสเตอร์ตัวอื่นบนสนามเรา\" = มอนสเตอร์ฝ่ายเดียวกันบนกระดาน (รวม Boss) ไม่นับตัวเอง ไม่นับ Soul\n");
             sb.Append("• Trap: วางแบบคว่ำ (จ่าย D ตอนวาง) แล้วรอในเทิร์นของอีกฝ่าย จนถึงเงื่อนไขของการ์ดใบนั้น จึงเปิดและแสดงผล จากนั้นลง Actived zone · เงื่อนไข: " + TrapConditionList() + "\n");
             sb.Append("• Trap ที่รอการโจมตี แสดงผลก่อนดาเมจของการโจมตี: ถ้าผู้โจมตีหรือเป้าของมันไม่อยู่แล้ว การโจมตีนั้นไม่เกิดขึ้น\n");
             sb.Append("• เหตุการณ์ครั้งเดียว เปิด Trap ได้ใบเดียว: ใบที่วางก่อนทำงานก่อน ใบอื่นที่รออยู่ยังคว่ำต่อ · วางชื่อซ้ำกันได้ ไม่จำกัดจำนวน · อีกฝ่ายเห็นแค่จำนวนที่กอง TRAP\n");
-            sb.Append("• Trap ที่ขัดจังหวะ: You idiot. (จะตายจากดาเมจ → เหลือ HP 1 ไม่ลง Killed zone ไม่เกิด Killed) · Protect from killing (โดนดาเมจ → ยกเลิกดาเมจ ฟื้นฟูเต็ม) · ทั้งสองใบช่วยมอนสเตอร์และบอสเท่านั้น ไม่ช่วย Soul\n");
-            sb.Append("• Wrong switch: ยูนิตของเรา (รวม Soul) ตกเป็นเป้าของการโจมตี การยิงของ Soul สีเหลือง สกิล Soul สีม่วง หรือการ์ดเอฟเฟกต์ (Action, ไอเทม, <nobr>Show off</nobr>) → สุ่มเป้าใหม่จากยูนิตอื่นทั้งกระดาน ไม่ใช่เป้าเดิม ไม่ใช่ตัวที่ทำ · Famous และ Fear ไม่มีผลกับการสุ่ม · การโจมตีทุกตัวของ Toriel และเป้าที่ไม่มีใครเลือก ไม่นับ\n");
+            sb.Append("• Trap ที่ขัดจังหวะ: Protect from killing (โดนดาเมจ → ยกเลิกดาเมจ ฟื้นฟูเต็ม) · ช่วยมอนสเตอร์ (รวม Boss) เท่านั้น ไม่ช่วย Soul\n");
+            sb.Append("• You idiot. (ไม่ใช่ Trap): เลือกมอนสเตอร์ 1 ตัว (รวม Boss) ฝ่ายใดก็ได้ ที่ HP มากกว่า 1 → รับดาเมจจน HP เหลือ 1 · ใช้กับ Soul ไม่ได้ · ไม่บวกโบนัสดาเมจของ Field\n");
+            sb.Append("• Wrong switch: ยูนิตของเรา ตกเป็นเป้าของการโจมตี การยิงของ Soul สีเหลือง สกิล Soul สีม่วง หรือการ์ดเอฟเฟกต์ (Action, ไอเทม, <nobr>Show off</nobr>) → สุ่มเป้าใหม่จากยูนิตอื่นทั้งกระดาน ไม่ใช่เป้าเดิม ไม่ใช่ตัวที่ทำ · Famous และ Fear ไม่มีผลกับการสุ่ม · การโจมตีทุกตัวของ Toriel และเป้าที่ไม่มีใครเลือก ไม่นับ\n");
             sb.Append("• การ์ดเซ็ต 1 ที่มี keyword: Napstablook, Rock (Famous) · Vegetoid, Parsnik, Napstablook (Killed) · Moldessa (<nobr>Show off</nobr>, Choose one) · keyword และเอฟเฟกต์ตั้งได้ที่ Inspector ของการ์ดแต่ละใบ\n\n");
             return sb.ToString();
         }

@@ -4,6 +4,7 @@
 // on, the name, and on the right of an item of the shop its price (or who bought it). The views paint
 // it; this only holds the parts and passes the click on.
 using System;
+using NameFit;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -31,6 +32,9 @@ namespace UTCG.Presentation
         {
             if (_init) return;
             _init = true;
+            // an item line is one line high and shares its width with the price: a name that is too long
+            // gets a smaller font (the Name Fit Text package), not three dots
+            if (Count != null) NameFitText.Fit(Label, breakAtSpaces: false);
             Button.onClick.AddListener(() => Clicked?.Invoke());
         }
 

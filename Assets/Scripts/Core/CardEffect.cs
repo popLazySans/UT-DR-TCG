@@ -24,7 +24,12 @@ using UnityEngine;
 namespace UTCG.Core
 {
     /// <summary>The numbers are what the card assets store: add new kinds at the end, never renumber.</summary>
-    public enum CardEffectKind { AtkMod = 0, CannotAttack = 1, OnKilled = 2, ShowOff = 3, AttackAll = 4 }
+    public enum CardEffectKind
+    {
+        AtkMod = 0, CannotAttack = 1, OnKilled = 2, ShowOff = 3, AttackAll = 4,
+        /// <summary>Action / Item: Does happens when the card is used; with Choose One the player picks one entry of Does (ACTIONS.md: To the Toriel's home).</summary>
+        OnPlay = 5,
+    }
 
     /// <summary>
     /// When an Atk Mod or a Cannot Attack counts. "Another monster" is a monster or boss of the
@@ -52,6 +57,10 @@ namespace UTCG.Core
         ReturnToDeck = 1,
         /// <summary>Show Off: the unit itself gets Atk and Hp for as long as it is on the board (HP and max HP both go up).</summary>
         Buff = 2,
+        /// <summary>On Play: Card (a Field card) comes out of the Field deck and becomes the current field; the old one goes under the deck. Only while Card is in the Field deck.</summary>
+        SetField = 3,
+        /// <summary>On Play: the player gets one Card (an item) into their bag. Only with room in the bag.</summary>
+        GainItem = 4,
     }
 
     /// <summary>Whose Soul, seen from the owner of the card. The numbers are what the card assets store.</summary>
@@ -70,7 +79,11 @@ namespace UTCG.Core
         public int atk;
         [Tooltip("Buff: added to the unit's HP and max HP")]
         [Min(0)] public int hp;
+        [Tooltip("Set Field: the Field card that becomes the current field. Gain Item: the item the player gets.")]
+        public CardDefinition card;
 
+        public static EffectDo SetField(CardDefinition card) => new EffectDo { kind = EffectDoKind.SetField, card = card };
+        public static EffectDo GainItem(CardDefinition card) => new EffectDo { kind = EffectDoKind.GainItem, card = card };
         public static EffectDo HealSoul(SoulSide who, int amount) => new EffectDo { kind = EffectDoKind.HealSoul, who = who, amount = amount };
         public static EffectDo ReturnToDeck() => new EffectDo { kind = EffectDoKind.ReturnToDeck };
         public static EffectDo Buff(int atk, int hp) => new EffectDo { kind = EffectDoKind.Buff, atk = atk, hp = hp };
@@ -91,7 +104,7 @@ namespace UTCG.Core
         public List<EffectDo> does = new List<EffectDo>();
 
         /// <summary>A Show Off whose player has to pick one of its entries.</summary>
-        public bool IsChoice => kind == CardEffectKind.ShowOff && chooseOne && does != null && does.Count > 1;
+        public bool IsChoice => (kind == CardEffectKind.ShowOff || kind == CardEffectKind.OnPlay) && chooseOne && does != null && does.Count > 1;
 
         public static CardEffect AtkMod(int amount, EffectCondition when) => new CardEffect { kind = CardEffectKind.AtkMod, amount = amount, when = when };
         public static CardEffect CannotAttack(EffectCondition when) => new CardEffect { kind = CardEffectKind.CannotAttack, when = when };
@@ -99,6 +112,8 @@ namespace UTCG.Core
         public static CardEffect OnKilled(params EffectDo[] does) => new CardEffect { kind = CardEffectKind.OnKilled, does = new List<EffectDo>(does) };
         public static CardEffect ShowOff(params EffectDo[] does) => new CardEffect { kind = CardEffectKind.ShowOff, does = new List<EffectDo>(does) };
         public static CardEffect ShowOffChooseOne(params EffectDo[] does) => new CardEffect { kind = CardEffectKind.ShowOff, chooseOne = true, does = new List<EffectDo>(does) };
+        public static CardEffect OnPlay(params EffectDo[] does) => new CardEffect { kind = CardEffectKind.OnPlay, does = new List<EffectDo>(does) };
+        public static CardEffect OnPlayChooseOne(params EffectDo[] does) => new CardEffect { kind = CardEffectKind.OnPlay, chooseOne = true, does = new List<EffectDo>(does) };
     }
 
     /// <summary>The words the game uses for the entries of an Effects list: logs, buttons, reasons.</summary>
@@ -123,6 +138,8 @@ namespace UTCG.Core
                 case EffectDoKind.Buff: return Buff(d.atk, d.hp);
                 case EffectDoKind.HealSoul:
                     return (d.who == SoulSide.Both ? "Soul ทั้งคู่ +" : d.who == SoulSide.Enemy ? "Soul ศัตรู +" : "Soul เรา +") + d.amount;
+                case EffectDoKind.SetField: return "เปลี่ยนสนามเป็น " + (d.card != null ? d.card.cardName : "?");
+                case EffectDoKind.GainItem: return "ได้รับ " + (d.card != null ? d.card.cardName : "?");
                 default: return "กลับเข้าเด็ค";
             }
         }

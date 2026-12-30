@@ -1,6 +1,7 @@
 // DeckBuilderSceneTests.cs — proves the deck builder authored in Assets/Scenes/DeckBuilder.unity
 // is wired up and can be used through its own buttons: start a deck, pick cards from the pool
-// (filters and search), watch the counts and the gauge, save, edit, delete. Every test points
+// (filters and search: a right click puts a card in, a left click shows it large with its related
+// cards), watch the counts and the gauge, save, edit, delete. Every test points
 // the deck builder at a temporary folder (DeckBuilderController.SaveFolderOverride), so the
 // player's own decks are never read or written.
 using System.Collections;
@@ -8,6 +9,7 @@ using System.Collections.Generic;
 using System.IO;
 using NUnit.Framework;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.SceneManagement;
 using UnityEngine.TestTools;
 using UTCG.Core;
@@ -70,12 +72,127 @@ namespace UTCG.Tests.PlayMode
             Assert.AreEqual(soul, ctrl.Editing.Soul);
         }
 
-        /// <summary>Clicks the card in the pool, as the player does.</summary>
+        private static PointerEventData Press(PointerEventData.InputButton button) => new PointerEventData(EventSystem.current) { button = button };
+
+        /// <summary>Clicks the card in the pool with the right mouse button, as the player does to put it into the deck.</summary>
         private static void Click(DeckBuilderController ctrl, float id, int times = 1)
         {
             var view = ctrl.EditPage.Pool.ViewOf(CardOf(ctrl, id));
             Assert.IsNotNull(view, "card " + id + " is in the pool");
-            for (int i = 0; i < times; i++) view.Card.Button.onClick.Invoke();
+            Assert.IsNotNull(view.RightClick, "a pool card hears the right mouse button");
+            for (int i = 0; i < times; i++) view.RightClick.OnPointerClick(Press(PointerEventData.InputButton.Right));
+        }
+
+        /// <summary>Clicks the card in the pool with the left mouse button, as the player does to look at it.</summary>
+        private static void Look(DeckBuilderController ctrl, CardDefinition card)
+        {
+            var view = ctrl.EditPage.Pool.ViewOf(card);
+            Assert.IsNotNull(view, card.cardName + " is in the pool");
+            view.Card.Button.onClick.Invoke();
+        }
+
+        [UnityTest]
+        public IEnumerator LeftClick_ShowsTheCardInTheMiddleWithItsRelatedCards_AndRightClick_PutsItIntoTheDeck()
+        {
+            yield return LoadDeckBuilder();
+            var ctrl = Controller();
+            var page = ctrl.EditPage;
+            StartDeck(ctrl);
+            yield return null;
+            var zoom = page.Zoom;
+            Assert.IsNotNull(zoom, "the edit page has the card zoom (UTCG > Add Card Zoom To Deck Builder)");
+            Assert.IsFalse(zoom.IsShowing, "nothing is looked at yet");
+            Assert.AreEqual(zoom.Related.Length, zoom.RelatedSlots.Length);
+            Assert.Greater(zoom.Related.Length, 0, "there is room for related cards");
+            StringAssert.Contains(DeckBuilderController.ClickHint, page.MessageText.text, "a new deck says which mouse button puts a card in");
+
+            // the left button: the card in the middle of the screen, nothing goes into the deck
+            var dog = CardOf(ctrl, CardDatabase.AnnoyingDog);
+            Look(ctrl, dog);
+            Assert.IsTrue(zoom.IsShowing);
+            Assert.AreSame(dog, zoom.Shown);
+            Assert.AreEqual(dog.cardName, zoom.Main.NameText.text);
+            Assert.AreEqual(0, ctrl.Editing.CountOf(dog.cardId), "looking at a card does not put it into the deck");
+            Assert.IsFalse(ctrl.IsDirty);
+            Assert.AreEqual(dog.RelatedCards.Count, zoom.ShownRelated.Count);
+            var dim = zoom.Panel.GetComponent<UnityEngine.UI.Image>();
+            Assert.IsTrue(dim.raycastTarget, "the dark layer takes the clicks: nothing under it can be pressed");
+            Assert.Greater(dim.color.a, 0.5f, "the page behind is darkened");
+            Canvas.ForceUpdateCanvases();
+            var screen = WorldRect((RectTransform)zoom.Panel.transform);
+            Assert.IsTrue(Inside(WorldRect((RectTransform)page.Pool.transform), screen), "the dark layer covers the page");
+            var main = WorldRect((RectTransform)zoom.Main.transform);
+            if (dog.RelatedCards.Count == 0) Assert.AreEqual(screen.center.x, main.center.x, 1f, "a card alone stands in the middle");
+            Assert.AreEqual(screen.center.y, main.center.y, 40f);
+
+            // any click closes it; so does leaving the page
+            zoom.OnPointerClick(Press(PointerEventData.InputButton.Left));
+            Assert.IsFalse(zoom.IsShowing);
+            Assert.IsNull(zoom.Shown);
+            Look(ctrl, dog);
+            zoom.OnPointerClick(Press(PointerEventData.InputButton.Right));
+            Assert.IsFalse(zoom.IsShowing, "the right button closes it too");
+            Assert.AreEqual(0, ctrl.Editing.CountOf(dog.cardId));
+
+            // the right button: into the deck, and the card is not put on show; the left one on the same component does nothing
+            Click(ctrl, CardDatabase.AnnoyingDog, 2);
+            Assert.AreEqual(2, ctrl.Editing.CountOf(dog.cardId));
+            Assert.IsFalse(zoom.IsShowing);
+            page.Pool.ViewOf(dog).RightClick.OnPointerClick(Press(PointerEventData.InputButton.Left));
+            Assert.AreEqual(2, ctrl.Editing.CountOf(dog.cardId), "only the right button puts a card in");
+            Look(ctrl, dog);
+            StringAssert.Contains("ในเด็ค 2", zoom.Main.TypeText.text, "the large card says how many copies the deck holds");
+            zoom.Hide();
+
+            // a card that names other cards shows them beside it: the token a card summons is no card of the pool, and is shown all the same
+            CardDefinition summoner = null, most = null;
+            foreach (var card in ctrl.Pool)
+            {
+                if (summoner == null && card.effectKind == EffectKind.SummonToken && card.effectCard != null) summoner = card;
+                if (most == null || card.RelatedCards.Count > most.RelatedCards.Count) most = card;
+            }
+            Assert.IsNotNull(summoner, "the library has a card that summons a token");
+            Look(ctrl, summoner);
+            Assert.AreSame(summoner, zoom.Shown);
+            CollectionAssert.Contains(zoom.ShownRelated, summoner.effectCard, summoner.cardName + " shows " + summoner.effectCard.cardName);
+            Assert.IsFalse(ctrl.Pool.Contains(summoner.effectCard), "a token is not in the pool");
+            int at = summoner.RelatedCards.IndexOf(summoner.effectCard);
+            Assert.IsTrue(zoom.RelatedSlots[at].activeSelf);
+            Assert.AreEqual(summoner.effectCard.cardName, zoom.Related[at].NameText.text);
+            Debug.Log("deck builder: " + summoner.cardName + " is shown with " + summoner.effectCard.cardName);
+            zoom.Hide();
+
+            // the card with the most related cards: one face each, side by side on the screen, none over another; an item is words
+            Look(ctrl, most);
+            int shown = Mathf.Min(most.RelatedCards.Count, zoom.Related.Length);
+            Assert.AreEqual(shown, zoom.ShownRelated.Count);
+            Canvas.ForceUpdateCanvases();
+            yield return null;
+            var last = WorldRect((RectTransform)zoom.Main.transform);
+            Assert.IsTrue(Inside(last, screen), "the card is on the screen");
+            for (int i = 0; i < zoom.Related.Length; i++)
+            {
+                Assert.AreEqual(i < shown, zoom.RelatedSlots[i].activeSelf, "related slot " + i);
+                if (i >= shown) continue;
+                var other = most.RelatedCards[i];
+                Assert.AreEqual(other.cardName, zoom.Related[i].NameText.text);
+                if (other.cardType == CardType.Item)
+                {
+                    Assert.IsFalse(zoom.Related[i].ArtImage.enabled, "an item has no picture");
+                    StringAssert.Contains(ItemText.PreviewPrice(other), zoom.Related[i].TypeText.text);
+                }
+                var rect = WorldRect((RectTransform)zoom.Related[i].transform);
+                Assert.IsTrue(Inside(rect, screen), other.cardName + " is on the screen");
+                Assert.GreaterOrEqual(rect.xMin, last.xMax - 0.5f, other.cardName + " stands right of the card before it");
+                last = rect;
+            }
+            Debug.Log("deck builder: " + most.cardName + " is shown with " + shown + " related card(s)");
+
+            // the page is left with the card on show: it is gone when the page comes back
+            Assert.IsTrue(zoom.IsShowing);
+            ctrl.ShowList();
+            StartDeck(ctrl);
+            Assert.IsFalse(zoom.IsShowing);
         }
 
         [UnityTest]
@@ -98,10 +215,11 @@ namespace UTCG.Tests.PlayMode
             Assert.IsFalse(Directory.Exists(_folder), "opening the deck builder writes nothing");
 
             Assert.IsTrue(Application.CanStreamedLevelBeLoaded(ctrl.GameScene), "the game scene \"" + ctrl.GameScene + "\" is in the scene list, so the deck builder can open it");
-            int items = 0;
+            int items = 0, tokens = 0;
             foreach (var card in ctrl.Cards.cards) if (card != null && card.cardType == CardType.Item) items++;
+            foreach (var card in ctrl.Cards.cards) if (card != null && card.token) tokens++;
             Assert.Greater(items, 0, "the library has items");
-            Assert.AreEqual(ctrl.Cards.cards.Count - items, ctrl.Pool.Count, "every card of the library but the items (bought in the shop) can be picked");
+            Assert.AreEqual(ctrl.Cards.cards.Count - items - tokens, ctrl.Pool.Count, "every card of the library but the items (bought in the shop) and the tokens (a card brings them) can be picked");
             Assert.AreEqual(items, ctrl.Items.Count, "the items are there to look at (the Item button)");
             Assert.AreEqual(CardPoolView.FilterCount, ctrl.EditPage.Pool.FilterButtons.Length);
             Assert.AreEqual(CostGaugeView.Columns, ctrl.EditPage.Summary.Gauge.Bars.Length);
@@ -354,11 +472,12 @@ namespace UTCG.Tests.PlayMode
 
             // the search: an item left out takes the heart to the first one left, and the preview follows
             pool.SearchInput.text = "pie";
-            Assert.AreEqual(1, pool.VisibleItems.Count);
-            Assert.AreEqual(pie, pool.VisibleItems[0]);
+            Assert.AreEqual(2, pool.VisibleItems.Count);
+            CollectionAssert.Contains(pool.VisibleItems, pie);
+            pie = pool.VisibleItems[0];
             Assert.AreEqual(pie, pool.PickedItem);
             Assert.AreEqual(pie.cardName, page.Preview.ShownName);
-            Assert.AreEqual(ItemText.PoolCount(1, items.Count), pool.ResultText.text);
+            Assert.AreEqual(ItemText.PoolCount(2, items.Count), pool.ResultText.text);
             pool.SearchInput.text = "no item is called this";
             Assert.AreEqual(0, pool.VisibleItems.Count);
             Assert.IsNull(pool.PickedItem);
@@ -375,7 +494,9 @@ namespace UTCG.Tests.PlayMode
             foreach (var item in pool.VisibleItems)
             {
                 var row = pool.RowOf(item);
-                Assert.LessOrEqual(row.Label.preferredWidth, row.Label.rectTransform.rect.width + 0.5f, item.cardName + " fits its line");
+                row.Label.ForceMeshUpdate();   // a long name gets a smaller font (Name Fit Text): measured as it is drawn
+                Assert.IsFalse(row.Label.isTextTruncated, item.cardName + " is not cut");
+                Assert.LessOrEqual(row.Label.renderedWidth, row.Label.rectTransform.rect.width + 0.5f, item.cardName + " fits its line");
                 Assert.LessOrEqual(row.Count.preferredWidth, row.Count.rectTransform.rect.width + 0.5f, "the price fits");
                 Assert.IsTrue(Inside(WorldRect((RectTransform)row.transform), column), item.cardName + "'s line is in the pool");
             }

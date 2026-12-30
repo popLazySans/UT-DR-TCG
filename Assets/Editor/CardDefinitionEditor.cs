@@ -30,7 +30,7 @@ namespace UTCG.EditorTools
             "art", "artAnimation", "bgSound",
             "tribe",
             "keywords", "trapCondition", "autoTarget",
-            "effectKind", "effectAmount", "effectTarget", "bonusDamage", "enterDamage", "turnStartHeal",
+            "effectKind", "effectAmount", "effectTarget", "effectCard", "playCondition", "token", "notInShop", "bonusDamage", "enterDamage", "turnStartHeal",
             "requirementKind", "requirementCard", "requirementCount",
             "effects",
         };
@@ -102,6 +102,30 @@ namespace UTCG.EditorTools
             bool isUnitType = type == CardType.Monster || type == CardType.Boss;
             bool unitEffect = !mixed && isUnitType && AnyCardHas(CardKeyword.ShowOff | CardKeyword.Killed);
             if (mixed || type == CardType.Action || type == CardType.Item || unitEffect) EffectRules(mixed, type);
+            if (mixed || type == CardType.Action || type == CardType.Item)
+            {
+                Field("playCondition", "Play Condition");
+                var condition = _fields["playCondition"];
+                if (!condition.hasMultipleDifferentValues && (PlayCondition)condition.intValue != PlayCondition.None)
+                    EditorGUILayout.HelpBox((PlayCondition)condition.intValue == PlayCondition.OwnBossOnBoard
+                        ? "The card can be used only while the player's own boss is on the board."
+                        : "The card can be used only while a boss of either player is on the board.", MessageType.Info);
+            }
+            if (mixed || type == CardType.Item)
+            {
+                Field("notInShop", "Not In Shop");
+                var hidden = _fields["notInShop"];
+                if (!hidden.hasMultipleDifferentValues && hidden.boolValue)
+                    EditorGUILayout.HelpBox("The shop never picks this item when it is stocked: only a card brings it (Effect Kind Add Shop Item, or Gain Item in an Effects list).", MessageType.Info);
+            }
+            if (mixed || type == CardType.Monster)
+            {
+                Field("token", "Token");
+                var token = _fields["token"];
+                if (!token.hasMultipleDifferentValues && token.boolValue)
+                    EditorGUILayout.HelpBox("A token: no deck can hold it. A card puts it on the board (Effect Kind Summon Token, with this card as Effect Card). " +
+                        "Destroyed, it is gone from the game (no Killed zone; Rules.TokensToKilled); sent back to the hand, it is gone as well.", MessageType.Info);
+            }
             if (mixed || type == CardType.Field) FieldRules(mixed);
             if (mixed || type == CardType.Boss) BossRules();
             if (!mixed && isUnitType && !unitEffect)
@@ -111,7 +135,7 @@ namespace UTCG.EditorTools
             if (!mixed && type == CardType.None)
                 EditorGUILayout.HelpBox("The rule fields appear once the card has a type.", MessageType.None);
 
-            if (isUnit || AnyCardHasEffects()) Effects();
+            if (isUnit || type == CardType.Action || type == CardType.Item || AnyCardHasEffects()) Effects();
 
             serializedObject.ApplyModifiedProperties();
             if (!serializedObject.isEditingMultipleObjects) LibraryNotice();
@@ -122,13 +146,15 @@ namespace UTCG.EditorTools
         // is said in words, and what can never work is pointed out.
         private void Effects()
         {
-            Group("Effects (what the game applies, Monster / Boss)");
+            Group("Effects (what the game applies)");
             Field("effects", "Effects");
             if (serializedObject.isEditingMultipleObjects) return;
             var card = (CardDefinition)target;
             string words = CardEffectNotes.DescribeAll(card);
             if (words.Length > 0) EditorGUILayout.HelpBox(words + "\nThe Effect text above is only what the card says; this list is what happens. Silence switches all of it off.", MessageType.Info);
-            else EditorGUILayout.HelpBox("Empty: the card has no effect from this list. Add an entry and choose its Kind: Atk Mod, Cannot Attack, On Killed, Show Off or Attack All.", MessageType.None);
+            else EditorGUILayout.HelpBox(card.IsPlayCard
+                ? "Empty: the card has no effect from this list. Add an entry of Kind On Play: what happens when the card is used (Set Field, Gain Item), with Choose One a choice of one."
+                : "Empty: the card has no effect from this list. Add an entry and choose its Kind: Atk Mod, Cannot Attack, On Killed, Show Off or Attack All.", MessageType.None);
             foreach (string problem in CardEffectNotes.Problems(card)) EditorGUILayout.HelpBox(problem, MessageType.Warning);
         }
 
@@ -219,6 +245,10 @@ namespace UTCG.EditorTools
             Field("effectKind", "Effect Kind");
             Field("effectAmount", "Effect Amount");
             Field("effectTarget", "Effect Target");
+            var kindNow = _fields["effectKind"];
+            if (mixed || kindNow.hasMultipleDifferentValues || (EffectKind)kindNow.intValue == EffectKind.SummonToken || (EffectKind)kindNow.intValue == EffectKind.AddShopItem
+                || _fields["effectCard"].objectReferenceValue != null)
+                Field("effectCard", "Effect Card");
             // what a card says for itself when its effect happens with no player there to pick
             bool trap = mixed || (type == CardType.Action && AnyCardHas(CardKeyword.Trap));
             bool killed = mixed || ((type == CardType.Monster || type == CardType.Boss) && AnyCardHas(CardKeyword.Killed));
@@ -264,6 +294,79 @@ namespace UTCG.EditorTools
                            "(not the one it was aimed at, not the one that made it; Rules.RetargetExcludesSource). Effect Amount, Effect Target and Auto Target are not used.";
                     needsTarget = false;
                     break;
+                case EffectKind.DamageDownTo:
+                    does = "Deals damage to one monster (a boss too, never a Soul) until it has Effect Amount HP left (at least 1); the field bonus is not added. " +
+                           "A monster with no more HP than that cannot be picked. An enemy monster; one of the player's own when Effect Target is Ally; any monster when it is Any.";
+                    break;
+                case EffectKind.SummonToken:
+                    does = "Puts one unit of Effect Card (a Monster marked Token) on an empty cell of the player's side, which the player picks like a summon's. " +
+                           "No Show off; the current Field card acts on it as on any unit. Effect Amount and Effect Target are not used.";
+                    needsTarget = false;
+                    break;
+                case EffectKind.ShopBonus:
+                    does = "The next item the player buys comes with Effect Amount more of the same, as far as the bag has room, and no shop of this game stocks that item again. " +
+                           "Cannot be used while one such effect still waits. Needs the shop (Rules.ItemShop). Effect Target is not used.";
+                    needsTarget = false;
+                    break;
+                case EffectKind.AddShopItem:
+                    does = "Adds Effect Card (an Item) to the shop that is open, as one more place. When one is on sale there already, the player gets Effect Amount G instead. " +
+                           "Needs the shop (Rules.ItemShop). Effect Target is not used.";
+                    needsTarget = false;
+                    break;
+                case EffectKind.KillGoldBonus:
+                    does = "For the rest of the game the player gets Effect Amount more G for every enemy unit they kill, one that costs 0 D too. Used again, it adds up (Rules.KillGoldBonusStacks). " +
+                           "Needs the shop (Rules.ItemShop). Effect Target is not used.";
+                    needsTarget = false;
+                    break;
+                case EffectKind.ReturnToHand:
+                    does = "One enemy monster goes back to its owner's hand (a boss to its zone, face up; a token is gone). Only one that stands ahead of the player's monster with the highest D cost, " +
+                           "as the first unit of its attack line, and costs less D than it (Rules.BounceAdjacentOnly, Rules.BounceBoss). Effect Amount and Effect Target are not used.";
+                    break;
+                case EffectKind.MoveRandomly:
+                    does = "Trap only, Trap Condition Before Move: the unit that is about to move goes to another of the cells it could have gone to, picked at random. " +
+                           "Effect Amount, Effect Target and Auto Target are not used.";
+                    needsTarget = false;
+                    break;
+                case EffectKind.DestroyHealSoul:
+                    does = "Destroys one monster of the player's own (a boss too: Rules.DestroyTargetsBoss) and gives the player's Soul as much HP back as it had. " +
+                           "Not damage: no trap that waits for a hit, no G; its card goes to the Killed zone and its Killed effect happens. Effect Amount and Effect Target are not used.";
+                    break;
+                case EffectKind.MoveBehindBoss:
+                    does = "Moves the player's Soul, or one monster of theirs that is no boss, to the cell behind their boss. Needs the boss on the board, that cell empty, and a unit that may change position. " +
+                           "Effect Amount and Effect Target are not used.";
+                    break;
+                case EffectKind.MoveBeforeSoul:
+                    does = "Moves one monster of the player's own that has Famous to the cell in front of their Soul. Needs that cell empty and on the player's side, and a unit that may change position. " +
+                           "Effect Amount and Effect Target are not used.";
+                    break;
+                case EffectKind.BuffMaxHp:
+                    does = "One monster (a boss too, never a Soul) gets Effect Amount max HP and HP for as long as it is on the board. Not a heal (Rules.BuffCountsAsHeal). " +
+                           "Any monster when Effect Target is Any; one of the player's own when it is Ally; otherwise an enemy's.";
+                    break;
+                case EffectKind.DamageByHeals:
+                    does = "Deals as much damage to one unit as HP has been given back in this game, counted in times (plus the field bonus). A Soul is left with 1 HP at least. " +
+                           "Cannot be used while the count is 0 (Rules.CountDamageNeedsCount). In the Effect text, " + CardDatabase.HealCountMark + " is shown as the count. " +
+                           "Any unit when Effect Target is Any; one of the player's own when it is Ally; otherwise an enemy's. Effect Amount is not used.";
+                    break;
+                case EffectKind.ReflectAttack:
+                    does = "Trap only, Trap Condition Attack: the attack does not happen; the attacker takes its own ATK as damage instead and has used its action. " +
+                           "Effect Amount, Effect Target and Auto Target are not used.";
+                    needsTarget = false;
+                    break;
+                case EffectKind.GainMaxD:
+                    does = "The player's max D goes up by Effect Amount, now and for the rest of the game, past the cap too (Rules.MaxDGainBreaksCap). No D is given (Rules.MaxDGainRefills). Effect Target is not used.";
+                    needsTarget = false;
+                    break;
+                case EffectKind.HealRoot:
+                    does = "One unit gets Effect Amount HP back and may not move until the end of the next turn. " +
+                           "Any unit when Effect Target is Any; one of the player's own when it is Ally; otherwise an enemy's.";
+                    break;
+                case EffectKind.Duel:
+                    does = "The two sides hit in turn, the player's own first, until a monster dies: every hit is a monster of that side picked at random that hits " +
+                           "a monster of the other side picked at random with its ATK (a boss too, never a Soul; Rules.DuelRepicksEachHit off: the first two fight it out). A monster with ATK 0 never hits. Without a monster on each side, one of them with ATK, the card is used and nothing happens. " +
+                           "Effect Amount and Effect Target are not used.";
+                    needsTarget = false;
+                    break;
                 default:
                     does = "The card does nothing.";
                     needsTarget = false;
@@ -287,7 +390,8 @@ namespace UTCG.EditorTools
         private void InterruptWarning(CardType type, EffectKind kind)
         {
             bool isTrap = type == CardType.Action && AnyCardHas(CardKeyword.Trap);
-            bool interruptKind = kind == EffectKind.SurviveAt || kind == EffectKind.CancelDamageHealFull || kind == EffectKind.RetargetRandom;
+            bool interruptKind = kind == EffectKind.SurviveAt || kind == EffectKind.CancelDamageHealFull || kind == EffectKind.RetargetRandom
+                || kind == EffectKind.MoveRandomly || kind == EffectKind.ReflectAttack;
             if (!isTrap)
             {
                 if (interruptKind)
@@ -303,6 +407,7 @@ namespace UTCG.EditorTools
                   (when == TrapCondition.LethalDamage ? " (or " + Shown(EffectKind.CancelDamageHealFull) + ")" : "") + " does something"
                 : "Effect Kind " + Shown(kind) + " does something only at Trap Condition " +
                   (kind == EffectKind.SurviveAt ? Shown(TrapCondition.LethalDamage) : kind == EffectKind.RetargetRandom ? Shown(TrapCondition.Targeted)
+                      : kind == EffectKind.MoveRandomly ? Shown(TrapCondition.BeforeMove) : kind == EffectKind.ReflectAttack ? Shown(TrapCondition.Attack)
                       : Shown(TrapCondition.Damage) + " or " + Shown(TrapCondition.LethalDamage));
             EditorGUILayout.HelpBox(say + ": this trap will turn up and do nothing.", MessageType.Warning);
         }
@@ -316,6 +421,7 @@ namespace UTCG.EditorTools
         public static bool AutoTargetCanWork(EffectKind kind, EffectTarget target, AutoTarget auto)
         {
             bool state = kind == EffectKind.Root || kind == EffectKind.Silence || kind == EffectKind.Stun;
+            if (kind == EffectKind.DamageDownTo) return auto != AutoTarget.EnemySoul && auto != AutoTarget.OwnSoul;   // monsters and bosses, no Soul
             if (auto == AutoTarget.EnemySoul) return kind == EffectKind.Damage || (state && target != EffectTarget.Ally);
             if (auto == AutoTarget.OwnSoul)
                 return kind == EffectKind.Heal || (kind == EffectKind.Damage && target == EffectTarget.Any)

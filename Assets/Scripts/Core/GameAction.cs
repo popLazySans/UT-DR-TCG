@@ -26,13 +26,14 @@ namespace UTCG.Core
         public int Iid;             // summon, play, useItem, dropItem (an item of the bag)
         public int Slot;            // buy: the place of the item in the shop (0 = the first)
         public int Uid;             // move, attack
-        public int R, C;            // summon, summonBoss, move, soulSkill (red, yellow walk, purple walk)
+        public int R, C;            // summon, summonBoss, move, soulSkill (red, yellow walk, purple walk); play of a card that needs a cell (Summon Token)
         public int Target = NoTarget; // play, useItem; summon and summonBoss of a card whose Show off effect needs a target
         public SoulMode Mode;       // soulSkill: yellow shoot or walk; set by the factories of the other colours as well
         public int DiscardIid;      // soulSkill, purple: the hand card thrown away
         public bool HasWalk;        // soulSkill, purple: the Soul walks to (R, C)
         public int DenyUid;         // soulSkill, purple: the unit that may not move; 0 = none
-        public int Choice = NoChoice; // summon, summonBoss of a card whose Show off is a Choose one: the entry picked (0, 1, ...)
+        public int Choice = NoChoice; // summon, summonBoss of a card whose Show off is a Choose one: the entry picked (0, 1, ...); play of an Action with a Choose one
+        public bool HasCell;        // play: the card lands on (R, C) (Summon Token)
 
         public static GameAction Draw(DrawSource source) => new GameAction { Type = ActionType.Draw, Source = source };
         /// <param name="target">the unit a Show off effect with a target is aimed at (GameEngine.SummonNeedsTarget)</param>
@@ -40,6 +41,10 @@ namespace UTCG.Core
         /// <param name="target">as for Summon</param>
         public static GameAction SummonBoss(int r, int c, int target = NoTarget, int choice = NoChoice) => new GameAction { Type = ActionType.SummonBoss, R = r, C = c, Target = target, Choice = choice };
         public static GameAction Play(int iid, int target = NoTarget) => new GameAction { Type = ActionType.Play, Iid = iid, Target = target };
+        /// <summary>An Action that puts a unit on a cell the player picks (Effect Kind Summon Token).</summary>
+        public static GameAction PlayAt(int iid, int r, int c) => new GameAction { Type = ActionType.Play, Iid = iid, R = r, C = c, HasCell = true };
+        /// <summary>An Action whose On Play is a Choose one (GameEngine.PlayOptions): the entry picked.</summary>
+        public static GameAction PlayChoice(int iid, int choice) => new GameAction { Type = ActionType.Play, Iid = iid, Choice = choice };
         /// <summary>The item iid of the bag, from the item menu; target = the unit its effect acts on, when it needs one.</summary>
         public static GameAction UseItem(int iid, int target = NoTarget) => new GameAction { Type = ActionType.UseItem, Iid = iid, Target = target };
         /// <summary>Buy the item in this slot of the shop (0 = the first).</summary>
@@ -48,6 +53,8 @@ namespace UTCG.Core
         public static GameAction DropItem(int iid) => new GameAction { Type = ActionType.DropItem, Iid = iid };
         /// <summary>Play or UseItem: a card that is used, not summoned. It lands on no cell.</summary>
         public bool IsUse => Type == ActionType.Play || Type == ActionType.UseItem;
+        /// <summary>The action puts a unit on (R, C): a summon, a boss summon, or a card that is used on a cell.</summary>
+        public bool LandsOnCell => Type == ActionType.Summon || Type == ActionType.SummonBoss || (IsUse && HasCell);
         public static GameAction EndAct() => new GameAction { Type = ActionType.EndAct };
         public static GameAction Move(int uid, int r, int c) => new GameAction { Type = ActionType.Move, Uid = uid, R = r, C = c };
         public static GameAction Attack(int uid) => new GameAction { Type = ActionType.Attack, Uid = uid };
@@ -77,7 +84,7 @@ namespace UTCG.Core
                 case ActionType.Draw: return "draw(" + Source.ToString().ToLowerInvariant() + ")";
                 case ActionType.Summon: return "summon(iid " + Iid + " → " + GameEngine.CellName(R, C) + (Target != NoTarget ? ", target " + Target : "") + (Choice != NoChoice ? ", choice " + Choice : "") + ")";
                 case ActionType.SummonBoss: return "summonBoss(" + GameEngine.CellName(R, C) + (Target != NoTarget ? ", target " + Target : "") + (Choice != NoChoice ? ", choice " + Choice : "") + ")";
-                case ActionType.Play: return "play(iid " + Iid + (Target != NoTarget ? ", target " + Target : "") + ")";
+                case ActionType.Play: return "play(iid " + Iid + (Target != NoTarget ? ", target " + Target : "") + (HasCell ? " → " + GameEngine.CellName(R, C) : "") + (Choice != NoChoice ? ", choice " + Choice : "") + ")";
                 case ActionType.UseItem: return "useItem(iid " + Iid + (Target != NoTarget ? ", target " + Target : "") + ")";
                 case ActionType.Buy: return "buy(slot " + Slot + ")";
                 case ActionType.DropItem: return "dropItem(iid " + Iid + ")";

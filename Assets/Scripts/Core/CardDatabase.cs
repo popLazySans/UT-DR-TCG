@@ -49,14 +49,60 @@ namespace UTCG.Core
         // The boss of that place.
         public const float Toriel = 114f;
 
-        // The first heart cards (TRAPS.md part 1): Actions with Trap that belong to one Soul. They take
-        // the next numbers of the block.
+        // The first heart cards (TRAPS.md part 1): Actions that belong to one Soul. They take the next
+        // numbers of the block. You idiot. was a trap until the owner's ruling of 2026-12-23; now it
+        // is an Action that is used on a monster.
         public const float YouIdiot = 115f;
         public const float ProtectFromKilling = 116f;
         public const float WrongSwitch = 117f;
 
-        /// <summary>The Card IDs of the traps of TRAPS.md, in its order.</summary>
-        public static readonly float[] HeartTraps = { YouIdiot, ProtectFromKilling, WrongSwitch };
+        // The heart Actions of ACTIONS.md (2026-12-23), in the order of that file: purple, cyan, green,
+        // red, yellow. Then what they bring: the token Dummy and three items.
+        public const float PracticeWithDummy = 118f;
+        public const float TakeTooMuch = 119f;
+        public const float SpiderShop = 120f;
+        public const float PinkSpare = 121f;
+        public const float NotNow = 122f;
+        public const float TrapHole = 123f;
+        public const float Devour = 124f;
+        public const float TakeMyHand = 125f;
+        public const float ZzzBlockTheWay = 126f;
+        public const float FillYourDetermination = 127f;
+        public const float DapperBlook = 128f;
+        public const float ToTheTorielsHome = 129f;
+        public const float TorielsGift = 130f;
+        public const float PawSweep = 131f;
+        public const float ItsYou = 132f;
+        public const float Education = 133f;
+        public const float Dummy = 134f;
+        public const float ToyKnife = 135f;
+        public const float ButterscotchPie = 136f;
+        public const float SpiderDonut = 137f;
+        // A heart Action the owner added after ACTIONS.md (2026-12-30): green.
+        public const float KillOrBeKilled = 138f;
+
+        /// <summary>
+        /// The Card IDs of the heart Actions: the sixteen of ACTIONS.md, in the order of that file,
+        /// then the ones added since (Kill or be Killed).
+        /// </summary>
+        public static readonly float[] HeartActions =
+        {
+            PracticeWithDummy, TakeTooMuch, SpiderShop, PinkSpare, NotNow, TrapHole, Devour, TakeMyHand, ZzzBlockTheWay,
+            FillYourDetermination, DapperBlook, ToTheTorielsHome, TorielsGift, PawSweep, ItsYou, Education,
+            KillOrBeKilled,
+        };
+
+        /// <summary>
+        /// Where the text of a card shows a number of the game that is going on: the times HP has been
+        /// given back (GameState.HealCount). KeywordText.CardText puts the number in; a card shown
+        /// outside a game shows 0.
+        /// </summary>
+        public const string HealCountMark = "{heal}";
+
+        /// <summary>The Card IDs of the heart cards, in the order of TRAPS.md.</summary>
+        public static readonly float[] HeartCards = { YouIdiot, ProtectFromKilling, WrongSwitch };
+        /// <summary>The heart cards with Trap.</summary>
+        public static readonly float[] HeartTraps = { ProtectFromKilling, WrongSwitch };
 
         /// <summary>The Card IDs of set 1, in the order of CARDS.md.</summary>
         public static readonly float[] Set1 = { Froggit, Whimsun, Moldsmal, Loox, Vegetoid, Migosp, Napstablook, Moldessa, Parsnik, Migospel, Rock };
@@ -203,18 +249,110 @@ namespace UTCG.Core
             db.Add(toriel);
 
             AddHeartTraps(db);
+            AddHeartActions(db, home);
             return db;
         }
 
+        // One heart Action: an Action of one Soul. What it does is set by the caller
+        private static CardDefinition ActionCard(CardDatabase db, float id, string name, CardTribe tribe, int cost, string effect,
+            EffectKind kind = EffectKind.None, int amount = 0, EffectTarget target = EffectTarget.None)
+        {
+            var c = CardDefinition.Create(id, CardType.Action, name, effect);
+            c.determinationCost = cost;
+            c.tribe = tribe;
+            c.effectKind = kind; c.effectAmount = amount; c.effectTarget = target;
+            db.Add(c);
+            return c;
+        }
+
+        private static CardDefinition ItemCard(CardDatabase db, float id, string name, int price, string effect, EffectKind kind, int amount, EffectTarget target)
+        {
+            var c = CardDefinition.Create(id, CardType.Item, name, effect);
+            c.price = price;
+            c.effectKind = kind; c.effectAmount = amount; c.effectTarget = target;
+            db.Add(c);
+            return c;
+        }
+
         /// <summary>
-        /// The three traps of TRAPS.md (part 1 and 5): the owner's names, costs, Souls and words. The
+        /// ACTIONS.md (2026-12-23): the sixteen heart Actions, the token Dummy and three items, and
+        /// Kill or be Killed, which the owner added on 2026-12-30. Names,
+        /// costs, Souls, words and prices are the owner's; the words have spaces where a line may
+        /// break. A card names Fast and Trap in the first line of its text by itself, so the effect
+        /// text starts after it.
+        /// </summary>
+        private static void AddHeartActions(CardDatabase db, CardDefinition torielsHome)
+        {
+            // what the cards bring
+            var dummy = CardDefinition.Create(Dummy, CardType.Monster, "Dummy", "");
+            dummy.determinationCost = 0; dummy.atk = 0; dummy.hp = 2;
+            dummy.token = true;
+            db.Add(dummy);
+            var knife = ItemCard(db, ToyKnife, "Toy Knife", 6, "สร้างความเสียหาย 3 ให้ยูนิต 1 ตัว", EffectKind.Damage, 3, EffectTarget.Any);
+            var pie = ItemCard(db, ButterscotchPie, "Butterscotch-cinnamon pie", 15, "ฟื้นฟู HP 8 ให้ยูนิตฝ่ายเรา 1 ตัว", EffectKind.Heal, 8, EffectTarget.Ally);
+            var donut = ItemCard(db, SpiderDonut, "Spider donut", 7, "ฟื้นฟู HP 5 ให้ยูนิต 1 ตัว แล้วยูนิตนั้นติด Root", EffectKind.HealRoot, 5, EffectTarget.Any);
+            donut.notInShop = true;   // only Spider shop brings it
+
+            // purple
+            var practice = ActionCard(db, PracticeWithDummy, "Practice with dummy", CardTribe.Purple, 1, "อัญเชิญ Dummy 1 ตัวลงสนาม", EffectKind.SummonToken);
+            practice.effectCard = dummy;
+            ActionCard(db, TakeTooMuch, "Take too much", CardTribe.Purple, 4,
+                "การซื้อของครั้งถัดไปของเรา ได้ไอเทมเพิ่มอีก 2 ชิ้น แต่ไอเทมนั้น จะไม่ปรากฏในร้านค้าอีก", EffectKind.ShopBonus, 2);
+            var spider = ActionCard(db, SpiderShop, "Spider shop", CardTribe.Purple, 1, "เพิ่ม Spider donut ลงร้านค้า หากมีอยู่แล้ว ได้รับ 3 G", EffectKind.AddShopItem, 3);
+            spider.effectCard = donut;
+            ActionCard(db, PinkSpare, "Pink spare", CardTribe.Purple, 3, "ตลอดเกมนี้ เราได้รับ G เพิ่ม 1 จากการสังหารยูนิตแต่ละครั้ง", EffectKind.KillGoldBonus, 1);
+
+            // cyan
+            var notNow = ActionCard(db, NotNow, "Not now", CardTribe.Cyan, 2,
+                "Fast: หากมอนสเตอร์ฝั่งเรา ที่มีค่า D สูงสุด อยู่ข้างหน้ามอนสเตอร์ศัตรู ที่มีค่า D น้อยกว่า ให้นำมอนสเตอร์ศัตรูตัวนั้น ขึ้นมือเจ้าของ", EffectKind.ReturnToHand, 0, EffectTarget.Enemy);
+            notNow.keywords = CardKeyword.Fast;
+            var hole = ActionCard(db, TrapHole, "Trap hole", CardTribe.Cyan, 2, "Trap: เมื่อยูนิตศัตรูเคลื่อนที่ จะเคลื่อนที่แบบสุ่มแทน", EffectKind.MoveRandomly);
+            hole.keywords = CardKeyword.Trap; hole.trapCondition = TrapCondition.BeforeMove; hole.autoTarget = AutoTarget.TriggerUnit;
+            ActionCard(db, Devour, "Devour", CardTribe.Cyan, 1,
+                "ทำลายมอนสเตอร์ฝั่งเรา 1 ตัว ฟื้นฟูพลังชีวิต Soul ของเรา เท่ากับ HP ของมอนสเตอร์ตัวนั้น", EffectKind.DestroyHealSoul, 0, EffectTarget.Ally);
+
+            // green
+            ActionCard(db, TakeMyHand, "Take my hand", CardTribe.Green, 1,
+                "หากมีบอสอยู่บนสนามเรา เลือก Soul หรือมอนสเตอร์ที่ไม่ใช่บอส 1 ตัว ย้ายไปอยู่ข้างหลังบอส", EffectKind.MoveBehindBoss, 0, EffectTarget.Ally);
+            ActionCard(db, ZzzBlockTheWay, "ZZZ block the way", CardTribe.Green, 2, "นำมอนสเตอร์ที่มี Famous มาไว้ข้างหน้า Soul", EffectKind.MoveBeforeSoul, 0, EffectTarget.Ally);
+
+            // red
+            ActionCard(db, FillYourDetermination, "Fill your DETERMINATION", CardTribe.Red, 10, "ฟื้นฟูพลังชีวิตของ Soul จนเต็ม", EffectKind.HealFull, 0, EffectTarget.OwnSoul);
+            ActionCard(db, DapperBlook, "Dapper blook", CardTribe.Red, 1, "เพิ่มพลังชีวิตสูงสุด ให้มอนสเตอร์ 2 หน่วย", EffectKind.BuffMaxHp, 2, EffectTarget.Any);
+            var toHome = ActionCard(db, ToTheTorielsHome, "To the Toriel's home", CardTribe.Red, 2,
+                "เลือกหนึ่งอย่าง: เปลี่ยนสนามเป็น Toriel's Home (ถ้ามี) หรือ ได้รับ Toy Knife");
+            toHome.effects.Add(CardEffect.OnPlayChooseOne(EffectDo.SetField(torielsHome), EffectDo.GainItem(knife)));
+            var gift = ActionCard(db, TorielsGift, "Toriel's gift", CardTribe.Red, 4, "หากมีบอสอยู่บนสนาม ได้รับ Butterscotch-cinnamon pie");
+            gift.playCondition = PlayCondition.OwnBossOnBoard;
+            gift.effects.Add(CardEffect.OnPlay(EffectDo.GainItem(pie)));
+            ActionCard(db, PawSweep, "Paw sweep", CardTribe.Red, 7,
+                "ทำความเสียหายยูนิต 1 ตัว เท่ากับจำนวนครั้ง ที่มีการฟื้นฟูในเกมนี้ ไม่สามารถฆ่า Soul ได้ (ตอนนี้ " + HealCountMark + ")", EffectKind.DamageByHeals, 0, EffectTarget.Any);
+
+            // yellow
+            var itsYou = ActionCard(db, ItsYou, "It's you!", CardTribe.Yellow, 2, "Trap: เมื่อยูนิตศัตรูโจมตี ให้มันโจมตีตัวเองแทน", EffectKind.ReflectAttack);
+            itsYou.keywords = CardKeyword.Trap; itsYou.trapCondition = TrapCondition.Attack; itsYou.autoTarget = AutoTarget.TriggerUnit;
+            ActionCard(db, Education, "Education", CardTribe.Yellow, 3, "เพิ่ม D สูงสุด 1 หน่วย", EffectKind.GainMaxD, 1);
+
+            // green, the owner's card of 2026-12-30 (name, Soul, cost and words as given). It comes last
+            // so that the cards above keep their place in the set
+            ActionCard(db, KillOrBeKilled, "Kill or be Killed", CardTribe.Green, 5,
+                "ให้มอนสเตอร์เราอย่างสุ่ม โจมตีมอนสเตอร์ศัตรูอย่างสุ่ม และผลัดฝั่งกันตี จนกว่าจะมีมอนสเตอร์ตาย", EffectKind.Duel);
+        }
+
+        /// <summary>
+        /// The three heart cards of TRAPS.md (part 1 and 5): the owner's names, costs, Souls and words. The
         /// words are cards.js's of part 5, with spaces where a line may break (Thai has none between
-        /// words); what each does is its Trap Condition and Effect Kind, on the unit of that moment.
+        /// words); what a trap does is its Trap Condition and Effect Kind, on the unit of that moment.
         /// </summary>
         private static void AddHeartTraps(CardDatabase db)
         {
-            Trap(db, YouIdiot, "You idiot.", CardTribe.Red, TrapCondition.LethalDamage, EffectKind.SurviveAt, 1,
-                "Trap: เมื่อมอนสเตอร์ฝั่งเรา จะถูกส่งลง Killed zone จากความเสียหาย ให้พลังชีวิตเหลือ 1 แทน");
+            // the owner's ruling of 2026-12-23: no trap any more. Used on one monster of either side,
+            // which is left with 1 HP; the rest of the card as it was (red, 2 D)
+            var idiot = CardDefinition.Create(YouIdiot, CardType.Action, "You idiot.", "ทำความเสียหายให้มอนสเตอร์ 1 ตัว จนพลังชีวิตเหลือ 1");
+            idiot.determinationCost = 2;
+            idiot.tribe = CardTribe.Red;
+            idiot.effectKind = EffectKind.DamageDownTo; idiot.effectAmount = 1; idiot.effectTarget = EffectTarget.Any;
+            db.Add(idiot);
             Trap(db, ProtectFromKilling, "Protect from killing", CardTribe.Red, TrapCondition.Damage, EffectKind.CancelDamageHealFull, 0,
                 "Trap: เมื่อมอนสเตอร์หรือบอสฝั่งเรา โดนความเสียหาย ยกเลิกความเสียหายนั้น และฟื้นฟูพลังชีวิตจนเต็ม");
             Trap(db, WrongSwitch, "Wrong switch", CardTribe.Yellow, TrapCondition.Targeted, EffectKind.RetargetRandom, 0,

@@ -140,7 +140,7 @@ namespace UTCG.Tests.EditMode
         public void Toriel_IsABossCard_WithTheOwnersNumbersAndText()
         {
             var db = CardDatabase.CreateDefault();
-            Assert.AreEqual(24, db.Count, "the seven mock cards, the eleven of set 1, Ruins, Toriel's Home, Toriel and the three heart traps");
+            Assert.AreEqual(45, db.Count, "the seven mock cards, the eleven of set 1, Ruins, Toriel's Home, Toriel, the three heart traps, the twenty cards of ACTIONS.md and Kill or be Killed");
             var toriel = db[CardDatabase.Toriel];
             Assert.AreEqual(114f, CardDatabase.Toriel);
             Assert.AreEqual(CardType.Boss, toriel.cardType);

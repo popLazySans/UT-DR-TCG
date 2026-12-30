@@ -1,6 +1,7 @@
 // CardPoolView.cs — the middle of the deck builder's edit page: every card of the Card
 // Library that can go into a deck, as PoolCard prefab instances in a scrolling grid, with
 // a search box and one button per card type over it. The chosen type button is white.
+// A left click on a card looks at it, a right click puts it into the deck (PoolCardView).
 // The Item button shows the items instead, to look at: no deck holds an item (they are bought
 // in the shop during the game, Rules.ItemShop), so in place of the grid there is a list of
 // words in the style of the game's shop (ShopView), with no pictures: a red heart in front of
@@ -162,8 +163,9 @@ namespace UTCG.Presentation
 
         /// <param name="cards">every card that can go into a deck, in the order to show them</param>
         /// <param name="items">every item, in the order to list them (the Item button)</param>
-        /// <param name="onAdd">a card was clicked</param>
-        public void Render(IList<CardDefinition> cards, IList<CardDefinition> items, SavedDeck deck, Action<CardDefinition> onAdd)
+        /// <param name="onAdd">a card was clicked with the right mouse button: into the deck</param>
+        /// <param name="onView">a card was clicked with the left mouse button: look at it</param>
+        public void Render(IList<CardDefinition> cards, IList<CardDefinition> items, SavedDeck deck, Action<CardDefinition> onAdd, Action<CardDefinition> onView = null)
         {
             Init();
             _deck = deck;
@@ -191,7 +193,7 @@ namespace UTCG.Presentation
                 view.gameObject.SetActive(true);
                 view.transform.SetSiblingIndex(i);
                 string otherSoul = deck.Allows(card) ? null : "ของสี" + SoulDefinition.Get(SoulDefinition.ColorOf(card.tribe)).ColorName;
-                view.Render(card, deck.CountOf(card.cardId), deck.CanAdd(card), () => onAdd(card), otherSoul);
+                view.Render(card, deck.CountOf(card.cardId), deck.CanAdd(card), () => onAdd(card), otherSoul, () => onView?.Invoke(card));
             }
             EmptyText.gameObject.SetActive(_visible.Count == 0);
             ResultText.text = showItems ? ItemText.PoolCount(_items.Count, items.Count) : _visible.Count + "/" + cards.Count + " ใบ";

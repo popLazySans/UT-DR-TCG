@@ -69,6 +69,17 @@ namespace UTCG.Core
         Retarget,
         /// <summary>A trap of Player (Cancel Damage Heal Full) cancelled a hit of Amount on Uid (at R, C). The Heal event follows when it got HP back.</summary>
         DamageCancelled,
+        /// <summary>
+        /// A card effect (Return To Hand) took Uid off the board at (R, C): its card is back in the hand of Player, its owner
+        /// (a boss: in its zone, face up; a token: gone). Not a death.
+        /// </summary>
+        ReturnToHand,
+        /// <summary>A card effect put one more item on sale in the shop that is open: the card Cid, the item Iid, for Amount G. Player did it.</summary>
+        ShopSlotAdded,
+        /// <summary>Player got the item Iid (the card Cid) into their bag without buying it: from a card, or with what they bought (Shop Bonus).</summary>
+        ItemGained,
+        /// <summary>A trap of Player (Move Randomly) sent Uid, which was about to walk to (FromR, FromC), to (ToR, ToC) instead. The Move event follows.</summary>
+        MoveRedirected,
     }
 
     /// <summary>The temporary states a Soul skill puts on a unit.</summary>
@@ -123,6 +134,8 @@ namespace UTCG.Core
         public SoulColor SoulColor;
         /// <summary>The keywords of the card the unit came from, as they were when it was summoned. None for the Soul.</summary>
         public CardKeyword Keywords;
+        /// <summary>A token (CardDefinition.token): destroyed or sent back to the hand, it is gone from the game.</summary>
+        public bool Token;
 
         // Temporary states (SOULS.md part 3). "Until" is a turn number: the state lasts to the
         // end of that turn, GameEngine.EndTurn clears it there. 0 = the unit does not have it.
@@ -172,6 +185,14 @@ namespace UTCG.Core
         public List<CardInstance> Bag = new List<CardInstance>();
         /// <summary>Rules.ItemShop: the G (gold) this player has: earned by killing enemy monsters, spent in the shop.</summary>
         public int Gold;
+        /// <summary>G on top for every kill that gives this player G (Effect Kind Kill Gold Bonus: Pink spare).</summary>
+        public int GoldPerKillBonus;
+        /// <summary>How much max D cards have given this player (Effect Kind Gain Max D: Education). Their cap is Rules.MaxDCap and this (Rules.MaxDGainBreaksCap).</summary>
+        public int MaxDBonus;
+        /// <summary>With the shop off (Rules.ItemShop): the items a card gave this player into the hand (Gain Item), which no deck brought.</summary>
+        public int ItemsGained;
+        /// <summary>Items that come on top with the next item this player buys (Effect Kind Shop Bonus: Take too much); 0 = none waits.</summary>
+        public int BuyBonus;
         /// <summary>
         /// The turn (GameState.TurnNumber) in which this player last used an item from the item menu
         /// (Rules.ItemShop); 0 = never. That turn has no Fight phase for them, and no second item.
@@ -273,6 +294,11 @@ namespace UTCG.Core
         /// boss with Requirement Kind Damage Or Heal Count waits for (GameEngine.BossProgress).
         /// </summary>
         public int HpChangeCount;
+        /// <summary>
+        /// How many times a unit (Monster, Boss or Soul, of either player) has got HP back since the game
+        /// began; a heal that changed no HP is not counted. What Effect Kind Damage By Heals deals (Paw sweep).
+        /// </summary>
+        public int HealCount;
         /// <summary>board[r][c] in JS; 0 = empty (uids start at 1).</summary>
         public int[,] Board = new int[Rows, Cols];
         /// <summary>Sorted by uid so iteration order matches Object.values(state.units) in JS.</summary>
@@ -321,6 +347,10 @@ namespace UTCG.Core
         /// so that the shop takes no number from Rng and the rest of a seeded game stays as it was.
         /// </summary>
         public Mulberry32 ShopRng;
+        /// <summary>Places a card effect added to the shop that is open, at its end (Effect Kind Add Shop Item: Spider shop); 0 again with the next shop.</summary>
+        public int ShopAdded;
+        /// <summary>Rules.ItemShop: the items (Card IDs) no shop of this game puts on sale any more (Effect Kind Shop Bonus: Take too much).</summary>
+        public HashSet<float> ShopBanned = new HashSet<float>();
 
         public bool IsOver => Winner.HasValue;
         public PlayerState CurrentPlayer => Players[Current];

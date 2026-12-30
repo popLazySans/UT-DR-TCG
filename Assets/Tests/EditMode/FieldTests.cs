@@ -118,7 +118,7 @@ namespace UTCG.Tests.EditMode
             Assert.AreEqual(0, ruins.bonusDamage);
             Assert.IsFalse(ruins.HasCost);
             Assert.AreEqual(CardKeyword.None, ruins.Keywords);
-            Assert.AreEqual(24, db.Count, "the seven mock cards, the eleven of set 1, Ruins, Toriel's Home, Toriel and the three heart traps");
+            Assert.AreEqual(45, db.Count, "the seven mock cards, the eleven of set 1, Ruins, Toriel's Home, Toriel, the three heart traps, the twenty cards of ACTIONS.md and Kill or be Killed");
             CollectionAssert.DoesNotContain(CardDatabase.Set1, CardDatabase.Ruins, "set 1 is its eleven monsters");
             // the fields that were there before deal nothing to what comes in
             Assert.AreEqual(0, db[CardDatabase.StrangeForest].enterDamage);

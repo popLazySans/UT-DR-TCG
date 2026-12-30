@@ -56,7 +56,20 @@ namespace UTCG.Tests.EditMode
 
         /// <summary>A new game, player 0 first: the Act phase of turn 1, the first shop open.</summary>
         private static GameState Game(Rules rules = null, CardDatabase cards = null, SoulColor[] souls = null, uint seed = 1)
-            => GameEngine.CreateGame(new GameOptions { Seed = seed, FirstPlayer = 0, Rules = rules, Cards = cards, Souls = souls });
+            => GameEngine.CreateGame(new GameOptions { Seed = seed, FirstPlayer = 0, Rules = rules, Cards = cards ?? TwoItems(), Souls = souls });
+
+        /// <summary>
+        /// The cards written in code with the shop these tests were written for: Dog Bone 1 G and Pie 4 G.
+        /// The two items of ACTIONS.md that shops sell too (Toy Knife, Butterscotch-cinnamon pie) are kept
+        /// out of it here; HeartActionsTests has them on sale.
+        /// </summary>
+        private static CardDatabase TwoItems()
+        {
+            var cards = CardDatabase.CreateDefault();
+            cards[CardDatabase.ToyKnife].notInShop = true;
+            cards[CardDatabase.ButterscotchPie].notInShop = true;
+            return cards;
+        }
 
         /// <summary>The Fight phase of player 0's second turn (turn 3), the Field card Blank and never changing. Events cleared.</summary>
         private static GameState Fight(Rules rules = null, CardDatabase cards = null, SoulColor[] souls = null)
@@ -132,7 +145,7 @@ namespace UTCG.Tests.EditMode
         public void TheShop_PicksOneItemFromEachStretchOfTheCatalogue_NeverAllCheapNorAllDear()
         {
             // twelve items: the two of the starter cards and ten more
-            var cards = CardDatabase.CreateDefault();
+            var cards = TwoItems();
             int[] prices = { 2, 2, 3, 5, 6, 7, 8, 9, 10, 12 };
             for (int i = 0; i < prices.Length; i++)
             {
@@ -338,7 +351,7 @@ namespace UTCG.Tests.EditMode
         {
             foreach (var mine in new[] { SoulColor.Red, SoulColor.Yellow })
             {
-                var cards = CardDatabase.CreateDefault();
+                var cards = TwoItems();
                 cards[CardDatabase.DogBone].tribe = CardTribe.Yellow;
                 var st = Game(cards: cards, souls: new[] { mine, SoulColor.Red });
                 st.Players[0].Gold = 5;
@@ -422,7 +435,7 @@ namespace UTCG.Tests.EditMode
             Assert.IsFalse(st.Events.Any(e => e.Type == GameEventType.Gold));
 
             // the damage of a Field card: no unit killed it
-            var cards = CardDatabase.CreateDefault();
+            var cards = TwoItems();
             cards[CardDatabase.Froggit].determinationCost = 1;   // 1 HP, and worth G
             st = Fight(cards: cards);
             st.Phase = Phase.Act;

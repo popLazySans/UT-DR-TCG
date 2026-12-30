@@ -137,7 +137,7 @@ namespace UTCG.Core
 
         public bool CanAdd(CardDefinition card)
         {
-            return card != null && Allows(card) && TrySectionOf(card.cardType, out var section) && !IsFull(section);
+            return card != null && !card.token && Allows(card) && TrySectionOf(card.cardType, out var section) && !IsFull(section);   // a token is in no deck
         }
 
         /// <summary>Puts one more copy of the card in its part; false (and nothing changes) when the part is full or the card belongs to another Soul.</summary>

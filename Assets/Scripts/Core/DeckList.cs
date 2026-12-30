@@ -80,7 +80,7 @@ namespace UTCG.Core
         /// <summary>
         /// The heart cards (cards of one Soul) the starter deck of set 1 holds for a Soul, in place of as
         /// many Just Acting (TRAPS.md part 8): red 2 You idiot. and 2 Protect from killing, yellow 2 Wrong
-        /// switch. None for the other Souls yet.
+        /// switch. None for the other Souls yet. You idiot. is no trap any more (2026-12-23), still a red card.
         /// </summary>
         public static List<DeckEntry> HeartCardsOf(SoulColor soul)
         {

@@ -35,8 +35,65 @@ namespace UTCG.Core
     /// instead of dying; CancelDamageHealFull (Damage, Lethal Damage) cancels the hit and gives
     /// the unit all its HP back; RetargetRandom (Targeted) sends what was aimed at the unit to
     /// another unit of the board at random.
+    /// DamageDownTo deals damage to one monster (a boss too, never a Soul) until it has Effect
+    /// Amount HP left (at least 1): as much damage as that takes, no field bonus on top. A monster
+    /// that has no more HP than that already cannot be picked.
+    /// The kinds from SummonToken on are what the heart Actions of ACTIONS.md do (2026-12-23); each
+    /// is said in a line at its name below. "Monster" takes in a boss everywhere (the owner's ruling).
     /// </summary>
-    public enum EffectKind { None = 0, Damage = 1, Heal = 2, HealFull = 3, Root = 4, Silence = 5, Stun = 6, SurviveAt = 7, CancelDamageHealFull = 8, RetargetRandom = 9 }
+    public enum EffectKind
+    {
+        None = 0, Damage = 1, Heal = 2, HealFull = 3, Root = 4, Silence = 5, Stun = 6, SurviveAt = 7, CancelDamageHealFull = 8, RetargetRandom = 9, DamageDownTo = 10,
+        /// <summary>Puts a unit of Effect Card (a token) on an empty cell of the player's side, which the player picks. No Show off; the Field card acts on it as on any unit.</summary>
+        SummonToken = 11,
+        /// <summary>The next item the player buys comes with Effect Amount more of the same, as far as the bag has room; that item is never on sale again. Not added up.</summary>
+        ShopBonus = 12,
+        /// <summary>Adds Effect Card (an item) to the shop that is open. When one is on sale there already: the player gets Effect Amount G instead.</summary>
+        AddShopItem = 13,
+        /// <summary>For the rest of the game the player gets Effect Amount more G for every kill that gives G (a unit that costs 0 D gives that much).</summary>
+        KillGoldBonus = 14,
+        /// <summary>
+        /// An enemy monster goes back to its owner's hand (a boss: to its zone, face up; a token is gone). Only one that is the
+        /// first unit ahead of the player's monster with the highest D cost, and costs less D than that monster.
+        /// </summary>
+        ReturnToHand = 15,
+        /// <summary>Trap only, Trap Condition Before Move: the unit goes to a cell picked at random among those it could have gone to.</summary>
+        MoveRandomly = 16,
+        /// <summary>Destroys one monster of the player's own (no damage: no trap for a hit, no G) and gives the player's Soul as much HP back as it had.</summary>
+        DestroyHealSoul = 17,
+        /// <summary>Moves the player's Soul, or a monster of theirs that is no boss, to the cell behind their boss. Needs the boss on the board and that cell empty.</summary>
+        MoveBehindBoss = 18,
+        /// <summary>Moves a monster of the player's own that has Famous to the cell in front of their Soul. Needs that cell empty and on their side.</summary>
+        MoveBeforeSoul = 19,
+        /// <summary>One monster gets Effect Amount max HP and HP, for as long as it is on the board. Not a heal.</summary>
+        BuffMaxHp = 20,
+        /// <summary>Deals as much damage to one unit as HP has been given back in this game, counted in times (GameState.HealCount). A Soul is left with 1 HP at least.</summary>
+        DamageByHeals = 21,
+        /// <summary>Trap only, Trap Condition Attack: the attack does not happen; the attacker takes its own ATK as damage instead.</summary>
+        ReflectAttack = 22,
+        /// <summary>The player's max D goes up by Effect Amount, now and for the rest of the game, past the cap too (Rules.MaxDGainBreaksCap). No D is given.</summary>
+        GainMaxD = 23,
+        /// <summary>One unit gets Effect Amount HP back and may not move until the end of the next turn.</summary>
+        HealRoot = 24,
+        /// <summary>
+        /// The two sides hit in turn, the player's own first: every hit is a monster of that side
+        /// picked at random that hits a monster of the other side picked at random with its ATK (a
+        /// boss is a monster, a Soul never), until a monster dies (GameEngine.Duel). A monster with
+        /// ATK 0 is never the one that hits. Without a monster on each side, one of them with ATK,
+        /// the card is used and nothing happens. No
+        /// target is picked.
+        /// </summary>
+        Duel = 25,
+    }
+    /// <summary>What has to be true for an Action or Item to be used, besides its cost and its target. The numbers are what the card assets store: add at the end.</summary>
+    public enum PlayCondition
+    {
+        None = 0,
+        /// <summary>The player's own boss is on the board.</summary>
+        OwnBossOnBoard = 1,
+        /// <summary>A boss of either player is on the board.</summary>
+        AnyBossOnBoard = 2,
+    }
     public enum EffectTarget { None, Any, Enemy, Ally, OwnSoul }
     /// <summary>
     /// What turns a boss card face up. The numbers are what the card assets store: add new kinds at the end.
@@ -95,6 +152,14 @@ namespace UTCG.Core
         public EffectKind effectKind = EffectKind.None;
         public int effectAmount;
         public EffectTarget effectTarget = EffectTarget.None;
+        [Tooltip("Summon Token: the card of the unit that is put on the board. Add Shop Item: the item that is added to the shop. Not read by the other Effect Kinds.")]
+        public CardDefinition effectCard;
+        [Tooltip("Action / Item: what has to be true for the card to be used, besides its cost and its target.")]
+        public PlayCondition playCondition = PlayCondition.None;
+        [Tooltip("Monster: a token. No deck can hold it; a card effect puts it on the board (Summon Token). Destroyed or sent back to the hand, it is gone from the game: no Killed zone, no hand.")]
+        public bool token;
+        [Tooltip("Item: the shop never picks this item when it is stocked. Only a card effect brings it (Add Shop Item, Gain Item).")]
+        public bool notInShop;
         [Tooltip("Field: added to every damage dealt while this card is the current field")]
         public int bonusDamage;
         [Tooltip("Field: damage dealt to every unit (Monster or Boss, of either player) that comes onto the board while this card is the current field. " +
@@ -113,7 +178,7 @@ namespace UTCG.Core
 
         // ---------- Effects (engine) ----------
         [Tooltip("Monster / Boss: what the card does besides its single effect above (CardEffect.cs). " +
-                 "An On Killed or Show Off entry gives the card that keyword by itself.")]
+                 "An On Killed or Show Off entry gives the card that keyword by itself. Action / Item: On Play entries, what happens when the card is used (with Choose One: the player picks one).")]
         public List<CardEffect> effects = new List<CardEffect>();
 
         /// <summary>Item and Field cards are free; every other type pays its Determination cost.</summary>
@@ -125,9 +190,30 @@ namespace UTCG.Core
         public bool HasEffect => effectKind != EffectKind.None;
         /// <summary>Does the effect act on one unit that has to be named: damage, heal, or a state put on it?</summary>
         public bool EffectNeedsTarget => effectKind == EffectKind.Damage || effectKind == EffectKind.Heal
-            || effectKind == EffectKind.Root || effectKind == EffectKind.Silence || effectKind == EffectKind.Stun;
+            || effectKind == EffectKind.Root || effectKind == EffectKind.Silence || effectKind == EffectKind.Stun
+            || effectKind == EffectKind.DamageDownTo || effectKind == EffectKind.ReturnToHand || effectKind == EffectKind.DestroyHealSoul
+            || effectKind == EffectKind.MoveBehindBoss || effectKind == EffectKind.MoveBeforeSoul || effectKind == EffectKind.BuffMaxHp
+            || effectKind == EffectKind.DamageByHeals || effectKind == EffectKind.HealRoot;
+        /// <summary>Does using the card take an empty cell of the player's side, which the player picks (Summon Token)?</summary>
+        public bool EffectNeedsCell => effectKind == EffectKind.SummonToken;
+        /// <summary>
+        /// Action / Item: the On Play entry the player picks one thing of when using the card (Choose
+        /// One); null when the card has none. Only the first such entry of the list is a choice.
+        /// </summary>
+        public CardEffect PlayChoice
+        {
+            get
+            {
+                if (!IsPlayCard || effects == null) return null;
+                foreach (var e in effects) if (e != null && e.kind == CardEffectKind.OnPlay && e.IsChoice) return e;
+                return null;
+            }
+        }
+        /// <summary>Damage Down To: the HP the monster is left with, Effect Amount and at least 1.</summary>
+        public int DownToHp => effectAmount < 1 ? 1 : effectAmount;
         /// <summary>Is the effect one a trap does in the middle of what the opponent does (Survive At, Cancel Damage Heal Full, Retarget Random)? It acts on the unit of that moment and needs no target.</summary>
-        public bool EffectInterrupts => effectKind == EffectKind.SurviveAt || effectKind == EffectKind.CancelDamageHealFull || effectKind == EffectKind.RetargetRandom;
+        public bool EffectInterrupts => effectKind == EffectKind.SurviveAt || effectKind == EffectKind.CancelDamageHealFull || effectKind == EffectKind.RetargetRandom
+            || effectKind == EffectKind.MoveRandomly || effectKind == EffectKind.ReflectAttack;
         /// <summary>Action or Item: the cards that are used, not summoned.</summary>
         public bool IsPlayCard => cardType == CardType.Action || cardType == CardType.Item;
         /// <summary>
@@ -172,7 +258,7 @@ namespace UTCG.Core
             get
             {
                 if (!IsUnitCard || effects == null) return null;
-                foreach (var e in effects) if (e != null && e.IsChoice) return e;
+                foreach (var e in effects) if (e != null && e.kind == CardEffectKind.ShowOff && e.IsChoice) return e;
                 return null;
             }
         }
@@ -195,6 +281,36 @@ namespace UTCG.Core
                 return null;
             }
         }
+        /// <summary>
+        /// The other cards this card has to do with, each once, in the order the card names them:
+        /// the token it summons or the item it adds to the shop (Effect Card, for the Effect Kinds
+        /// that read it), the field it brings and the items it gives (the Effects list), and the
+        /// monster a boss waits for (Requirement Card). Shown beside the card when it is looked at
+        /// in the deck builder (CardZoomView).
+        /// </summary>
+        public List<CardDefinition> RelatedCards
+        {
+            get
+            {
+                var found = new List<CardDefinition>();
+                if (effectKind == EffectKind.SummonToken || effectKind == EffectKind.AddShopItem) AddRelated(found, effectCard);
+                if (effects != null)
+                    foreach (var e in effects)
+                    {
+                        if (e == null || e.does == null) continue;
+                        foreach (var d in e.does)
+                            if (d != null && (d.kind == EffectDoKind.SetField || d.kind == EffectDoKind.GainItem)) AddRelated(found, d.card);
+                    }
+                if (requirementKind == RequirementKind.SummonCount) AddRelated(found, requirementCard);
+                return found;
+            }
+        }
+
+        private void AddRelated(List<CardDefinition> found, CardDefinition other)
+        {
+            if (other != null && other != this && !found.Contains(other)) found.Add(other);
+        }
+
         /// <summary>Monster or Boss: the cards that become a unit with ATK and HP.</summary>
         public bool IsUnitCard => cardType == CardType.Monster || cardType == CardType.Boss;
 

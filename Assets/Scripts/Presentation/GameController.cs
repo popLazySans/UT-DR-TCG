@@ -551,9 +551,9 @@ namespace UTCG.Presentation
         private bool IsReserved(int r, int c)
         {
             var pc = State.Pending;
-            if (pc != null && pc.Player == ME && !pc.Action.IsUse && pc.Action.R == r && pc.Action.C == c) return true;
+            if (pc != null && pc.Player == ME && pc.Action.LandsOnCell && pc.Action.R == r && pc.Action.C == c) return true;
             foreach (var q in _queue)
-                if ((q.Type == ActionType.Summon || q.Type == ActionType.SummonBoss) && q.R == r && q.C == c) return true;
+                if (q.LandsOnCell && q.R == r && q.C == c) return true;
             return false;
         }
 
@@ -739,6 +739,8 @@ namespace UTCG.Presentation
                 int iid = _sel.Iid;
                 if (card != null && card.cardType == CardType.Monster && TrySummonClick(card, r, c, u, (sr, sc, target, choice) => GameAction.Summon(iid, sr, sc, target, choice))) return;
                 if (card != null && GameEngine.NeedsTarget(State, card.cardId) && u != null && GameEngine.ValidTargets(State, ME, card.cardId).Contains(u.Uid)) { DoAction(GameAction.Play(_sel.Iid, u.Uid)); return; }
+                // an Action that puts a unit on the board (Summon Token): the free cell of the player's side it lands on
+                if (card != null && GameEngine.NeedsCell(State, card.cardId) && GameEngine.CanPlace(State, ME, r, c) && !IsReserved(r, c)) { DoAction(GameAction.PlayAt(_sel.Iid, r, c)); return; }
             }
             else if (_sel.Kind == SelectionKind.Boss)
             {
@@ -872,6 +874,39 @@ namespace UTCG.Presentation
                     Overlay.Hide();
                     _sel = _sel.Kind == SelectionKind.Boss ? Selection.Boss() : Selection.Hand(_sel.Iid);   // the cell is let go of
                     SetHint(SummonHint(card));
+                    Render();
+                });
+        }
+
+        /// <summary>
+        /// An Action whose On Play is a Choose one (To the Toriel's home): the box asks which effect
+        /// to take, a button for each, and "ยกเลิก". An entry that cannot happen right now is turned
+        /// down with its reason and the card stays in the hand.
+        /// </summary>
+        private void AskPlayChoice(CardInstance inst, CardDefinition card)
+        {
+            var options = GameEngine.PlayOptions(State, card.cardId);
+            var labels = new System.Collections.Generic.List<string>();
+            foreach (var d in options) labels.Add(CardEffectText.Label(d));
+            int iid = inst.Iid;
+            _sel = Selection.None;
+            SetHint(KeywordText.PlayChoiceHint);
+            _choiceOpen = true;
+            Render();
+            Overlay.ShowChoice(card.cardName, KeywordText.PlayChoiceBody, labels,
+                choice =>
+                {
+                    _choiceOpen = false;
+                    Overlay.Hide();
+                    string why = GameEngine.WhyCannotChoose(State, ME, card.cardId, choice);
+                    if (why != null) { SetHint(why, true); Render(); return; }
+                    DoAction(GameAction.PlayChoice(iid, choice));
+                },
+                () =>
+                {
+                    _choiceOpen = false;
+                    Overlay.Hide();
+                    SetHint("");
                     Render();
                 });
         }
@@ -1081,6 +1116,14 @@ namespace UTCG.Presentation
                 _sel = Selection.Hand(inst.Iid);
                 SetHint("เลือกเป้าหมาย (กรอบสีเหลือง) บนกระดาน" + (GameEngine.TargetsNarrowedByFamous(State, ME, card.cardId) ? "\n" + KeywordText.FamousOnlyHint : ""));
             }
+            else if (GameEngine.NeedsCell(State, card.cardId))
+            {
+                // an Action that puts a unit on the board (Summon Token): the cell is picked like a summon's
+                _sel = Selection.Hand(inst.Iid);
+                string field = card.effectCard != null ? ZoneText.FieldEnterHint(State, card.effectCard) : "";
+                SetHint(KeywordText.TokenCellHint(card) + (field.Length > 0 ? "\n" + field : ""));
+            }
+            else if (GameEngine.PlayNeedsChoice(State, card.cardId)) { AskPlayChoice(inst, card); return; }
             else { DoAction(GameAction.Play(inst.Iid)); return; }
             Render();
         }
@@ -1093,6 +1136,9 @@ namespace UTCG.Presentation
             if (!SoulDefinition.Allows(card.tribe, pl.Soul)) return SoulDefinition.TribeReason(card.tribe);
             if (DLeft < cost) return "D ไม่พอ (มี " + DLeft + " ต้องใช้ " + card.Cost + ")";
             if (card.cardType == CardType.Monster) return "ไม่มีช่องว่างในฝั่งของคุณ";
+            string why = GameEngine.WhyCannotPlay(State, ME, card.cardId);   // what the card itself asks for (ACTIONS.md)
+            if (why != null) return why;
+            if (GameEngine.NeedsCell(State, card.cardId)) return "ไม่มีช่องว่างในฝั่งของคุณ";
             if (GameEngine.NeedsTarget(State, card.cardId)) return "ไม่มีเป้าหมายที่ใช้การ์ดนี้ได้";
             return "ใช้ไม่ได้ตอนนี้";
         }
@@ -1354,6 +1400,7 @@ namespace UTCG.Presentation
         public void Render()
         {
             if (State == null) return;
+            KeywordText.ShownHealCount = State.HealCount;   // the number in the text of a card that counts heals (Paw sweep)
             QueueSprungTraps();   // first: a trap that goes on show now holds the game (ShowHoldsGame) for all that is drawn below
             TopBar.Render(State, BOT_IDX);
             DecksBot.Render(State, _sel, IsMyTurn, ME);
@@ -1393,6 +1440,8 @@ namespace UTCG.Presentation
             if (card.cardType == CardType.Item && State.Rules.ItemShop) return false;   // items are used from the bag, through the item menu
             if (!SoulDefinition.Allows(card.tribe, pl.Soul)) return false;   // a card of another Soul
             if (card.cardType == CardType.Monster) return FreePlaceCells().Count > 0;
+            if (GameEngine.WhyCannotPlay(State, ME, card.cardId) != null) return false;   // what the card itself asks for (ACTIONS.md)
+            if (GameEngine.NeedsCell(State, card.cardId)) return FreePlaceCells().Count > 0;
             return !GameEngine.NeedsTarget(State, card.cardId) || GameEngine.ValidTargets(State, ME, card.cardId).Count > 0;
         }
 
@@ -1409,7 +1458,7 @@ namespace UTCG.Presentation
                 // a summon with a Show off that is aimed at a unit: both
                 var aim = PendingTarget();
                 if (aim != null) h.Aim = Highlights.Key(aim.Row, aim.Col);
-                if (!State.Pending.Action.IsUse) h.Place.Add(Highlights.Key(State.Pending.Action.R, State.Pending.Action.C));
+                if (State.Pending.Action.LandsOnCell) h.Place.Add(Highlights.Key(State.Pending.Action.R, State.Pending.Action.C));
                 return h;
             }
             bool myTurn = IsMyTurn;
@@ -1443,6 +1492,8 @@ namespace UTCG.Presentation
                     h.Choosing = true;
                     foreach (var uid in GameEngine.ValidTargets(State, ME, card.cardId)) { var u = State.Units[uid]; h.Target.Add(Highlights.Key(u.Row, u.Col)); }
                 }
+                else if (GameEngine.NeedsCell(State, card.cardId))
+                    foreach (var cell in FreePlaceCells()) h.Place.Add(Highlights.Key(cell.r, cell.c));   // an Action that puts a unit on the board
             }
             else if (_sel.Kind == SelectionKind.Boss && myTurn)
             {
@@ -1871,6 +1922,10 @@ namespace UTCG.Presentation
             // an item of the item menu: and the price of it, the turn's Fight phase
             string used = pc.Action.Type == ActionType.UseItem ? who + "ใช้ไอเทม " + card : who + "ใช้ " + card;
             string after = pc.Action.Type == ActionType.UseItem ? "\nเทิร์นนี้" + who + "ไม่มี Fight phase" : "";
+            // an Action that lands on a cell (Summon Token), or one with a Choose one: where, or what was picked
+            if (pc.Action.HasCell) used += "\nลงที่ช่อง " + GameEngine.CellName(pc.Action.R, pc.Action.C);
+            var playOptions = GameEngine.PlayOptions(State, definition.cardId);
+            if (pc.Action.Choice >= 0 && pc.Action.Choice < playOptions.Count) used += "\n" + KeywordText.ChosenPrefix + CardEffectText.Label(playOptions[pc.Action.Choice]);
             if (aim == null) return used + after;
             return used + "\nเป้าหมาย: " + aim.Name + " ของ" + State.Players[aim.Owner].Name + " (" + GameEngine.CellName(aim.Row, aim.Col) + ")" + after;
         }

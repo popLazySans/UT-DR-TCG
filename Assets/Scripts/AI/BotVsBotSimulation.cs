@@ -86,11 +86,23 @@ namespace UTCG.AI
             foreach (var p in st.Players)
             {
                 if (p.D < 0 || p.D > p.MaxD) throw new InvariantViolation("D out of range");
-                if (st.Rules.MaxDCap > 0 && p.MaxD > st.Rules.MaxDCap) throw new InvariantViolation("max D " + p.MaxD + " above the cap of " + st.Rules.MaxDCap);
+                // the cap of a player is the rule's and what cards gave them on top (Gain Max D: Education)
+                int cap = GameEngine.MaxDCapOf(st, p.Idx);
+                if (cap > 0 && p.MaxD > cap) throw new InvariantViolation("max D " + p.MaxD + " above the cap of " + cap);
+                if (p.GoldPerKillBonus < 0 || p.MaxDBonus < 0 || p.BuyBonus < 0) throw new InvariantViolation("a bonus below 0 for P" + p.Idx);
+                // a token is on the board or nowhere: no deck, no hand, no trap zone; the Killed zone only with Rules.TokensToKilled
+                foreach (var c in p.Deck) if (st.Cards[c.Cid].token) throw new InvariantViolation("a token in the deck of P" + p.Idx + ": " + c);
+                foreach (var c in p.Hand) if (st.Cards[c.Cid].token) throw new InvariantViolation("a token in the hand of P" + p.Idx + ": " + c);
+                foreach (var c in p.Actived) if (st.Cards[c.Cid].token) throw new InvariantViolation("a token in the Actived zone of P" + p.Idx + ": " + c);
                 int killedNonBoss = 0;
-                foreach (var k in p.Killed) if (st.Cards[k.Cid].cardType != CardType.Boss) killedNonBoss++;
+                foreach (var k in p.Killed)
+                {
+                    bool token = st.Cards[k.Cid].token;
+                    if (token && !st.Rules.TokensToKilled) throw new InvariantViolation("a token in the Killed zone of P" + p.Idx + ": " + k);
+                    if (st.Cards[k.Cid].cardType != CardType.Boss && !token) killedNonBoss++;
+                }
                 int monstersOnBoard = 0;
-                foreach (var u in st.Units.Values) if (u.Owner == p.Idx && u.Kind == UnitKind.Monster) monstersOnBoard++;
+                foreach (var u in st.Units.Values) if (u.Owner == p.Idx && u.Kind == UnitKind.Monster && !u.Token) monstersOnBoard++;
                 // with the shop no deck brings items: the items bought (in the bag, used, dropped) are not counted
                 bool shop = st.Rules.ItemShop;
                 int actived = 0;
@@ -100,7 +112,7 @@ namespace UTCG.AI
                 int pending = pendingType != CardType.None && pendingType != CardType.Boss && !(shop && pendingType == CardType.Item) ? 1 : 0;
                 // a trap that was put down lies in none of the other zones until it takes effect
                 int total = p.Deck.Count + p.ItemDeck.Count + p.Hand.Count + actived + p.Traps.Count + killedNonBoss + monstersOnBoard + pending;
-                int expected = st.Decks.MainCount + (shop ? 0 : st.Decks.ItemCount);
+                int expected = st.Decks.MainCount + (shop ? 0 : st.Decks.ItemCount + p.ItemsGained);
                 if (total != expected) throw new InvariantViolation("card conservation broken for P" + p.Idx + ": " + total);
                 if (shop)
                 {
@@ -113,9 +125,12 @@ namespace UTCG.AI
             }
             if (st.Rules.ItemShop)
             {
-                if (st.Shop.Count > st.Rules.ShopSize) throw new InvariantViolation("the shop sells " + st.Shop.Count + ", more than " + st.Rules.ShopSize);
-                for (int i = 1; i < st.Shop.Count; i++)
+                // the places a card added (Add Shop Item: Spider shop) come after the stocked ones, past the size of the shop
+                int stocked = st.Shop.Count - st.ShopAdded;
+                if (st.ShopAdded < 0 || stocked < 0 || stocked > st.Rules.ShopSize) throw new InvariantViolation("the shop sells " + stocked + " stocked item(s) and " + st.ShopAdded + " added, of " + st.Rules.ShopSize);
+                for (int i = 1; i < stocked; i++)
                     if (st.Shop[i].Price < st.Shop[i - 1].Price) throw new InvariantViolation("the shop is not cheapest first at slot " + i);
+
                 foreach (var sl in st.Shop)
                     if (sl.SoldTo < -1 || sl.SoldTo > 1) throw new InvariantViolation("a shop slot sold to nobody known: " + sl);
             }

@@ -83,6 +83,11 @@ namespace UTCG.Core
         /// opponent does (TRAPS.md): after the target is known, before anything happens to it.
         /// </summary>
         Targeted = 8,
+        /// <summary>
+        /// A unit of the opponent is about to walk to a cell its player picked (ACTIONS.md, Trap hole): the
+        /// move of a monster or boss, the walk of a red, yellow or purple Soul. Before it moves; Move comes after.
+        /// </summary>
+        BeforeMove = 9,
     }
 
     /// <summary>
@@ -239,7 +244,7 @@ namespace UTCG.Core
         public static readonly TrapCondition[] TrapConditions =
         {
             TrapCondition.TurnStart, TrapCondition.Summon, TrapCondition.PlayCard, TrapCondition.Attack, TrapCondition.Move, TrapCondition.SoulSkill,
-            TrapCondition.LethalDamage, TrapCondition.Damage, TrapCondition.Targeted,
+            TrapCondition.LethalDamage, TrapCondition.Damage, TrapCondition.Targeted, TrapCondition.BeforeMove,
         };
 
         /// <summary>
@@ -249,7 +254,8 @@ namespace UTCG.Core
         /// </summary>
         public static bool Interrupts(TrapCondition condition)
         {
-            return condition == TrapCondition.LethalDamage || condition == TrapCondition.Damage || condition == TrapCondition.Targeted;
+            return condition == TrapCondition.LethalDamage || condition == TrapCondition.Damage || condition == TrapCondition.Targeted
+                || condition == TrapCondition.BeforeMove;
         }
 
         /// <summary>
@@ -264,6 +270,7 @@ namespace UTCG.Core
                 case TrapCondition.LethalDamage: return EffectKind.SurviveAt;
                 case TrapCondition.Damage: return EffectKind.CancelDamageHealFull;
                 case TrapCondition.Targeted: return EffectKind.RetargetRandom;
+                case TrapCondition.BeforeMove: return EffectKind.MoveRandomly;
                 default: return EffectKind.None;
             }
         }
@@ -275,6 +282,8 @@ namespace UTCG.Core
             if (kind == EffectKind.CancelDamageHealFull) return condition == TrapCondition.Damage || condition == TrapCondition.LethalDamage;
             if (kind == EffectKind.SurviveAt) return condition == TrapCondition.LethalDamage;
             if (kind == EffectKind.RetargetRandom) return condition == TrapCondition.Targeted;
+            if (kind == EffectKind.MoveRandomly) return condition == TrapCondition.BeforeMove;
+            if (kind == EffectKind.ReflectAttack) return condition == TrapCondition.Attack;   // it comes before the damage of the attack
             return !Interrupts(condition);   // an ordinary effect needs a moment after the fact
         }
 
@@ -294,14 +303,15 @@ namespace UTCG.Core
             {
                 case TrapCondition.Summon: return opponent + "อัญเชิญ";
                 case TrapCondition.PlayCard: return opponent + "ใช้การ์ด";
-                case TrapCondition.Attack: return "ยูนิตของ" + opponent + "โจมตี";
-                case TrapCondition.Move: return "ยูนิตของ" + opponent + "เคลื่อนที่";
+                case TrapCondition.Attack: return "มอนสเตอร์ของ" + opponent + "โจมตี";
+                case TrapCondition.Move: return "มอนสเตอร์ของ" + opponent + "เคลื่อนที่";
                 case TrapCondition.SoulSkill: return opponent + "ใช้สกิล Soul";
                 // the trap's owner is "เรา": these watch over its own units, in the turn of the other side.
                 // A space after "ของเรา", where a line of the hint may break (Thai has none between words)
                 case TrapCondition.LethalDamage: return "มอนสเตอร์ของเรา จะตายจากดาเมจ" + turn;
                 case TrapCondition.Damage: return "มอนสเตอร์ของเรา โดนดาเมจ" + turn;
                 case TrapCondition.Targeted: return "ยูนิตของเรา ตกเป็นเป้าของ" + opponent;
+                case TrapCondition.BeforeMove: return "ยูนิตของ" + opponent + "จะเคลื่อนที่";
                 default: return "เริ่มเทิร์นของ" + opponent;
             }
         }
@@ -334,6 +344,10 @@ namespace UTCG.Core
                            "ban on moving, or of a card effect (an Action, an item, a Show off), once the target is known and before anything happens to it. " +
                            "Not an attack that hits every unit, not a target nobody picks. Trigger Unit: that unit. Effect Kind Retarget Random sends it to another unit " +
                            "of the board at random, either side, Souls too, never the attacker itself; with no other unit the trap waits.";
+                case TrapCondition.BeforeMove:
+                    return "The trap takes effect when a unit of the opponent is about to walk to a cell its player picked (the move of a monster or boss; the walk of a red, " +
+                           "yellow or purple Soul, Rules.BeforeMoveTrapsOnSouls), before it moves. Effect Kind Move Randomly sends it to a cell picked at random among " +
+                           "those it could have walked to, not the one that was picked when there is another. Trigger Unit: the unit that walks. Not the cyan Soul's jump, not a move a card makes.";
                 default: return "The trap takes effect when the opponent's next turn begins, before anything else in it. Trigger Unit: the opponent's Soul.";
             }
         }
